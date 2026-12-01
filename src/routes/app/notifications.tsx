@@ -1,11 +1,11 @@
-﻿import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import AppPlatformShell, { DemoPanel } from "@/components/app/AppPlatformShell";
 import { pageSeo } from "@/lib/seo";
 
 export const Route = createFileRoute("/app/notifications")({
   component: Page,
   head: () =>
-    pageSeo("Notifications — RWA Hub", "Demonstration notification list. No delivery service is connected."),
+    pageSeo("Notifications — RWAHub", "Demonstration notification list. No delivery service is connected."),
 });
 
 function Page() {

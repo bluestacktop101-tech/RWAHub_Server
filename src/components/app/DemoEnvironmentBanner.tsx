@@ -8,10 +8,10 @@ export default function DemoEnvironmentBanner() {
     >
       <FlaskConical className="h-5 w-5 shrink-0 text-sky-800" aria-hidden />
       <div>
-        <p className="font-semibold text-sky-950">Demonstration application interface</p>
+        <p className="font-semibold text-sky-950">Assetora platform preview</p>
         <p className="mt-1 text-sky-900 leading-relaxed">
-          Balances, transactions, and investments shown here are simulated or empty. Production account data is not
-          mixed with demonstration views.
+          Balances, transactions, and investments on these screens are simulated. This preview is separate from
+          Assetora Market listings and does not provide investment or trading.
         </p>
       </div>
     </div>

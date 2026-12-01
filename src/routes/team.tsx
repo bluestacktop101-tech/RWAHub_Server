@@ -8,15 +8,15 @@ import { verifiedCorporate } from "@/config/verified-corporate";
 export function leadershipHead() {
   return {
     meta: [
-      { title: "Leadership — RWA Hub" },
+      { title: "Leadership — RWAHub" },
       {
         name: "description",
-        content: "RWA Hub leadership team. Verified names, roles, and photographs only.",
+        content: "Leadership of RWAHub.",
       },
-      { property: "og:title", content: "Leadership — RWA Hub" },
+      { property: "og:title", content: "Leadership — RWAHub" },
       {
         property: "og:description",
-        content: "Leadership profiles for RWA Hub platform governance and technology.",
+        content: "Leadership profiles for RWAHub platform governance and technology.",
       },
     ],
   };

@@ -42,7 +42,7 @@ export default function Navbar() {
           <Link to="/" className="flex items-center gap-2.5 shrink-0">
             <img src="/logo.png" alt="" className="h-8 w-8" />
             <span className="font-display font-semibold text-lg text-foreground tracking-tight">
-              RWA <span className="text-primary">Hub</span>
+              RWA<span className="text-primary">Hub</span>
             </span>
           </Link>
 

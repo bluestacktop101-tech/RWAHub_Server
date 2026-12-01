@@ -1,4 +1,4 @@
-﻿import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import PageLayout from "@/components/PageLayout";
 import SectionHeader from "@/components/SectionHeader";
 import AssetTokenizationLifecycle from "@/components/lifecycle/AssetTokenizationLifecycle";
@@ -7,10 +7,10 @@ export const Route = createFileRoute("/platform/tokenization")({
   component: TokenizationPage,
   head: () => ({
     meta: [
-      { title: "Asset Tokenization — RWA Hub" },
+      { title: "Asset Tokenization — RWAHub" },
       {
         name: "description",
-        content: "Asset tokenization lifecycle stages, purposes, and delivery status on RWA Hub.",
+        content: "Asset tokenization lifecycle stages, purposes, and delivery status on RWAHub.",
       },
     ],
   }),

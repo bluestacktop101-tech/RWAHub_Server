@@ -1,4 +1,4 @@
-﻿import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import AppPlatformShell, { DemoPanel } from "@/components/app/AppPlatformShell";
 import EmptyState from "@/components/EmptyState";
 import { pageSeo } from "@/lib/seo";
@@ -7,7 +7,7 @@ export const Route = createFileRoute("/app/portfolio")({
   component: Page,
   head: () =>
     pageSeo(
-      "Portfolio management — RWA Hub",
+      "Portfolio management — RWAHub",
       "Demonstration portfolio view. No live holdings are shown.",
     ),
 });

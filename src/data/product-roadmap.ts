@@ -20,7 +20,7 @@ export const milestoneStatusLabels: Record<MilestoneStatus, string> = {
 };
 
 /**
- * Statuses follow repository evidence (routes, APIs, and the absence of contracts or deployments).
+ * Statuses follow what is available in the current Assetora release.
  * Nothing is Completed: each item still lacks a finished production capability.
  */
 export const roadmapPhases: RoadmapPhase[] = [
@@ -31,26 +31,22 @@ export const roadmapPhases: RoadmapPhase[] = [
       {
         name: "Product architecture",
         status: "in_development",
-        evidence:
-          "The repository includes the web application, catalog API, and a technical architecture page. That structure is still evolving and is not a frozen production baseline.",
+        evidence: "The public site, catalog service, and architecture documentation are available and still evolving.",
       },
       {
         name: "Asset registry",
         status: "in_development",
-        evidence:
-          "HTTP routes exist to list, read, create, and update asset and user records. There is no completed legal asset register or production record of issued instruments.",
+        evidence: "Asset and user records can be listed and updated. A completed legal register of issued instruments is not yet in place.",
       },
       {
         name: "Marketplace foundation",
         status: "in_development",
-        evidence:
-          "A marketplace UI and demonstration catalog are in the repository. Listings are labeled demonstration, and investment or payment actions are disabled.",
+        evidence: "Assetora Market is a working preview. Listings are demonstration assets, and investment and payment are disabled.",
       },
       {
         name: "Wallet integration",
         status: "planned",
-        evidence:
-          "The wallet screen is a disabled demonstration control. The repository does not include a production wallet library or a live chain connection.",
+        evidence: "The wallet screen is a preview. A production wallet connection is not available.",
       },
     ],
   },
@@ -61,24 +57,22 @@ export const roadmapPhases: RoadmapPhase[] = [
       {
         name: "Smart contract development",
         status: "planned",
-        evidence: "No smart-contract source or deployment artifacts are in this repository.",
+        evidence: "Production smart contracts have not been released.",
       },
       {
         name: "Testnet deployment",
         status: "planned",
-        evidence: "No testnet configuration, chain identifiers, or deployment scripts are in this repository.",
+        evidence: "A public testnet deployment has not been released.",
       },
       {
         name: "Asset issuance workflows",
         status: "in_development",
-        evidence:
-          "Issuance and issuer screens exist as demonstration interfaces. They do not complete minting, registry linkage, or a production issuance process.",
+        evidence: "Assetora Mint screens are available as a preview. They do not complete production issuance.",
       },
       {
         name: "Compliance integration",
         status: "planned",
-        evidence:
-          "Compliance is described on public pages. The repository has no compliance engine, identity vendor, or policy service integration.",
+        evidence: "Assetora Verify is described in the product documentation. A production identity and policy service is not yet connected.",
       },
     ],
   },
@@ -89,23 +83,22 @@ export const roadmapPhases: RoadmapPhase[] = [
       {
         name: "Asset onboarding",
         status: "planned",
-        evidence: "No approved pilot assets or completed onboarding records are published from this repository.",
+        evidence: "No approved pilot assets are available for investment.",
       },
       {
         name: "Security assessment",
         status: "planned",
-        evidence: "No security assessment report or completed review is included in the repository.",
+        evidence: "An independent security assessment has not been completed for a production release.",
       },
       {
         name: "Investor onboarding",
         status: "planned",
-        evidence:
-          "Identity screens do not store production investor records.",
+        evidence: "Identity screens do not store production investor records.",
       },
       {
         name: "Pilot transactions",
         status: "planned",
-        evidence: "No pilot transaction ledger or executed offering is recorded in this repository.",
+        evidence: "No pilot offering or transaction ledger is available.",
       },
     ],
   },
@@ -116,8 +109,7 @@ export const roadmapPhases: RoadmapPhase[] = [
       {
         name: "Production deployment",
         status: "planned",
-        evidence:
-          "The public website and catalog API can be deployed. Production settlement, issuance, and investor accounts are not deployed.",
+        evidence: "The website and catalog service can be deployed. Settlement, issuance, and investor accounts are not in production.",
       },
       {
         name: "Additional asset classes",
@@ -127,12 +119,12 @@ export const roadmapPhases: RoadmapPhase[] = [
       {
         name: "Institutional integrations",
         status: "planned",
-        evidence: "No institutional custody, transfer-agent, or fund-admin integration is present in the repository.",
+        evidence: "Custody, transfer-agent, and fund-administration integrations are planned.",
       },
       {
         name: "Platform scalability",
         status: "planned",
-        evidence: "No completed capacity, multi-region, or scale program is documented as finished in the repository.",
+        evidence: "A multi-region capacity program is planned and is not part of the current release.",
       },
     ],
   },

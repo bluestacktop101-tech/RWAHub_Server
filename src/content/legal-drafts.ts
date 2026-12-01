@@ -9,7 +9,7 @@ export const legalDrafts: Record<string, LegalDraft> = {
   terms: {
     id: "terms",
     title: "Terms of Service",
-    summary: "Terms governing use of the RWA Hub website and related software.",
+    summary: "Terms governing use of the RWAHub website and related software.",
     sections: [
       { heading: "Parties and acceptance", intent: "Identify the contracting entity and how a visitor accepts the terms." },
       { heading: "Website information is not an offering", intent: "State that site content is not an offer to sell or a solicitation to buy any security or digital asset." },
@@ -22,7 +22,7 @@ export const legalDrafts: Record<string, LegalDraft> = {
   privacy: {
     id: "privacy",
     title: "Privacy Policy",
-    summary: "How RWA Hub handles personal information from the website, contact forms, and job applications.",
+    summary: "How RWAHub handles personal information from the website, contact forms, and job applications.",
     sections: [
       { heading: "Who this applies to", intent: "Visitors, people who contact the company, and job applicants." },
       { heading: "Information collected", intent: "Form fields, uploaded application files when storage is configured, and operational logs that the product actually records." },
@@ -46,7 +46,7 @@ export const legalDrafts: Record<string, LegalDraft> = {
   "cookie-policy": {
     id: "cookie-policy",
     title: "Cookie Policy",
-    summary: "Cookies and similar technologies used by the RWA Hub website.",
+    summary: "Cookies and similar technologies used by the RWAHub website.",
     sections: [
       { heading: "What may be stored", intent: "Session and preference data required to operate the site. A cookie inventory has not been published." },
       { heading: "Categories", intent: "Strictly necessary, functional, and any analytics tools, named only after they are confirmed in production." },
@@ -57,7 +57,7 @@ export const legalDrafts: Record<string, LegalDraft> = {
   regulatory: {
     id: "regulatory",
     title: "Regulatory Information",
-    summary: "Regulatory information for RWA Hub, based in Miami, Florida.",
+    summary: "Regulatory information for RWAHub, based in Miami, Florida.",
     sections: [
       { heading: "Company location", intent: "Headquarters in Miami, Florida, as recorded in verified company information." },
       { heading: "No unpublished licenses", intent: "Do not claim broker-dealer, adviser, or money-transmitter status unless a license is verified and named." },

@@ -7,8 +7,8 @@ export const Route = createFileRoute("/resources/product-documentation")({
   component: ProductDocumentationPage,
   head: () =>
     pageSeo(
-      "Product Documentation — RWA Hub",
-      "Public summary of proposed RWA Hub product scope. The full requirements document is internal.",
+      "Product Documentation — RWAHub",
+      "Public summary of Assetora: Market, Mint, Verify, Vault, Fraction, and Exchange.",
     ),
 });
 
@@ -17,7 +17,7 @@ function ProductDocumentationPage() {
     <DocumentArticle
       kicker="Resources"
       title="Product documentation"
-      lede="Proposed product scope for a controlled pilot, alongside what the website actually runs today."
+      lede="Assetora modules, including the working marketplace preview and the investment and trading functions that remain planned."
       sections={productDocSections}
     />
   );

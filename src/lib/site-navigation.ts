@@ -16,7 +16,7 @@ export const primaryNav: NavGroup[] = [
       { label: "Asset Tokenization", to: "/platform/tokenization" },
       { label: "Marketplace", to: "/platform/marketplace" },
       { label: "Investor Dashboard", to: "/platform/investor-dashboard" },
-      { label: "Application (demo)", to: "/app" },
+      { label: "Platform preview", to: "/app" },
       { label: "Asset Issuance", to: "/platform/issuance" },
     ],
   },
@@ -52,7 +52,7 @@ export const primaryNav: NavGroup[] = [
     label: "Resources",
     links: [
       { label: "Resources hub", to: "/resources" },
-      { label: "Whitepaper", to: "/resources/whitepaper" },
+      { label: "Assetora Whitepaper", to: "/resources/whitepaper" },
       { label: "Product documentation", to: "/resources/product-documentation" },
       { label: "Developer documentation", to: "/resources/developer-documentation" },
       { label: "API reference", to: "/resources/api-reference" },

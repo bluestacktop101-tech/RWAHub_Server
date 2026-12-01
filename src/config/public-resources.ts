@@ -17,10 +17,11 @@ export type PublicResource = {
 export const publicResources: PublicResource[] = [
   {
     id: "whitepaper",
-    title: "Whitepaper",
-    description: "Design summary for issuance, rights, custody, and settlement. Not a live offering.",
+    title: "Assetora Whitepaper V1.0",
+    description: "Protocol design for issuance, rights, custody, and settlement. Download the PDF. Not an offer to sell any security or digital asset.",
     route: "/resources/whitepaper",
     status: "published",
+    downloadUrl: "/documents/Assetora-Whitepaper-V1.0.pdf",
   },
   {
     id: "company-profile",

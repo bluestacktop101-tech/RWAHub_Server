@@ -10,13 +10,13 @@ import { verifiedCorporate } from "@/config/verified-corporate";
 export function careersHead() {
   return {
     meta: [
-      { title: "Careers — RWA Hub" },
+      { title: "Careers — RWAHub" },
       {
         name: "description",
-        content: "Careers at RWA Hub: culture, engineering principles, hiring process, and approved opportunities.",
+        content: "Careers at RWAHub: culture, engineering principles, hiring process, and approved opportunities.",
       },
-      { property: "og:title", content: "Careers — RWA Hub" },
-      { property: "og:description", content: "Open roles supporting RWA Hub platform development and operations." },
+      { property: "og:title", content: "Careers — RWAHub" },
+      { property: "og:description", content: "Open roles supporting RWAHub platform development and operations." },
     ],
   };
 }
@@ -53,7 +53,7 @@ export function CareersPage() {
           <SectionHeader
             tag="Careers"
             title="Build"
-            highlight="RWA Hub"
+            highlight="RWAHub"
             description={`${jobs.length} open roles across engineering, product, design, data, and operations. Remote, with headquarters in ${verifiedCorporate.headquartersCity}, ${verifiedCorporate.headquartersRegion}.`}
           />
 

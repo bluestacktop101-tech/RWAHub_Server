@@ -7,7 +7,7 @@ export const Route = createFileRoute("/resources/")({
   component: ResourcesIndexPage,
   head: () => ({
     meta: [
-      { title: "Resources — RWA Hub" },
+      { title: "Resources — RWAHub" },
       {
         name: "description",
         content: "Whitepaper, documentation, roadmap, API reference, and company resources with publication status.",

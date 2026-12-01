@@ -2,7 +2,7 @@ import type { JobPosting } from "./types";
 
 /** Default reasons to apply. Compensation is discussed in the process and is not listed here. */
 export const sharedBenefits = [
-  "Work on RWA Hub’s real-world asset platform",
+  "Work on RWAHub’s real-world asset platform",
   "High ownership and visible product impact",
   "Close collaboration across engineering, product, and design",
   "Remote-friendly, with headquarters in Miami, Florida",

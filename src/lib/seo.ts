@@ -66,7 +66,7 @@ const SEGMENT_LABELS: Record<string, string> = {
   institutions: "Institutions",
   "asset-managers": "Asset managers",
   resources: "Resources",
-  whitepaper: "Whitepaper",
+  whitepaper: "Assetora Whitepaper V1.0",
   documentation: "Documentation",
   "product-documentation": "Product documentation",
   "developer-documentation": "Developer documentation",

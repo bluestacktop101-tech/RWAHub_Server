@@ -6,11 +6,15 @@ export default function DocumentArticle({
   title,
   lede,
   sections,
+  downloadHref,
+  downloadLabel,
 }: {
   kicker: string;
   title: string;
   lede: string;
   sections: DocSection[];
+  downloadHref?: string;
+  downloadLabel?: string;
 }) {
   return (
     <PageLayout>
@@ -19,6 +23,14 @@ export default function DocumentArticle({
           <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-primary">{kicker}</p>
           <h1 className="mt-3 font-display text-3xl font-semibold tracking-tight text-foreground">{title}</h1>
           <p className="mt-4 text-base text-muted-foreground leading-relaxed">{lede}</p>
+          {downloadHref ? (
+            <a
+              href={downloadHref}
+              className="mt-6 inline-flex h-11 items-center rounded-lg bg-primary px-5 text-sm font-semibold text-primary-foreground hover:bg-[#c44c06]"
+            >
+              {downloadLabel ?? "Download"}
+            </a>
+          ) : null}
           <div className="mt-10 space-y-10">
             {sections.map((section) => (
               <section key={section.heading}>

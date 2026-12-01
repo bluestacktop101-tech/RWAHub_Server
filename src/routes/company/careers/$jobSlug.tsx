@@ -9,8 +9,8 @@ export const Route = createFileRoute("/company/careers/$jobSlug")({
   head: ({ params }) => {
     const job = getJobBySlug(params.jobSlug);
     return pageSeo(
-      job ? `${job.title} — Careers — RWA Hub` : "Role — RWA Hub",
-      job?.description ?? "Open role at RWA Hub.",
+      job ? `${job.title} — Careers — RWAHub` : "Role — RWAHub",
+      job?.description ?? "Open role at RWAHub.",
     );
   },
 });

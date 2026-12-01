@@ -1,4 +1,4 @@
-﻿import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import AppPlatformShell, { DemoPanel } from "@/components/app/AppPlatformShell";
 import { pageSeo } from "@/lib/seo";
 
@@ -6,7 +6,7 @@ export const Route = createFileRoute("/app/admin")({
   component: Page,
   head: () =>
     pageSeo(
-      "Administrative dashboard — RWA Hub",
+      "Administrative dashboard — RWAHub",
       "Demonstration link to company administration. Not an issuer operations console.",
     ),
 });

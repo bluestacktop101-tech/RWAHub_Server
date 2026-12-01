@@ -1,11 +1,11 @@
-﻿import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import AppPlatformShell, { DemoPanel } from "@/components/app/AppPlatformShell";
 import { pageSeo } from "@/lib/seo";
 
 export const Route = createFileRoute("/app/issuance")({
   component: Page,
   head: () =>
-    pageSeo("Asset issuance — RWA Hub", "Demonstration issuance screens. Nothing is written to a production registry."),
+    pageSeo("Asset issuance — RWAHub", "Demonstration issuance screens. Nothing is written to a production registry."),
 });
 
 function Page() {

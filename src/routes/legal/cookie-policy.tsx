@@ -5,8 +5,8 @@ export const Route = createFileRoute("/legal/cookie-policy")({
   component: () => <LegalDraftPage draftId="cookie-policy" />,
   head: () => ({
     meta: [
-      { title: "Cookie Policy — RWA Hub" },
-      { name: "description", content: "Cookie Policy for the RWA Hub website." },
+      { title: "Cookie Policy — RWAHub" },
+      { name: "description", content: "Cookie Policy for the RWAHub website." },
     ],
   }),
 });

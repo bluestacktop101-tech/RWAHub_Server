@@ -7,8 +7,8 @@ export const Route = createFileRoute("/resources/developer-documentation")({
   component: DeveloperDocumentationPage,
   head: () =>
     pageSeo(
-      "Developer Documentation — RWA Hub",
-      "How the current RWA Hub application and server routes are organized, and which proposed services are not deployed.",
+      "Developer Documentation — RWAHub",
+      "How the current RWAHub application and server routes are organized, and which proposed services are not deployed.",
     ),
 });
 
@@ -17,7 +17,7 @@ function DeveloperDocumentationPage() {
     <DocumentArticle
       kicker="Resources"
       title="Developer documentation"
-      lede="Integration notes for the application that is in this repository."
+      lede="Integration notes for the Assetora application and catalog services."
       sections={developerDocSections}
     />
   );

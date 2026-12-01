@@ -1,26 +1,25 @@
 /**
- * CONFIDENTIAL — not imported by public routes or client bundles intended for visitors.
- * Store references to business plans, PRDs, and internal-only drafts here when needed by admin tools.
+ * Internal references only. Not imported by public pages.
  */
 export const internalDocuments = {
   businessPlans: [
     {
-      title: "Luxvora business plan, adapted source",
-      path: "Blockvora/Luxvora_Business_Plan.docx",
-      classification: "Internal. Financial scenarios are planning estimates, not RWA Hub results.",
+      title: "Assetora business plan",
+      path: "RWAHub_Assetora_V1.0/Assetora_Business_Plan_V1.0.docx",
+      classification: "Internal. Financial scenarios are planning estimates.",
     },
   ],
   productRequirements: [
     {
-      title: "Luxvora product requirements, adapted source",
-      path: "Blockvora/PRD.docx",
+      title: "Assetora product requirements",
+      path: "RWAHub_Assetora_V1.0/Assetora_PRD_V1.0.docx",
       owner: "Internal. Public pages carry a summary only.",
     },
   ],
   unreleasedPublications: [
     {
       title: "Non-disclosure agreement",
-      notes: "Template with blank parties and Swiss governing law. Not an approved RWA Hub agreement and not published.",
+      notes: "Internal agreement. Not published on the website.",
     },
   ],
 } as const;

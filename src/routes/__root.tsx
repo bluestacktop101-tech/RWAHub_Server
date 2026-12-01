@@ -52,7 +52,7 @@ export const Route = createRootRoute({
         { charSet: "utf-8" },
         { name: "viewport", content: "width=device-width, initial-scale=1" },
         { property: "og:type", content: "website" },
-        { property: "og:site_name", content: "RWA Hub" },
+        { property: "og:site_name", content: "RWAHub" },
         { property: "og:url", content: absoluteUrl(pathname) },
         { property: "og:image", content: absoluteUrl("/logo.png") },
         { name: "twitter:card", content: "summary" },

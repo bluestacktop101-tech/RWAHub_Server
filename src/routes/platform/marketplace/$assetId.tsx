@@ -10,7 +10,7 @@ export const Route = createFileRoute("/platform/marketplace/$assetId")({
   head: ({ params }) => {
     const asset = getMarketplaceAsset(params.assetId);
     return pageSeo(
-      asset ? `${asset.name} — RWA Hub` : "Asset — RWA Hub",
+      asset ? `${asset.name} — RWAHub` : "Asset — RWAHub",
       asset?.shortDescription ?? "Demonstration marketplace listing. Not available for investment.",
     );
   },

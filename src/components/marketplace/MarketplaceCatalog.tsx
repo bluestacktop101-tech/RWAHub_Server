@@ -21,7 +21,7 @@ export default function MarketplaceCatalog() {
             tag="Platform"
             title="Asset"
             highlight="marketplace"
-            description="Browse demonstration listings by category. All assets below are catalog samples without verified offering documentation. Investment and payment actions are disabled."
+            description="Browse the Assetora Market preview. These are demonstration listings, not open offerings. Investment and payment are disabled."
           />
 
           <div className="flex flex-wrap gap-2 mb-10">
@@ -59,6 +59,6 @@ export default function MarketplaceCatalog() {
 }
 
 export const marketplaceHead = pageSeo(
-  "Marketplace — RWA Hub",
+  "Marketplace — RWAHub",
   "Asset marketplace with demonstration listings across seven asset categories. Investment actions are disabled.",
 );

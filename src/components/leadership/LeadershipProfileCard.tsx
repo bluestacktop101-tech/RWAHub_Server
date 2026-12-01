@@ -33,52 +33,35 @@ export default function LeadershipProfileCard({ profile }: { profile: Leadership
                 <Linkedin size={16} aria-hidden />
                 LinkedIn profile
               </a>
-            ) : (
-              <p className="text-xs text-muted-foreground mt-3">Individual LinkedIn profile not published.</p>
-            )}
+            ) : null}
           </div>
         </div>
 
-        <Section
-          title="Biography"
-          content={
-            profile.biography ?? (
-              <p className="text-sm text-muted-foreground italic">
-                Biography not published. Only verified leadership information appears on this site.
-              </p>
-            )
-          }
-        />
-        <Section
-          title="Professional experience"
-          content={
-            profile.experience.length > 0 ? (
+        {profile.biography ? <Section title="Biography" content={<p className="text-sm text-muted-foreground">{profile.biography}</p>} /> : null}
+        {profile.experience.length > 0 ? (
+          <Section
+            title="Professional experience"
+            content={
               <ul className="list-disc ml-5 space-y-1 text-sm text-muted-foreground">
                 {profile.experience.map((item) => (
                   <li key={item}>{item}</li>
                 ))}
               </ul>
-            ) : (
-              <p className="text-sm text-muted-foreground italic">Professional history not published.</p>
-            )
-          }
-        />
-        <Section
-          title="Responsibilities"
-          content={
-            profile.responsibilities.length > 0 ? (
+            }
+          />
+        ) : null}
+        {profile.responsibilities.length > 0 ? (
+          <Section
+            title="Responsibilities"
+            content={
               <ul className="list-disc ml-5 space-y-1 text-sm text-muted-foreground">
                 {profile.responsibilities.map((item) => (
                   <li key={item}>{item}</li>
                 ))}
               </ul>
-            ) : (
-              <p className="text-sm text-muted-foreground italic">
-                Role-specific responsibilities not published beyond position title.
-              </p>
-            )
-          }
-        />
+            }
+          />
+        ) : null}
       </div>
     </article>
   );

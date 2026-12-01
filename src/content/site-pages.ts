@@ -16,8 +16,8 @@ export type SitePageContent = {
 const pages: Record<string, SitePageContent> = {
   "platform-overview": {
     meta: {
-      title: "Platform Overview — RWA Hub",
-      description: "Overview of RWA Hub platform modules, delivery status, and scope for real-world asset infrastructure.",
+      title: "Platform Overview — RWAHub",
+      description: "Overview of RWAHub platform modules, delivery status, and scope for real-world asset infrastructure.",
     },
     tag: "Platform",
     title: "Platform",
@@ -28,7 +28,7 @@ const pages: Record<string, SitePageContent> = {
     sections: [
       {
         heading: "Scope",
-        body: "RWA Hub combines catalog services, administrative APIs, and client sync for distributed deployments. Capabilities are labeled Operational, In development, or Planned on this site.",
+        body: "RWAHub combines catalog services, administrative APIs, and client sync for distributed deployments. Capabilities are labeled Operational, In development, or Planned on this site.",
       },
       {
         heading: "Current release",
@@ -42,8 +42,8 @@ const pages: Record<string, SitePageContent> = {
   },
   "platform-tokenization": {
     meta: {
-      title: "Asset Tokenization — RWA Hub",
-      description: "Tokenization workflows and data models for real-world assets on RWA Hub.",
+      title: "Asset Tokenization — RWAHub",
+      description: "Tokenization workflows and data models for real-world assets on RWAHub.",
     },
     tag: "Platform",
     title: "Asset",
@@ -69,8 +69,8 @@ const pages: Record<string, SitePageContent> = {
   },
   "platform-investor-dashboard": {
     meta: {
-      title: "Investor Dashboard — RWA Hub",
-      description: "Planned investor portfolio and activity views on RWA Hub.",
+      title: "Investor Dashboard — RWAHub",
+      description: "Planned investor portfolio and activity views on RWAHub.",
     },
     tag: "Platform",
     title: "Investor",
@@ -96,8 +96,8 @@ const pages: Record<string, SitePageContent> = {
   },
   "platform-issuance": {
     meta: {
-      title: "Asset Issuance — RWA Hub",
-      description: "Issuance and administration APIs for asset sponsors on RWA Hub.",
+      title: "Asset Issuance — RWAHub",
+      description: "Issuance and administration APIs for asset sponsors on RWAHub.",
     },
     tag: "Platform",
     title: "Asset",
@@ -121,8 +121,8 @@ const pages: Record<string, SitePageContent> = {
   },
   "solutions-investors": {
     meta: {
-      title: "Solutions for Investors — RWA Hub",
-      description: "How investors use RWA Hub marketplace and planned portfolio services.",
+      title: "Solutions for Investors — RWAHub",
+      description: "How investors use RWAHub marketplace and planned portfolio services.",
     },
     tag: "Solutions",
     title: "For",
@@ -142,7 +142,7 @@ const pages: Record<string, SitePageContent> = {
   },
   "solutions-issuers": {
     meta: {
-      title: "Solutions for Asset Issuers — RWA Hub",
+      title: "Solutions for Asset Issuers — RWAHub",
       description: "Issuance, catalog publication, and administration for asset sponsors.",
     },
     tag: "Solutions",
@@ -152,7 +152,7 @@ const pages: Record<string, SitePageContent> = {
     sections: [
       {
         heading: "Issuer workflow",
-        body: "Sponsors work with RWA Hub to configure asset records, supply parameters, and listing metadata before publication to the catalog.",
+        body: "Sponsors work with RWAHub to configure asset records, supply parameters, and listing metadata before publication to the catalog.",
       },
       {
         heading: "Partnership",
@@ -163,8 +163,8 @@ const pages: Record<string, SitePageContent> = {
   },
   "solutions-institutions": {
     meta: {
-      title: "Solutions for Institutions — RWA Hub",
-      description: "Institutional access, administration, and integration paths on RWA Hub.",
+      title: "Solutions for Institutions — RWAHub",
+      description: "Institutional access, administration, and integration paths on RWAHub.",
     },
     tag: "Solutions",
     title: "For",
@@ -185,8 +185,8 @@ const pages: Record<string, SitePageContent> = {
   },
   "solutions-asset-managers": {
     meta: {
-      title: "Solutions for Asset Managers — RWA Hub",
-      description: "Asset manager tooling for tokenized products on RWA Hub.",
+      title: "Solutions for Asset Managers — RWAHub",
+      description: "Asset manager tooling for tokenized products on RWAHub.",
     },
     tag: "Solutions",
     title: "For asset",
@@ -207,7 +207,7 @@ const pages: Record<string, SitePageContent> = {
   },
   "tech-blockchain": {
     meta: {
-      title: "Blockchain Infrastructure — RWA Hub",
+      title: "Blockchain Infrastructure — RWAHub",
       description: "Catalog, sync, and planned on-chain settlement services.",
     },
     tag: "Technology",
@@ -217,7 +217,7 @@ const pages: Record<string, SitePageContent> = {
     sections: [
       {
         heading: "Operational services",
-        body: "Health, sync, records, and administrative routes run on the Nitro server bundle. Clients synchronize catalog JSON and operational telemetry.",
+        body: "Health, synchronization, records, and administration run on the catalog service.",
         bullets: ["GET /health", "POST /sync", "Records routes for assets and users"],
       },
       {
@@ -229,13 +229,13 @@ const pages: Record<string, SitePageContent> = {
   },
   "tech-architecture": {
     meta: {
-      title: "Technical Architecture — RWA Hub",
-      description: "Application architecture for the RWA Hub web client and API tier.",
+      title: "Technical Architecture — RWAHub",
+      description: "Application architecture for the RWAHub web client and API tier.",
     },
     tag: "Technology",
     title: "Technical",
     highlight: "architecture",
-    description: "TanStack Start client, Nitro API routes, and file-backed catalog with optional Supabase for operational data.",
+    description: "Assetora web application, catalog service, and operational records.",
     sections: [
       {
         heading: "Client",
@@ -243,7 +243,7 @@ const pages: Record<string, SitePageContent> = {
       },
       {
         heading: "API tier",
-        body: "Catalog logic is centralized in a shared module consumed by Vite dev middleware and production Nitro route handlers.",
+        body: "Catalog logic is shared by the development server and the production catalog service.",
       },
       {
         heading: "Data",
@@ -254,8 +254,8 @@ const pages: Record<string, SitePageContent> = {
   },
   "tech-smart-contracts": {
     meta: {
-      title: "Smart Contracts — RWA Hub",
-      description: "Planned on-chain contract architecture for RWA Hub.",
+      title: "Smart Contracts — RWAHub",
+      description: "Planned on-chain contract architecture for RWAHub.",
     },
     tag: "Technology",
     title: "Smart",
@@ -276,8 +276,8 @@ const pages: Record<string, SitePageContent> = {
   },
   "tech-security": {
     meta: {
-      title: "Security — RWA Hub",
-      description: "Security controls for RWA Hub applications and APIs.",
+      title: "Security — RWAHub",
+      description: "Security controls for RWAHub applications and APIs.",
     },
     tag: "Technology",
     title: "Platform",
@@ -302,7 +302,7 @@ const pages: Record<string, SitePageContent> = {
   },
   "tech-compliance": {
     meta: {
-      title: "Compliance — RWA Hub",
+      title: "Compliance — RWAHub",
       description: "Compliance-oriented design for onboarding and transaction controls.",
     },
     tag: "Technology",
@@ -313,7 +313,7 @@ const pages: Record<string, SitePageContent> = {
     sections: [
       {
         heading: "Design principles",
-        body: "Eligibility checks and document retention hooks are integrated into application flows as modules mature. RWA Hub provides technology, not legal advice.",
+        body: "Eligibility checks and document retention hooks are integrated into application flows as modules mature. RWAHub provides technology, not legal advice.",
       },
       {
         heading: "Issuer responsibility",
@@ -324,22 +324,17 @@ const pages: Record<string, SitePageContent> = {
   },
   "resources-whitepaper": {
     meta: {
-      title: "Whitepaper — RWA Hub",
-      description: "RWA Hub protocol and platform whitepaper publication status.",
+      title: "Assetora Whitepaper V1.0 — RWAHub",
+      description: "Assetora Whitepaper V1.0, the protocol design for RWAHub’s flagship product.",
     },
     tag: "Resources",
-    title: "Protocol",
-    highlight: "whitepaper",
-    description: "Technical and economic design document for the RWA Hub platform.",
-    publication: "not_yet_published",
+    title: "Assetora",
+    highlight: "Whitepaper V1.0",
+    description: "Protocol design and economic model for Assetora.",
     sections: [
       {
-        heading: "Publication status",
-        body: "The whitepaper is being prepared and is not available for download. This page will link to a PDF and revision history when published.",
-      },
-      {
-        heading: "Interim materials",
-        body: "Until publication, refer to the Platform Overview, Technical Architecture, and Roadmap pages for accurate delivery status.",
+        heading: "Published document",
+        body: "Assetora Whitepaper V1.0 is available on the whitepaper page, including the downloadable PDF.",
       },
     ],
     related: [
@@ -349,40 +344,38 @@ const pages: Record<string, SitePageContent> = {
   },
   "resources-documentation": {
     meta: {
-      title: "Documentation — RWA Hub",
-      description: "Developer and operator documentation for RWA Hub.",
+      title: "Documentation — RWAHub",
+      description: "Developer and operator documentation for RWAHub.",
     },
     tag: "Resources",
     title: "Product",
     highlight: "documentation",
     description: "API reference, deployment guides, and integration manuals.",
-    publication: "not_yet_published",
     sections: [
       {
         heading: "Publication status",
-        body: "A consolidated documentation site is not yet published. Operational behavior of sync and records routes is summarized under Technology pages.",
+        body: "Product, developer, and API documentation are published under Resources. Technical Architecture describes the current release.",
       },
       {
         heading: "What exists today",
-        body: "Engineering teams deploying private instances use in-repository catalog modules and route handlers. A public OpenAPI bundle will be released when documentation is published.",
+        body: "Catalog services support synchronization and asset and user records. A public OpenAPI file will follow the current API reference.",
       },
     ],
     related: [{ label: "Technical Architecture", to: "/technology/technical-architecture" }],
   },
   "resources-product-documentation": {
     meta: {
-      title: "Product Documentation — RWA Hub",
+      title: "Product Documentation — RWAHub",
       description: "Product capability documentation and publication status.",
     },
     tag: "Resources",
     title: "Product",
     highlight: "documentation",
-    description: "End-user and operator guides for RWA Hub product surfaces.",
-    publication: "not_yet_published",
+    description: "End-user and operator guides for RWAHub product surfaces.",
     sections: [
       {
         heading: "Publication status",
-        body: "Product documentation is not yet published as a consolidated guide. Platform Overview and in-app demo areas describe current scope.",
+        body: "The Assetora product documentation summarizes Market, Mint, Verify, Vault, Fraction, and Exchange, and separates the working marketplace preview from planned investment and trading.",
       },
       {
         heading: "Available today",
@@ -396,22 +389,21 @@ const pages: Record<string, SitePageContent> = {
   },
   "resources-developer-documentation": {
     meta: {
-      title: "Developer Documentation — RWA Hub",
+      title: "Developer Documentation — RWAHub",
       description: "Integration and deployment documentation for developers.",
     },
     tag: "Resources",
     title: "Developer",
     highlight: "documentation",
     description: "Environment setup, sync patterns, and deployment notes.",
-    publication: "not_yet_published",
     sections: [
       {
         heading: "Publication status",
-        body: "A public developer portal is not yet published. Private deployments use in-repository modules documented under Technology pages.",
+        body: "Developer documentation for the Assetora catalog service is published on this site.",
       },
       {
         heading: "Interim reference",
-        body: "Technical Architecture and Security pages summarize components without exposing confidential internal PRDs.",
+        body: "Technical Architecture describes the current release. The API reference lists the catalog routes.",
       },
     ],
     related: [
@@ -421,22 +413,21 @@ const pages: Record<string, SitePageContent> = {
   },
   "resources-api-reference": {
     meta: {
-      title: "API Reference — RWA Hub",
+      title: "API Reference — RWAHub",
       description: "HTTP API reference publication status.",
     },
     tag: "Resources",
     title: "API",
     highlight: "reference",
     description: "Catalog, records, and administration HTTP endpoints.",
-    publication: "not_yet_published",
     sections: [
       {
         heading: "Publication status",
-        body: "An OpenAPI bundle and interactive reference are not yet published. Behavior of deployed catalog routes is summarized under Technical Architecture.",
+        body: "The catalog API is documented on the API reference page.",
       },
       {
         heading: "Operational endpoints",
-        body: "Production instances expose documented sync and records routes when configured. Schemas are not fabricated on this page.",
+        body: "The catalog service exposes synchronization and record routes for configured deployments.",
       },
     ],
     related: [
@@ -446,7 +437,7 @@ const pages: Record<string, SitePageContent> = {
   },
   "resources-roadmap": {
     meta: {
-      title: "Roadmap — RWA Hub",
+      title: "Roadmap — RWAHub",
       description: "Product development milestones and delivery status.",
     },
     tag: "Resources",
@@ -456,7 +447,7 @@ const pages: Record<string, SitePageContent> = {
     sections: [
       {
         heading: "Milestones",
-        body: "Roadmap items use the same Operational / In development / Planned labels as platform capabilities. We do not publish revenue or growth targets on this page.",
+        body: "Roadmap items use Operational, In development, and Planned labels. Revenue and growth targets are outside this page.",
         bullets: [
           "Digital asset marketplace — Operational",
           "Platform sync and records API — Operational",
@@ -470,13 +461,13 @@ const pages: Record<string, SitePageContent> = {
   },
   "resources-insights": {
     meta: {
-      title: "Insights — RWA Hub",
-      description: "Company updates and practical entry points for RWA Hub stakeholders.",
+      title: "Insights — RWAHub",
+      description: "Company updates and practical entry points for RWAHub stakeholders.",
     },
     tag: "Resources",
     title: "Company",
     highlight: "insights",
-    description: "Curated links to careers, architecture, and corporate information. We do not publish fabricated news or performance data.",
+    description: "Links to careers, architecture, and corporate information.",
     sections: [
       {
         heading: "Updates",
@@ -495,8 +486,8 @@ const pages: Record<string, SitePageContent> = {
   },
   "resources-faq": {
     meta: {
-      title: "FAQ — RWA Hub",
-      description: "Frequently asked questions about RWA Hub products and policies.",
+      title: "FAQ — RWAHub",
+      description: "Frequently asked questions about RWAHub products and policies.",
     },
     tag: "Resources",
     title: "Frequently asked",
@@ -504,8 +495,8 @@ const pages: Record<string, SitePageContent> = {
     description: "Common questions about platform scope, listings, and resources.",
     sections: [
       {
-        heading: "What does RWA Hub provide?",
-        body: "RWA Hub builds software infrastructure for tokenized real-world assets: catalog, APIs, and administration tooling. We are not a registered broker-dealer or investment adviser unless separately disclosed.",
+        heading: "What does RWAHub provide?",
+        body: "RWAHub builds software infrastructure for tokenized real-world assets: catalog, APIs, and administration tooling. We are not a registered broker-dealer or investment adviser unless separately disclosed.",
       },
       {
         heading: "Can I invest through this website?",
@@ -513,7 +504,7 @@ const pages: Record<string, SitePageContent> = {
       },
       {
         heading: "Where are the whitepaper and API docs?",
-        body: "The whitepaper and consolidated documentation are not yet published. Pages for those resources explain status explicitly.",
+        body: "The Assetora Whitepaper V1.0, product documentation, developer documentation, and API reference are published under Resources.",
       },
       {
         heading: "How is feature availability shown?",
@@ -524,13 +515,13 @@ const pages: Record<string, SitePageContent> = {
   },
   "legal-terms": {
     meta: {
-      title: "Terms of Service — RWA Hub",
-      description: "Terms governing use of RWA Hub websites and services.",
+      title: "Terms of Service — RWAHub",
+      description: "Terms governing use of RWAHub websites and services.",
     },
     tag: "Legal",
     title: "Terms of",
     highlight: "service",
-    description: "Last updated: 2026. Governs access to rwahubassets.com and related properties operated by RWA Hub.",
+    description: "Last updated: 2026. Governs access to rwahubassets.com and related properties operated by RWAHub.",
     sections: [
       {
         heading: "Acceptance",
@@ -552,8 +543,8 @@ const pages: Record<string, SitePageContent> = {
   },
   "legal-privacy": {
     meta: {
-      title: "Privacy Policy — RWA Hub",
-      description: "How RWA Hub handles personal information.",
+      title: "Privacy Policy — RWAHub",
+      description: "How RWAHub handles personal information.",
     },
     tag: "Legal",
     title: "Privacy",
@@ -576,7 +567,7 @@ const pages: Record<string, SitePageContent> = {
   },
   "legal-risk": {
     meta: {
-      title: "Risk Disclosure — RWA Hub",
+      title: "Risk Disclosure — RWAHub",
       description: "Risk factors for digital and tokenized real-world assets.",
     },
     tag: "Legal",
@@ -604,17 +595,17 @@ const pages: Record<string, SitePageContent> = {
   },
   "legal-regulatory": {
     meta: {
-      title: "Regulatory Information — RWA Hub",
-      description: "Regulatory posture and disclosures for RWA Hub.",
+      title: "Regulatory Information — RWAHub",
+      description: "Regulatory posture and disclosures for RWAHub.",
     },
     tag: "Legal",
     title: "Regulatory",
     highlight: "information",
-    description: "RWA Hub provides financial technology. Regulatory status depends on product and jurisdiction.",
+    description: "RWAHub provides financial technology. Regulatory status depends on product and jurisdiction.",
     sections: [
       {
         heading: "Corporate",
-        body: "RWA Hub is headquartered in Miami, Florida. Specific licenses or registrations applying to products or entities will be disclosed in offering materials where required.",
+        body: "RWAHub is headquartered in Miami, Florida. Specific licenses or registrations applying to products or entities will be disclosed in offering materials where required.",
       },
       {
         heading: "Issuer obligations",

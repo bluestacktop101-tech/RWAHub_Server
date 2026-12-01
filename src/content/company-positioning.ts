@@ -7,7 +7,7 @@ export const productStatusLabels: Record<ProductStatus, string> = {
 };
 
 export const companyPositioning =
-  "RWA Hub is a blockchain technology company building infrastructure for real-world asset tokenization, fractional ownership, digital asset management, and compliant asset transactions.";
+  "RWAHub is a blockchain technology company based in Miami. Assetora, its flagship product, is the infrastructure for real-world asset tokenization, fractional ownership, and marketplace access.";
 
 export const capabilityAreas: {
   id: string;
@@ -23,47 +23,47 @@ export const capabilityAreas: {
   },
   {
     id: "fractional",
-    title: "Fractional ownership infrastructure",
+    title: "Assetora Fraction",
     description: "Token supply models, holder records, and participation rules for subdivided economic interest in underlying assets.",
     status: "in_development",
   },
   {
     id: "marketplace",
-    title: "Digital asset marketplace",
-    description: "Catalog and listing surfaces for asset discovery, with standardized categories, documentation references, and listing status.",
+    title: "Assetora Market",
+    description: "A working catalog preview for asset discovery. Listings are demonstration records. Investment and secondary trading are planned.",
     status: "operational",
   },
   {
     id: "portfolio",
-    title: "Investor portfolio management",
+    title: "Assetora portfolio",
     description: "Consolidated position views, activity history, and distribution reporting for end investors and asset sponsors.",
     status: "planned",
   },
   {
     id: "issuance",
-    title: "Asset issuance and administration",
+    title: "Assetora Mint",
     description: "Issuer tooling and server APIs for creating, updating, and governing asset records across the platform lifecycle.",
     status: "in_development",
   },
   {
     id: "settlement",
-    title: "Blockchain-based settlement",
+    title: "Assetora Exchange",
     description: "Settlement rails that reconcile transfers against on-chain state and off-chain legal records.",
     status: "planned",
   },
   {
     id: "compliance",
-    title: "Compliance infrastructure",
+    title: "Assetora Verify",
     description: "Investor eligibility, identity checks, and jurisdiction-aware controls embedded in onboarding and transaction paths.",
     status: "in_development",
   },
   {
     id: "institutional",
-    title: "Institutional asset management solutions",
-    description: "Multi-entity workflows, delegated administration, and reporting interfaces for sponsors and service providers.",
+    title: "Assetora Vault",
+    description: "Physical custody coordination, inventory records, and release procedures for assets held against issued interests.",
     status: "planned",
   },
 ];
 
 export const productStatusDisclaimer =
-  "Capabilities marked Operational are available in the current platform release. In development items are actively being built; Planned items are on the product roadmap and not yet offered.";
+  "Operational means the capability is available in the current release. In development means the work is underway. Planned means the capability is on the roadmap and is not yet offered.";

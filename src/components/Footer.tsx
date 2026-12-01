@@ -17,10 +17,10 @@ export default function Footer() {
           <div className="lg:col-span-2">
             <Link to="/" className="flex items-center gap-2.5">
               <img src="/logo.png" alt="" className="h-8 w-8" />
-              <span className="font-display text-lg font-semibold text-[#333]">RWA Hub</span>
+              <span className="font-display text-lg font-semibold text-[#333]">{verifiedCorporate.brandName}</span>
             </Link>
             <p className="mt-4 max-w-sm text-lg leading-relaxed text-[#666]">
-              Blockchain technology company building infrastructure for real-world asset tokenization, marketplace
+              Blockchain technology company. Assetora is the platform for real-world asset tokenization, marketplace
               access, and asset administration.
             </p>
             <a
@@ -79,7 +79,7 @@ export default function Footer() {
             This website provides company and product information. It is not an offer to sell or a solicitation to buy
             any security or digital asset.
           </p>
-          <p className="text-base text-[#333]">© {new Date().getFullYear()} RWA Hub. All rights reserved.</p>
+          <p className="text-base text-[#333]">© {new Date().getFullYear()} RWAHub. All rights reserved.</p>
         </div>
       </div>
     </footer>

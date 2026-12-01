@@ -1,11 +1,11 @@
-﻿import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import AppPlatformShell, { DemoPanel } from "@/components/app/AppPlatformShell";
 import { pageSeo } from "@/lib/seo";
 
 export const Route = createFileRoute("/app/wallet")({
   component: Page,
   head: () =>
-    pageSeo("Wallet connection — RWA Hub", "Demonstration wallet screen. Wallet connection is disabled."),
+    pageSeo("Wallet connection — RWAHub", "Demonstration wallet screen. Wallet connection is disabled."),
 });
 
 function Page() {

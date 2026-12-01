@@ -4,25 +4,25 @@ import type { ProductStatus } from "@/content/company-positioning";
 type Topic = { name: string; summary: string; status: ProductStatus };
 
 const topics: Topic[] = [
-  { name: "System architecture", summary: "React client (TanStack Start) + Nitro API routes + bundled catalog JSON.", status: "operational" },
-  { name: "Blockchain integration", summary: "Planned EVM interfaces; catalog sync is off-chain today.", status: "planned" },
-  { name: "Smart contract architecture", summary: "No production token contracts published; design references ERC-20 for fungible fund units only.", status: "planned" },
-  { name: "Asset tokenization engine", summary: "Record metadata and supply fields in catalog module; mint pipelines in development.", status: "in_development" },
-  { name: "Identity & compliance services", summary: "Server-side admin and hiring flows; investor KYC modules in development.", status: "in_development" },
-  { name: "Asset registry", summary: "File-backed catalog and REST records for assets/users.", status: "operational" },
-  { name: "Transaction processing", summary: "No live on-chain settlement; demonstration UI only in /app.", status: "planned" },
-  { name: "Data storage", summary: "Catalog bundle, optional Supabase for applications/admin, local logs for sync.", status: "operational" },
-  { name: "API infrastructure", summary: "/health, /sync, /getkey, /records/* Nitro routes.", status: "operational" },
-  { name: "Wallet integration", summary: "Demonstration connect UI without binding to production balances.", status: "planned" },
-  { name: "Security architecture", summary: "Service-role keys server-side; admin password gating.", status: "operational" },
-  { name: "Monitoring & observability", summary: "Sync logging and PC telemetry; formal APM not published.", status: "in_development" },
+  { name: "System architecture", summary: "Assetora web application and catalog service.", status: "operational" },
+  { name: "Blockchain integration", summary: "Planned network interfaces. Catalog synchronization is off-chain today.", status: "planned" },
+  { name: "Smart contract architecture", summary: "Production token contracts are not released. ERC-20 is a candidate for fungible units.", status: "planned" },
+  { name: "Assetora Mint", summary: "Asset metadata and supply fields are available. Production minting is in development.", status: "in_development" },
+  { name: "Assetora Verify", summary: "Identity and eligibility checks are in development.", status: "in_development" },
+  { name: "Asset registry", summary: "Catalog records for assets and users.", status: "operational" },
+  { name: "Assetora Exchange", summary: "No live settlement. Trading screens are a preview.", status: "planned" },
+  { name: "Data storage", summary: "Catalog records, with optional operational storage for applications and administration.", status: "operational" },
+  { name: "API infrastructure", summary: "Health, catalog sync, and asset and user record routes.", status: "operational" },
+  { name: "Wallet integration", summary: "Preview screen. Wallet connection is not available.", status: "planned" },
+  { name: "Security architecture", summary: "Administrative access is restricted to authorized operators.", status: "operational" },
+  { name: "Monitoring", summary: "Operational event logging is in development.", status: "in_development" },
 ];
 
 const standards: { id: string; status: "not_deployed" | "proposed"; note: string }[] = [
-  { id: "ERC-20", status: "proposed", note: "Fungible fund or unit tokens in roadmap designs; not deployed in production repo." },
-  { id: "ERC-721", status: "not_deployed", note: "Unique asset representations discussed; no verified mainnet contract in codebase." },
-  { id: "ERC-1155", status: "not_deployed", note: "Semi-fungible bundles not implemented." },
-  { id: "ERC-3643", status: "not_deployed", note: "Permissioned token standard referenced for compliance use cases; not integrated." },
+  { id: "ERC-20", status: "proposed", note: "Candidate standard for fungible units. Not in production." },
+  { id: "ERC-721", status: "not_deployed", note: "Candidate standard for unique assets. Not in production." },
+  { id: "ERC-1155", status: "not_deployed", note: "Candidate standard for unit-based holdings. Not in production." },
+  { id: "ERC-3643", status: "not_deployed", note: "Candidate standard for permissioned transfers. Not in production." },
 ];
 
 export default function PlatformTechnicalOverview() {
@@ -52,8 +52,7 @@ export default function PlatformTechnicalOverview() {
       <section>
         <h2 className="font-display text-2xl font-semibold text-foreground mb-3">Token standards</h2>
         <p className="text-sm text-muted-foreground mb-6">
-          Standards are listed as proposed or not deployed unless contract code and addresses exist in the repository and
-          deployment configuration.
+          Standards are proposed or not in production until a network and contract addresses are selected.
         </p>
         <table className="w-full text-sm border border-border rounded-lg overflow-hidden">
           <thead className="bg-secondary/50 text-xs uppercase tracking-wider text-muted-foreground">
@@ -80,7 +79,7 @@ export default function PlatformTechnicalOverview() {
         <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
           <li className="list-disc ml-5">Public clients read approved summaries. Wallet signatures authorize chain actions. The application does not collect private keys.</li>
           <li className="list-disc ml-5">Legal entitlement, physical custody, and token balances are separate records. None of the three establishes the other two.</li>
-          <li className="list-disc ml-5">Proposed contract modules are an asset registry, token factory, compliance checks, marketplace, escrow, and lifecycle. They are not in this repository.</li>
+          <li className="list-disc ml-5">Proposed contract modules are an asset registry, token factory, compliance checks, marketplace, escrow, and lifecycle. They are not in the current release.</li>
           <li className="list-disc ml-5">The pilot design is one EVM network, one asset structure, and one settlement asset. Ethereum and Polygon are candidates only.</li>
         </ul>
       </section>
@@ -100,15 +99,15 @@ function DeployedArchitectureDiagram() {
           Web client
         </text>
         <text x="120" y="72" textAnchor="middle" fill="currentColor" fontSize="10" opacity="0.7">
-          TanStack Start
+          Assetora
         </text>
 
         <rect x="260" y="20" width="200" height="70" rx="8" fill="none" stroke="currentColor" strokeOpacity="0.35" />
         <text x="360" y="55" textAnchor="middle" fill="currentColor" fontSize="13" fontWeight="600">
-          Nitro API
+          Catalog API
         </text>
         <text x="360" y="72" textAnchor="middle" fill="currentColor" fontSize="10" opacity="0.7">
-          sync · records · getkey
+          sync · records
         </text>
 
         <rect x="500" y="20" width="200" height="70" rx="8" fill="none" stroke="currentColor" strokeOpacity="0.35" />

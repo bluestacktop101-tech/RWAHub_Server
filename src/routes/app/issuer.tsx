@@ -1,11 +1,11 @@
-﻿import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import AppPlatformShell, { DemoPanel } from "@/components/app/AppPlatformShell";
 import { pageSeo } from "@/lib/seo";
 
 export const Route = createFileRoute("/app/issuer")({
   component: Page,
   head: () =>
-    pageSeo("Asset issuer dashboard — RWA Hub", "Demonstration sponsor console. Issuance is not connected to production."),
+    pageSeo("Asset issuer dashboard — RWAHub", "Demonstration sponsor console. Issuance is not connected to production."),
 });
 
 function Page() {

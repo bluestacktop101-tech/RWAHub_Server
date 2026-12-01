@@ -1,4 +1,4 @@
-﻿import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import AppPlatformShell, { DemoPanel } from "@/components/app/AppPlatformShell";
 import { pageSeo } from "@/lib/seo";
 
@@ -6,7 +6,7 @@ export const Route = createFileRoute("/app/identity")({
   component: Page,
   head: () =>
     pageSeo(
-      "Identity verification — RWA Hub",
+      "Identity verification — RWAHub",
       "Demonstration identity form. Submissions are not stored as production records.",
     ),
 });

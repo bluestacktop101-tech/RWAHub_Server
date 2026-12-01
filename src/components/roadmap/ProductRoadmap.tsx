@@ -11,8 +11,7 @@ export default function ProductRoadmap() {
   return (
     <div className="space-y-12">
       <p className="text-sm text-muted-foreground leading-relaxed max-w-3xl">
-        Statuses are Planned, In Development, Testing, or Completed, based on what this repository and approved
-        company information actually show. No milestone is marked Completed.
+        Statuses are Planned, In Development, Testing, or Completed. No milestone is marked Completed.
       </p>
       {roadmapPhases.map((phase, phaseIndex) => (
         <section key={phase.id} className="border-t border-border pt-8">

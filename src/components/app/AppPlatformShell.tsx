@@ -36,8 +36,8 @@ export default function AppPlatformShell({
 
           <div className="flex flex-col lg:flex-row gap-8">
             <aside className="lg:w-56 shrink-0">
-              <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-3">Application</p>
-              <nav aria-label="Demonstration application" className="flex lg:flex-col flex-wrap gap-1">
+              <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-3">Assetora</p>
+              <nav aria-label="Assetora platform preview" className="flex lg:flex-col flex-wrap gap-1">
                 {appLinks.map((link) => (
                   <Link
                     key={link.to}

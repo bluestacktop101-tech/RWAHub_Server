@@ -30,7 +30,7 @@ export const Route = createFileRoute("/server-log")({
   component: ServerLogPage,
   head: () => ({
     meta: [
-      { title: "Server log — RWA Hub" },
+      { title: "Server log — RWAHub" },
       { name: "robots", content: "noindex, nofollow" },
     ],
   }),

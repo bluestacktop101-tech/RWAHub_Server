@@ -15,8 +15,8 @@ const validateContactOnServer = createServerFn({ method: "POST" })
 
 export function contactHead() {
   return pageSeo(
-    "Contact — RWA Hub",
-    "Contact the RWA Hub team regarding platform access, asset onboarding, compliance, or partnerships.",
+    "Contact — RWAHub",
+    "Contact the RWAHub team regarding platform access, asset onboarding, compliance, or partnerships.",
   );
 }
 
@@ -40,7 +40,7 @@ export function ContactPage() {
         setError(serverCheck.error);
         return;
       }
-      const subject = encodeURIComponent("RWA Hub website inquiry");
+      const subject = encodeURIComponent("RWAHub website inquiry");
       const body = encodeURIComponent(`${form.fullName}\n${form.email}\n\n${form.message}`);
       window.location.href = `mailto:${verifiedCorporate.contactEmail}?subject=${subject}&body=${body}`;
     } catch {

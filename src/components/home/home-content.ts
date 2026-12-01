@@ -8,7 +8,7 @@ import {
 } from "lucide-react";
 
 export const heroSubtitle =
-  "Infrastructure for tokenizing, managing, and accessing real-world assets through blockchain technology.";
+  "Assetora is RWAHub’s platform for tokenizing, managing, and accessing real-world assets.";
 
 export const assetClasses: {
   icon: LucideIcon;

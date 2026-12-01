@@ -1,4 +1,4 @@
-﻿import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import PageLayout from "@/components/PageLayout";
 import SectionHeader from "@/components/SectionHeader";
 import ProductStatusBadge from "@/components/ProductStatusBadge";
@@ -7,7 +7,7 @@ export const Route = createFileRoute("/platform/investor-dashboard")({
   component: InvestorDashboardInfoPage,
   head: () => ({
     meta: [
-      { title: "Investor Dashboard — RWA Hub" },
+      { title: "Investor Dashboard — RWAHub" },
       { name: "description", content: "Investor dashboard product status and demonstration application entry." },
     ],
   }),

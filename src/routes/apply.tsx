@@ -15,9 +15,9 @@ export const Route = createFileRoute("/apply")({
   }),
   head: () => ({
     meta: [
-      { title: "Apply — RWA Hub" },
+      { title: "Apply — RWAHub" },
       { name: "description", content: "Submit your application to join the RWAHub team." },
-      { property: "og:title", content: "Apply — RWA Hub" },
+      { property: "og:title", content: "Apply — RWAHub" },
       { property: "og:description", content: "Submit your application to join the RWAHub team." },
     ],
   }),
@@ -190,7 +190,7 @@ function ApplyPage() {
               </div>
               <h1 className="mt-6 font-display text-2xl font-semibold leading-tight tracking-tight text-neutral-900 md:text-[1.65rem]">
                 {roleTitle}{" "}
-                <span className="font-normal text-neutral-500">@ RWA Hub</span>
+                <span className="font-normal text-neutral-500">@ RWAHub</span>
               </h1>
               <p className="mt-3 text-sm text-neutral-600">
                 Complete the form to submit your application. Fields marked with{" "}

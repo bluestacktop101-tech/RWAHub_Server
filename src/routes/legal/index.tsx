@@ -14,7 +14,7 @@ export const Route = createFileRoute("/legal/")({
   component: LegalIndexPage,
   head: () => ({
     meta: [
-      { title: "Legal — RWA Hub" },
+      { title: "Legal — RWAHub" },
       { name: "description", content: "Terms, privacy, risk, cookies, regulatory information, and investor eligibility." },
     ],
   }),

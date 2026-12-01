@@ -1,4 +1,4 @@
-﻿import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import PageLayout from "@/components/PageLayout";
 import SectionHeader from "@/components/SectionHeader";
 import PlatformTechnicalOverview from "@/components/technology/PlatformTechnicalOverview";
@@ -7,7 +7,7 @@ export const Route = createFileRoute("/technology/technical-architecture")({
   component: TechnicalArchitecturePage,
   head: () => ({
     meta: [
-      { title: "Technical Architecture — RWA Hub" },
+      { title: "Technical Architecture — RWAHub" },
       {
         name: "description",
         content:

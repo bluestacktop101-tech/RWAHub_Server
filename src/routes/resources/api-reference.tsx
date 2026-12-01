@@ -7,8 +7,8 @@ export const Route = createFileRoute("/resources/api-reference")({
   component: ApiReferencePage,
   head: () =>
     pageSeo(
-      "API Reference — RWA Hub",
-      "HTTP routes implemented by the RWA Hub catalog server. Proposed marketplace endpoints are listed separately and are not deployed.",
+      "API Reference — RWAHub",
+      "Catalog routes for Assetora. Marketplace trading endpoints are planned and are not in this release.",
     ),
 });
 

@@ -8,12 +8,12 @@ import { verifiedCorporate } from "@/config/verified-corporate";
 export function aboutHead() {
   return {
     meta: [
-      { title: "About Us — RWA Hub" },
+      { title: "About Us — RWAHub" },
       { name: "description", content: companyPositioning },
-      { property: "og:title", content: "About Us — RWA Hub" },
+      { property: "og:title", content: "About Us — RWAHub" },
       {
         property: "og:description",
-        content: "Corporate profile, mission, technology scope, and leadership for RWA Hub.",
+        content: "Corporate profile, mission, technology scope, and leadership for RWAHub.",
       },
     ],
   };
@@ -24,18 +24,14 @@ export function AboutPage() {
     <PageLayout>
       <section className="section-padding">
         <div className="page-frame">
-          <SectionHeader tag="Company" title="About" highlight="RWA Hub" description={companyPositioning} />
+          <SectionHeader tag="Company" title="About" highlight="RWAHub" description={companyPositioning} />
 
           <div className="grid gap-5 lg:grid-cols-2">
           <CorporateSection title="Company overview">
             <p>
-              {verifiedCorporate.brandName} builds software infrastructure for real-world asset tokenization,
-              marketplace catalogues, and administrative APIs. Public materials distinguish operational capabilities from
-              work in development and planned roadmap items.
-            </p>
-            <p className="mt-3">
-              We do not publish incorporation numbers, licenses, or partnership claims on this site until they are
-              verified and added through internal corporate configuration.
+              {verifiedCorporate.brandName} builds Assetora, software for real-world asset tokenization, marketplace
+              access, and asset administration. Public materials label each capability as operational, in development,
+              or planned.
             </p>
           </CorporateSection>
 
@@ -55,9 +51,9 @@ export function AboutPage() {
 
           <CorporateSection title="Business model">
             <p>
-              RWA Hub develops and operates platform software: marketplace and catalog services, records APIs for asset
-              and user administration, and client sync for distributed deployments. Commercial terms for issuers and
-              institutions are agreed separately; they are not published as generic marketing claims on this site.
+              {verifiedCorporate.brandName} develops and operates Assetora: the marketplace preview, catalog services,
+              and administration for asset and user records. Commercial terms for issuers and institutions are agreed
+              separately.
             </p>
           </CorporateSection>
 
@@ -68,36 +64,26 @@ export function AboutPage() {
               ))}
             </ul>
             <p className="mt-3">
-              See{" "}
-              <Link to="/technology/technical-architecture" className="text-primary hover:underline">
-                Technical Architecture
-              </Link>{" "}
-              for deployed vs proposed components and token standards.
+            See{" "}
+            <Link to="/technology/technical-architecture" className="text-primary hover:underline">
+              Technical Architecture
+            </Link>{" "}
+            for the current architecture and planned components.
             </p>
           </CorporateSection>
 
           <CorporateSection title="Company principles">
             <ul className="list-disc ml-5 space-y-2">
-              <li>Accurate product status labels (Operational, In development, Planned)</li>
-              <li>No marketing of unverified AUM, investor counts, or performance figures</li>
-              <li>Demonstration marketplace data clearly separated from production offerings</li>
-              <li>Compliance-aware design without substituting for legal or regulatory advice</li>
+              <li>Accurate product status labels: Operational, In development, and Planned</li>
+              <li>Demonstration marketplace listings kept separate from investment and trading</li>
+              <li>Compliance-aware design that does not replace legal or regulatory advice</li>
             </ul>
           </CorporateSection>
 
-          <CorporateSection title="Development history">
+          <CorporateSection title="Product direction">
             <p>
-              RWA Hub&apos;s public site and API tier have been iterated as an integrated TanStack Start client with Nitro
-              catalog routes and optional Supabase-backed hiring and administration features. A dated corporate timeline
-              is not published until verified historical records are on file.
-            </p>
-          </CorporateSection>
-
-          <CorporateSection title="Long-term strategy">
-            <p>
-              Expand tokenization workflows, compliance modules, investor and issuer consoles, and blockchain settlement
-              where supported by deployed contracts and legal structures. Priority remains truthful disclosure of what is
-              live today versus roadmap.
+              Assetora will expand tokenization, verification, custody records, and settlement as each capability is
+              ready. The public roadmap shows what is available now and what remains planned.
             </p>
             <p className="mt-3">
               <Link to="/resources/roadmap" className="text-primary hover:underline">

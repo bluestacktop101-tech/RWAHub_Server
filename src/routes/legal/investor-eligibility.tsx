@@ -5,8 +5,8 @@ export const Route = createFileRoute("/legal/investor-eligibility")({
   component: () => <LegalDraftPage draftId="investor-eligibility" />,
   head: () => ({
     meta: [
-      { title: "Investor Eligibility — RWA Hub" },
-      { name: "description", content: "Investor eligibility information for RWA Hub." },
+      { title: "Investor Eligibility — RWAHub" },
+      { name: "description", content: "Investor eligibility information for RWAHub." },
     ],
   }),
 });
