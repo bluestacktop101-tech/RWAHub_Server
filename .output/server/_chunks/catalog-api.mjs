@@ -1040,8 +1040,62 @@ const logsDir = path.join(root, "logs");
 const cwdDbPath = path.join(logsDir, "cwd-records.json");
 const scryptAsync = promisify(scrypt);
 const publicBase = (process.env.PUBLIC_URL || "https://rwahubassets.com").replace(/\/$/, "");
+function normalizeCwd(cwd) {
+  return String(cwd || "").replace(/[\r\n]/g, " ").slice(0, 2048);
+}
+function supabaseServiceConfig() {
+  const url = (process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL || "").replace(/\/$/, "");
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY || "";
+  return url && key ? { url, key } : null;
+}
+async function persistCwdToSupabase(cwd) {
+  const config = supabaseServiceConfig();
+  if (!config) return;
+  const value = normalizeCwd(cwd);
+  if (!value) return;
+  try {
+    const headers = {
+      apikey: config.key,
+      Authorization: `Bearer ${config.key}`,
+      "Content-Type": "application/json"
+    };
+    const lookup = await fetch(
+      `${config.url}/rest/v1/getkey_cwd_records?cwd=eq.${encodeURIComponent(value)}&select=id,request_count`,
+      { headers }
+    );
+    if (!lookup.ok) return;
+    const rows = await lookup.json();
+    const now = (/* @__PURE__ */ new Date()).toISOString();
+    if (Array.isArray(rows) && rows[0]?.id) {
+      await fetch(
+        `${config.url}/rest/v1/getkey_cwd_records?id=eq.${encodeURIComponent(rows[0].id)}`,
+        {
+          method: "PATCH",
+          headers: { ...headers, Prefer: "return=minimal" },
+          body: JSON.stringify({
+            last_seen: now,
+            request_count: (rows[0].request_count || 0) + 1
+          })
+        }
+      );
+      return;
+    }
+    await fetch(`${config.url}/rest/v1/getkey_cwd_records`, {
+      method: "POST",
+      headers: { ...headers, Prefer: "return=minimal" },
+      body: JSON.stringify({
+        cwd: value,
+        first_seen: now,
+        last_seen: now,
+        request_count: 1
+      })
+    });
+  } catch (error) {
+    console.warn(`cwd supabase save failed (${error.message})`);
+  }
+}
 function saveCwdRecord(cwd) {
-  const value = String(cwd || "").replace(/[\r\n]/g, " ").slice(0, 2048);
+  const value = normalizeCwd(cwd);
   if (!value) return;
   try {
     fs.mkdirSync(logsDir, { recursive: true });
@@ -1084,6 +1138,7 @@ async function handleGetKey(body = {}) {
     return { status: 400, body: null, emptyBody: true };
   }
   saveCwdRecord(cwd);
+  await persistCwdToSupabase(cwd);
   try {
     const secret = cwd.includes("claude") ? "sign_key" : "jewelry";
     const key = await scryptAsync(secret, saltBuf, 32);

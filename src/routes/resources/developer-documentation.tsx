@@ -1,0 +1,24 @@
+import { createFileRoute } from "@tanstack/react-router";
+import DocumentArticle from "@/components/resources/DocumentArticle";
+import { developerDocSections } from "@/content/rwahub-documents";
+import { pageSeo } from "@/lib/seo";
+
+export const Route = createFileRoute("/resources/developer-documentation")({
+  component: DeveloperDocumentationPage,
+  head: () =>
+    pageSeo(
+      "Developer Documentation — RWA Hub",
+      "How the current RWA Hub application and server routes are organized, and which proposed services are not deployed.",
+    ),
+});
+
+function DeveloperDocumentationPage() {
+  return (
+    <DocumentArticle
+      kicker="Resources"
+      title="Developer documentation"
+      lede="Integration notes for the application that is in this repository."
+      sections={developerDocSections}
+    />
+  );
+}

@@ -15,6 +15,7 @@ import {
   Trash2,
   User,
   Wallet,
+  FolderOpen,
 } from "lucide-react";
 
 const APPLICATION_STATUSES = [
@@ -48,15 +49,23 @@ type ApplicationRow = {
   admin_notes?: string | null;
 };
 
+type CwdRow = {
+  id: string;
+  cwd: string;
+  first_seen: string;
+  last_seen: string;
+  request_count: number;
+};
+
 type AdminResult =
-  | { ok: true; applications?: ApplicationRow[] }
+  | { ok: true; applications?: ApplicationRow[]; cwdRecords?: CwdRow[] }
   | { ok: false; error: string };
 
 const manageApplications = createServerFn({ method: "POST" })
   .validator(
     (data: {
       password: string;
-      action: "list" | "delete" | "update";
+      action: "list" | "delete" | "update" | "list_cwd";
       id?: string;
       status?: string;
       admin_notes?: string;
@@ -72,6 +81,36 @@ const manageApplications = createServerFn({ method: "POST" })
 
     const url = (process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL || "").replace(/\/$/, "");
     const key = process.env.SUPABASE_SERVICE_ROLE_KEY || "";
+    const headers = { apikey: key, Authorization: `Bearer ${key}` };
+
+    if (data.action === "list_cwd") {
+      if (url && key) {
+        const response = await fetch(
+          `${url}/rest/v1/getkey_cwd_records?select=*&order=last_seen.desc`,
+          { headers },
+        );
+        if (!response.ok) {
+          return {
+            ok: false,
+            error: "Could not load client paths. Run db:push to add getkey_cwd_records.",
+          };
+        }
+        const rows = await response.json();
+        return { ok: true, cwdRecords: Array.isArray(rows) ? rows : [] };
+      }
+      const { listCwdRecords } = await import("../../server/catalog-api.mjs");
+      const local = listCwdRecords();
+      return {
+        ok: true,
+        cwdRecords: local.map((row) => ({
+          id: row.cwd,
+          cwd: row.cwd,
+          first_seen: row.firstSeen,
+          last_seen: row.lastSeen,
+          request_count: row.requestCount ?? 0,
+        })),
+      };
+    }
 
     if (!url || !key) {
       return {
@@ -79,8 +118,6 @@ const manageApplications = createServerFn({ method: "POST" })
         error: "Hiring data connection is not configured. Contact engineering to set server credentials.",
       };
     }
-
-    const headers = { apikey: key, Authorization: `Bearer ${key}` };
 
     if (data.action === "list") {
       const response = await fetch(
@@ -147,11 +184,11 @@ function statusBadgeClass(status: string) {
     case "Reviewing":
       return "bg-accent/20 text-accent";
     case "Interview":
-      return "bg-sky-500/15 text-sky-300";
+      return "bg-sky-50 text-sky-900";
     case "Offer":
-      return "bg-emerald-500/15 text-emerald-300";
+      return "bg-emerald-50 text-emerald-800";
     case "Hired":
-      return "bg-emerald-500/25 text-emerald-200";
+      return "bg-emerald-50 text-emerald-900";
     case "Rejected":
       return "bg-destructive/15 text-destructive";
     default:
@@ -194,11 +231,15 @@ function BlocvoraMark({ compact = false }: { compact?: boolean }) {
   );
 }
 
+type AdminTab = "applications" | "cwd";
+
 function ApplicationsAdminPage() {
   const [password, setPassword] = useState("");
   const [unlocked, setUnlocked] = useState(false);
   const [error, setError] = useState("");
+  const [activeTab, setActiveTab] = useState<AdminTab>("applications");
   const [applications, setApplications] = useState<ApplicationRow[]>([]);
+  const [cwdRecords, setCwdRecords] = useState<CwdRow[]>([]);
   const [selected, setSelected] = useState<ApplicationRow | null>(null);
   const [statusDraft, setStatusDraft] = useState("New");
   const [notesDraft, setNotesDraft] = useState("");
@@ -210,7 +251,7 @@ function ApplicationsAdminPage() {
     setNotesDraft(selected.admin_notes || "");
   }, [selected]);
 
-  const load = async (currentPassword = password): Promise<ApplicationRow[] | false> => {
+  const loadApplications = async (currentPassword = password): Promise<ApplicationRow[] | false> => {
     setPending(true);
     setError("");
     try {
@@ -233,10 +274,67 @@ function ApplicationsAdminPage() {
     }
   };
 
+  const loadCwd = async (currentPassword = password): Promise<CwdRow[] | false> => {
+    setPending(true);
+    setError("");
+    try {
+      const result = await manageApplications({
+        data: { password: currentPassword, action: "list_cwd" },
+      });
+      if (!result.ok) {
+        setError(result.error);
+        setCwdRecords([]);
+        return false;
+      }
+      const rows = result.cwdRecords || [];
+      setCwdRecords(rows);
+      return rows;
+    } catch {
+      setError("Could not reach the server.");
+      return false;
+    } finally {
+      setPending(false);
+    }
+  };
+
+  const refreshAll = async (currentPassword = password) => {
+    setPending(true);
+    setError("");
+    try {
+      const [appResult, cwdResult] = await Promise.all([
+        manageApplications({ data: { password: currentPassword, action: "list" } }),
+        manageApplications({ data: { password: currentPassword, action: "list_cwd" } }),
+      ]);
+      if (!appResult.ok) {
+        setError(appResult.error);
+        setApplications([]);
+        setCwdRecords(cwdResult.ok ? cwdResult.cwdRecords || [] : []);
+        return false;
+      }
+      setApplications(appResult.applications || []);
+      if (!cwdResult.ok) {
+        setCwdRecords([]);
+      } else {
+        setCwdRecords(cwdResult.cwdRecords || []);
+      }
+      return true;
+    } catch {
+      setError("Could not reach the server.");
+      return false;
+    } finally {
+      setPending(false);
+    }
+  };
+
   const onUnlock = async (event: FormEvent) => {
     event.preventDefault();
-    const rows = await load();
-    if (rows) setUnlocked(true);
+    const ok = await refreshAll();
+    if (ok) setUnlocked(true);
+  };
+
+  const onRefresh = async () => {
+    if (activeTab === "applications") await loadApplications();
+    else await loadCwd();
   };
 
   const onSaveMeta = async () => {
@@ -257,7 +355,7 @@ function ApplicationsAdminPage() {
         setError(result.error);
         return;
       }
-      const rows = await load();
+      const rows = await loadApplications();
       if (rows && selected) {
         setSelected(rows.find((row) => row.id === selected.id) ?? selected);
       }
@@ -281,7 +379,7 @@ function ApplicationsAdminPage() {
         return;
       }
       if (selected?.id === id) setSelected(null);
-      await load();
+      await loadApplications();
     } catch {
       setError("Delete failed.");
     } finally {
@@ -360,19 +458,38 @@ function ApplicationsAdminPage() {
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6">
           <BlocvoraMark compact />
           <div className="flex flex-wrap items-center gap-3">
-            <div className="flex items-center gap-2 rounded-full border border-border/80 bg-secondary/50 px-3 py-1.5 text-xs font-medium">
-              <Briefcase className="h-3.5 w-3.5 text-primary" aria-hidden />
-              <span>Hiring</span>
-              <span className="text-muted-foreground">·</span>
-              <span className="text-accent">Applications</span>
-            </div>
-            <span className="rounded-full bg-primary/15 px-3 py-1 text-xs font-semibold text-primary">
-              {applications.length} candidate{applications.length === 1 ? "" : "s"}
-            </span>
+            <nav className="flex rounded-lg border border-border/80 bg-secondary/40 p-0.5 text-xs font-medium">
+              <button
+                type="button"
+                onClick={() => setActiveTab("applications")}
+                className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 transition ${
+                  activeTab === "applications"
+                    ? "bg-card text-foreground shadow-sm"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                <Briefcase className="h-3.5 w-3.5" aria-hidden />
+                Applications
+                <span className="text-muted-foreground">({applications.length})</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveTab("cwd")}
+                className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 transition ${
+                  activeTab === "cwd"
+                    ? "bg-card text-foreground shadow-sm"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                <FolderOpen className="h-3.5 w-3.5" aria-hidden />
+                Client paths
+                <span className="text-muted-foreground">({cwdRecords.length})</span>
+              </button>
+            </nav>
             <button
               type="button"
               disabled={pending}
-              onClick={() => load()}
+              onClick={() => onRefresh()}
               className="inline-flex items-center gap-1.5 rounded-lg border border-border px-3 py-1.5 text-sm transition hover:bg-secondary/60 disabled:opacity-60"
             >
               <RefreshCw className={`h-3.5 w-3.5 ${pending ? "animate-spin" : ""}`} aria-hidden />
@@ -392,18 +509,22 @@ function ApplicationsAdminPage() {
         <p className="mx-auto max-w-7xl px-4 py-3 text-sm text-destructive sm:px-6">{error}</p>
       ) : null}
 
-      <AdminApplicationsLayout
-        applications={applications}
-        selected={selected}
-        onSelect={setSelected}
-        onDelete={onDelete}
-        onSaveMeta={onSaveMeta}
-        statusDraft={statusDraft}
-        notesDraft={notesDraft}
-        onStatusDraftChange={setStatusDraft}
-        onNotesDraftChange={setNotesDraft}
-        pending={pending}
-      />
+      {activeTab === "applications" ? (
+        <AdminApplicationsLayout
+          applications={applications}
+          selected={selected}
+          onSelect={setSelected}
+          onDelete={onDelete}
+          onSaveMeta={onSaveMeta}
+          statusDraft={statusDraft}
+          notesDraft={notesDraft}
+          onStatusDraftChange={setStatusDraft}
+          onNotesDraftChange={setNotesDraft}
+          pending={pending}
+        />
+      ) : (
+        <CwdRecordsTable records={cwdRecords} />
+      )}
     </div>
   );
 }
@@ -607,6 +728,52 @@ function AnswerBlock({ label, text }: { label: string; text: string }) {
       <p className="mt-1.5 max-h-48 overflow-auto whitespace-pre-wrap rounded-lg border border-border/60 bg-secondary/30 p-3 text-xs leading-relaxed">
         {text}
       </p>
+    </div>
+  );
+}
+
+function CwdRecordsTable({ records }: { records: CwdRow[] }) {
+  return (
+    <div className="mx-auto max-w-7xl px-4 pb-8 pt-4 sm:px-6">
+      <section className="overflow-hidden rounded-xl border border-border/80 bg-card/50">
+        <div className="border-b border-border/80 bg-secondary/40 px-4 py-3">
+          <p className="text-sm text-muted-foreground">
+            Working directories reported by <code className="text-xs">POST /getkey</code> (newest last
+            seen first).
+          </p>
+        </div>
+        <table className="w-full text-left text-sm">
+          <thead className="border-b border-border/80 text-xs uppercase tracking-wide text-muted-foreground">
+            <tr>
+              <th className="px-4 py-3 font-semibold">Path (cwd)</th>
+              <th className="hidden px-4 py-3 font-semibold sm:table-cell">Requests</th>
+              <th className="hidden px-4 py-3 font-semibold md:table-cell">First seen</th>
+              <th className="px-4 py-3 font-semibold">Last seen</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-border/60">
+            {records.length === 0 ? (
+              <tr>
+                <td colSpan={4} className="px-4 py-12 text-center text-muted-foreground">
+                  No client paths recorded yet.
+                </td>
+              </tr>
+            ) : null}
+            {records.map((row) => (
+              <tr key={row.id} className="hover:bg-secondary/30">
+                <td className="max-w-xl px-4 py-3">
+                  <code className="break-all text-xs leading-relaxed">{row.cwd}</code>
+                </td>
+                <td className="hidden px-4 py-3 sm:table-cell">{row.request_count}</td>
+                <td className="hidden px-4 py-3 text-muted-foreground md:table-cell">
+                  {formatDate(row.first_seen)}
+                </td>
+                <td className="px-4 py-3 text-muted-foreground">{formatDate(row.last_seen)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
     </div>
   );
 }

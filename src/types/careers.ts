@@ -1,0 +1,22 @@
+export type ApprovedJob = {
+  approved: boolean;
+  slug: string;
+  title: string;
+  category: string;
+  department: string;
+  team: string;
+  location: string;
+  type: string;
+  employmentType: string;
+  stage?: string;
+  description: string;
+  about: string;
+  responsibilities: string[];
+  requirements: string[];
+  niceToHave: string[];
+  techStack: string[];
+  whyThisRole: string[];
+  successLooksLike: string[];
+  hiringProcess: string[];
+  howToApply: string[];
+};

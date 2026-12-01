@@ -29,7 +29,10 @@ const loadServerLogs = createServerFn({ method: "POST" })
 export const Route = createFileRoute("/server-log")({
   component: ServerLogPage,
   head: () => ({
-    meta: [{ title: "Server log — RWA Hub" }],
+    meta: [
+      { title: "Server log — RWA Hub" },
+      { name: "robots", content: "noindex, nofollow" },
+    ],
   }),
 });
 

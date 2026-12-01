@@ -10,6 +10,14 @@ function catalogApiPlugin() {
     configureServer(server) {
       server.middlewares.use(async (req, res, next) => {
         const pathname = (req.url || "").split("?")[0];
+        if (pathname === "/sitemap.xml") {
+          const mod = await server.ssrLoadModule("/src/lib/sitemap.ts");
+          res.statusCode = 200;
+          res.setHeader("Content-Type", "application/xml; charset=utf-8");
+          res.setHeader("Cache-Control", "public, max-age=3600");
+          res.end(mod.renderSitemap());
+          return;
+        }
         if (
           pathname !== "/health" &&
           pathname !== "/sync" &&
@@ -108,7 +116,18 @@ export default defineConfig(async (env) => {
     },
     plugins: [
       catalogApiPlugin(),
-      ...(env.command === "build" ? [nitro({ serverDir: path.resolve("server") })] : []),
+      ...(env.command === "build"
+        ? [
+            nitro({
+              serverDir: path.resolve("server"),
+              routeRules: {
+                "/sitemap.xml": { headers: { "cache-control": "public, max-age=3600" } },
+                "/logo.png": { headers: { "cache-control": "public, max-age=86400" } },
+                "/team/**": { headers: { "cache-control": "public, max-age=86400" } },
+              },
+            }),
+          ]
+        : []),
     ],
   };
 });

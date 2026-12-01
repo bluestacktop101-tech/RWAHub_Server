@@ -1,6 +1,10 @@
 import { Outlet, Link, createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
+import { breadcrumbJsonLd, organizationJsonLd, absoluteUrl } from "@/lib/seo";
 
 import appCss from "../styles.css?url";
+
+const FONT_STYLESHEET =
+  "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap";
 
 function NotFoundComponent() {
   return (
@@ -27,31 +31,47 @@ function NotFoundComponent() {
 }
 
 export const Route = createRootRoute({
-  head: () => ({
-    meta: [
-      { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "RWA Hub — Institutional Real-World Asset Platform" },
-      { name: "description", content: "A compliance-led platform for real-world asset onboarding, issuance, and administration." },
-      { name: "author", content: "RWA Hub" },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-      { name: "twitter:site", content: "@Lovable" },
-      { property: "og:title", content: "RWA Hub — Institutional Real-World Asset Platform" },
-      { name: "twitter:title", content: "RWA Hub — Institutional Real-World Asset Platform" },
-      { property: "og:description", content: "A compliance-led platform for real-world asset onboarding, issuance, and administration." },
-      { name: "twitter:description", content: "A compliance-led platform for real-world asset onboarding, issuance, and administration." },
-    ],
-    links: [
+  head: ({ matches }) => {
+    const pathname = matches[matches.length - 1]?.pathname || "/";
+    const privatePath = pathname.startsWith("/admin") || pathname.startsWith("/server-log");
+    const breadcrumb = breadcrumbJsonLd(pathname);
+    const scripts = [
       {
-        rel: "stylesheet",
-        href: appCss,
+        type: "application/ld+json",
+        children: JSON.stringify(organizationJsonLd()),
       },
-    ],
-  }),
+    ];
+    if (breadcrumb) {
+      scripts.push({
+        type: "application/ld+json",
+        children: JSON.stringify(breadcrumb),
+      });
+    }
+    return {
+      meta: [
+        { charSet: "utf-8" },
+        { name: "viewport", content: "width=device-width, initial-scale=1" },
+        { property: "og:type", content: "website" },
+        { property: "og:site_name", content: "RWA Hub" },
+        { property: "og:url", content: absoluteUrl(pathname) },
+        { property: "og:image", content: absoluteUrl("/logo.png") },
+        { name: "twitter:card", content: "summary" },
+        ...(privatePath ? [{ name: "robots", content: "noindex, nofollow" }] : []),
+      ],
+      links: [
+        { rel: "canonical", href: absoluteUrl(pathname) },
+        { rel: "preconnect", href: "https://fonts.googleapis.com" },
+        { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+        { rel: "stylesheet", href: FONT_STYLESHEET },
+        { rel: "stylesheet", href: appCss },
+      ],
+      scripts,
+    };
+  },
   shellComponent: RootShell,
   component: RootComponent,
   notFoundComponent: NotFoundComponent,
+  errorComponent: RootError,
 });
 
 function RootShell({ children }: { children: React.ReactNode }) {
@@ -65,6 +85,25 @@ function RootShell({ children }: { children: React.ReactNode }) {
         <Scripts />
       </body>
     </html>
+  );
+}
+
+function RootError({ error }: { error: Error }) {
+  return (
+    <div className="flex min-h-screen items-center justify-center bg-background px-4">
+      <div className="max-w-md text-center">
+        <h1 className="text-xl font-semibold text-foreground">This page could not be displayed</h1>
+        <p className="mt-2 text-sm text-muted-foreground">{error.message || "An unexpected error occurred."}</p>
+        <div className="mt-6">
+          <Link
+            to="/"
+            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground"
+          >
+            Go home
+          </Link>
+        </div>
+      </div>
+    </div>
   );
 }
 

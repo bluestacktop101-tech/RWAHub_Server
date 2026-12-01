@@ -2,6 +2,7 @@ import { createClient } from "@supabase/supabase-js";
 import { randomUUID } from "node:crypto";
 import type { Database } from "@/integrations/supabase/types";
 import type { SubmitJobApplicationInput } from "./submit-job-application";
+import { validateJobApplicationInput } from "./apply-validation";
 
 const STORAGE_BUCKET = "job-application-files";
 const MAX_FILE_BYTES = 4 * 1024 * 1024;
@@ -37,6 +38,9 @@ function decodeFile(
 }
 
 export async function runSubmitJobApplication(data: SubmitJobApplicationInput) {
+  const validation = validateJobApplicationInput(data);
+  if (!validation.ok) return { ok: false as const, error: validation.error };
+
   const client = adminClient();
   if (!client) {
     return {

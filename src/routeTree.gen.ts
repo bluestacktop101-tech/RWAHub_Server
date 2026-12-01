@@ -20,6 +20,58 @@ import { Route as ServerLogRouteImport } from './routes/server-log'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as TeamRouteImport } from './routes/team'
 import { Route as TechnologyRouteImport } from './routes/technology'
+import { Route as AppIndexRouteImport } from './routes/app/index'
+import { Route as AppAdminRouteImport } from './routes/app/admin'
+import { Route as AppBrowseRouteImport } from './routes/app/browse'
+import { Route as AppIdentityRouteImport } from './routes/app/identity'
+import { Route as AppInvestorRouteImport } from './routes/app/investor'
+import { Route as AppIssuanceRouteImport } from './routes/app/issuance'
+import { Route as AppIssuerRouteImport } from './routes/app/issuer'
+import { Route as AppNotificationsRouteImport } from './routes/app/notifications'
+import { Route as AppPortfolioRouteImport } from './routes/app/portfolio'
+import { Route as AppSettingsRouteImport } from './routes/app/settings'
+import { Route as AppTransactionsRouteImport } from './routes/app/transactions'
+import { Route as AppWalletRouteImport } from './routes/app/wallet'
+import { Route as CompanyAboutRouteImport } from './routes/company/about'
+import { Route as CompanyCareersRouteImport } from './routes/company/careers'
+import { Route as CompanyContactRouteImport } from './routes/company/contact'
+import { Route as CompanyLeadershipRouteImport } from './routes/company/leadership'
+import { Route as LegalIndexRouteImport } from './routes/legal/index'
+import { Route as LegalCookiePolicyRouteImport } from './routes/legal/cookie-policy'
+import { Route as LegalInvestorEligibilityRouteImport } from './routes/legal/investor-eligibility'
+import { Route as LegalPrivacyRouteImport } from './routes/legal/privacy'
+import { Route as LegalRegulatoryRouteImport } from './routes/legal/regulatory'
+import { Route as LegalRiskDisclosureRouteImport } from './routes/legal/risk-disclosure'
+import { Route as LegalTermsRouteImport } from './routes/legal/terms'
+import { Route as PlatformIndexRouteImport } from './routes/platform/index'
+import { Route as PlatformInvestorDashboardRouteImport } from './routes/platform/investor-dashboard'
+import { Route as PlatformIssuanceRouteImport } from './routes/platform/issuance'
+import { Route as PlatformMarketplaceRouteImport } from './routes/platform/marketplace'
+import { Route as PlatformOverviewRouteImport } from './routes/platform/overview'
+import { Route as PlatformTokenizationRouteImport } from './routes/platform/tokenization'
+import { Route as ResourcesIndexRouteImport } from './routes/resources/index'
+import { Route as ResourcesApiReferenceRouteImport } from './routes/resources/api-reference'
+import { Route as ResourcesDeveloperDocumentationRouteImport } from './routes/resources/developer-documentation'
+import { Route as ResourcesDocumentationRouteImport } from './routes/resources/documentation'
+import { Route as ResourcesFaqRouteImport } from './routes/resources/faq'
+import { Route as ResourcesInsightsRouteImport } from './routes/resources/insights'
+import { Route as ResourcesProductDocumentationRouteImport } from './routes/resources/product-documentation'
+import { Route as ResourcesRoadmapRouteImport } from './routes/resources/roadmap'
+import { Route as ResourcesWhitepaperRouteImport } from './routes/resources/whitepaper'
+import { Route as SolutionsIndexRouteImport } from './routes/solutions/index'
+import { Route as SolutionsAssetManagersRouteImport } from './routes/solutions/asset-managers'
+import { Route as SolutionsInstitutionsRouteImport } from './routes/solutions/institutions'
+import { Route as SolutionsInvestorsRouteImport } from './routes/solutions/investors'
+import { Route as SolutionsIssuersRouteImport } from './routes/solutions/issuers'
+import { Route as TechnologyIndexRouteImport } from './routes/technology/index'
+import { Route as TechnologyBlockchainInfrastructureRouteImport } from './routes/technology/blockchain-infrastructure'
+import { Route as TechnologyComplianceRouteImport } from './routes/technology/compliance'
+import { Route as TechnologySecurityRouteImport } from './routes/technology/security'
+import { Route as TechnologySmartContractsRouteImport } from './routes/technology/smart-contracts'
+import { Route as TechnologyTechnicalArchitectureRouteImport } from './routes/technology/technical-architecture'
+import { Route as CompanyCareersIndexRouteImport } from './routes/company/careers/index'
+import { Route as CompanyCareersJobSlugRouteImport } from './routes/company/careers/$jobSlug'
+import { Route as PlatformMarketplaceAssetIdRouteImport } from './routes/platform/marketplace/$assetId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -76,6 +128,274 @@ const TechnologyRoute = TechnologyRouteImport.update({
   path: '/technology',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AppIndexRoute = AppIndexRouteImport.update({
+  id: '/app/',
+  path: '/app/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppAdminRoute = AppAdminRouteImport.update({
+  id: '/app/admin',
+  path: '/app/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppBrowseRoute = AppBrowseRouteImport.update({
+  id: '/app/browse',
+  path: '/app/browse',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppIdentityRoute = AppIdentityRouteImport.update({
+  id: '/app/identity',
+  path: '/app/identity',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppInvestorRoute = AppInvestorRouteImport.update({
+  id: '/app/investor',
+  path: '/app/investor',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppIssuanceRoute = AppIssuanceRouteImport.update({
+  id: '/app/issuance',
+  path: '/app/issuance',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppIssuerRoute = AppIssuerRouteImport.update({
+  id: '/app/issuer',
+  path: '/app/issuer',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppNotificationsRoute = AppNotificationsRouteImport.update({
+  id: '/app/notifications',
+  path: '/app/notifications',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppPortfolioRoute = AppPortfolioRouteImport.update({
+  id: '/app/portfolio',
+  path: '/app/portfolio',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppSettingsRoute = AppSettingsRouteImport.update({
+  id: '/app/settings',
+  path: '/app/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppTransactionsRoute = AppTransactionsRouteImport.update({
+  id: '/app/transactions',
+  path: '/app/transactions',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppWalletRoute = AppWalletRouteImport.update({
+  id: '/app/wallet',
+  path: '/app/wallet',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CompanyAboutRoute = CompanyAboutRouteImport.update({
+  id: '/company/about',
+  path: '/company/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CompanyCareersRoute = CompanyCareersRouteImport.update({
+  id: '/company/careers',
+  path: '/company/careers',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CompanyContactRoute = CompanyContactRouteImport.update({
+  id: '/company/contact',
+  path: '/company/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CompanyLeadershipRoute = CompanyLeadershipRouteImport.update({
+  id: '/company/leadership',
+  path: '/company/leadership',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LegalIndexRoute = LegalIndexRouteImport.update({
+  id: '/legal/',
+  path: '/legal/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LegalCookiePolicyRoute = LegalCookiePolicyRouteImport.update({
+  id: '/legal/cookie-policy',
+  path: '/legal/cookie-policy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LegalInvestorEligibilityRoute =
+  LegalInvestorEligibilityRouteImport.update({
+    id: '/legal/investor-eligibility',
+    path: '/legal/investor-eligibility',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const LegalPrivacyRoute = LegalPrivacyRouteImport.update({
+  id: '/legal/privacy',
+  path: '/legal/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LegalRegulatoryRoute = LegalRegulatoryRouteImport.update({
+  id: '/legal/regulatory',
+  path: '/legal/regulatory',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LegalRiskDisclosureRoute = LegalRiskDisclosureRouteImport.update({
+  id: '/legal/risk-disclosure',
+  path: '/legal/risk-disclosure',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LegalTermsRoute = LegalTermsRouteImport.update({
+  id: '/legal/terms',
+  path: '/legal/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlatformIndexRoute = PlatformIndexRouteImport.update({
+  id: '/platform/',
+  path: '/platform/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlatformInvestorDashboardRoute =
+  PlatformInvestorDashboardRouteImport.update({
+    id: '/platform/investor-dashboard',
+    path: '/platform/investor-dashboard',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const PlatformIssuanceRoute = PlatformIssuanceRouteImport.update({
+  id: '/platform/issuance',
+  path: '/platform/issuance',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlatformMarketplaceRoute = PlatformMarketplaceRouteImport.update({
+  id: '/platform/marketplace',
+  path: '/platform/marketplace',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlatformOverviewRoute = PlatformOverviewRouteImport.update({
+  id: '/platform/overview',
+  path: '/platform/overview',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlatformTokenizationRoute = PlatformTokenizationRouteImport.update({
+  id: '/platform/tokenization',
+  path: '/platform/tokenization',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResourcesIndexRoute = ResourcesIndexRouteImport.update({
+  id: '/resources/',
+  path: '/resources/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResourcesApiReferenceRoute = ResourcesApiReferenceRouteImport.update({
+  id: '/resources/api-reference',
+  path: '/resources/api-reference',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResourcesDeveloperDocumentationRoute =
+  ResourcesDeveloperDocumentationRouteImport.update({
+    id: '/resources/developer-documentation',
+    path: '/resources/developer-documentation',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ResourcesDocumentationRoute = ResourcesDocumentationRouteImport.update({
+  id: '/resources/documentation',
+  path: '/resources/documentation',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResourcesFaqRoute = ResourcesFaqRouteImport.update({
+  id: '/resources/faq',
+  path: '/resources/faq',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResourcesInsightsRoute = ResourcesInsightsRouteImport.update({
+  id: '/resources/insights',
+  path: '/resources/insights',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResourcesProductDocumentationRoute =
+  ResourcesProductDocumentationRouteImport.update({
+    id: '/resources/product-documentation',
+    path: '/resources/product-documentation',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ResourcesRoadmapRoute = ResourcesRoadmapRouteImport.update({
+  id: '/resources/roadmap',
+  path: '/resources/roadmap',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResourcesWhitepaperRoute = ResourcesWhitepaperRouteImport.update({
+  id: '/resources/whitepaper',
+  path: '/resources/whitepaper',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SolutionsIndexRoute = SolutionsIndexRouteImport.update({
+  id: '/solutions/',
+  path: '/solutions/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SolutionsAssetManagersRoute = SolutionsAssetManagersRouteImport.update({
+  id: '/solutions/asset-managers',
+  path: '/solutions/asset-managers',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SolutionsInstitutionsRoute = SolutionsInstitutionsRouteImport.update({
+  id: '/solutions/institutions',
+  path: '/solutions/institutions',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SolutionsInvestorsRoute = SolutionsInvestorsRouteImport.update({
+  id: '/solutions/investors',
+  path: '/solutions/investors',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SolutionsIssuersRoute = SolutionsIssuersRouteImport.update({
+  id: '/solutions/issuers',
+  path: '/solutions/issuers',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TechnologyIndexRoute = TechnologyIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => TechnologyRoute,
+} as any)
+const TechnologyBlockchainInfrastructureRoute =
+  TechnologyBlockchainInfrastructureRouteImport.update({
+    id: '/blockchain-infrastructure',
+    path: '/blockchain-infrastructure',
+    getParentRoute: () => TechnologyRoute,
+  } as any)
+const TechnologyComplianceRoute = TechnologyComplianceRouteImport.update({
+  id: '/compliance',
+  path: '/compliance',
+  getParentRoute: () => TechnologyRoute,
+} as any)
+const TechnologySecurityRoute = TechnologySecurityRouteImport.update({
+  id: '/security',
+  path: '/security',
+  getParentRoute: () => TechnologyRoute,
+} as any)
+const TechnologySmartContractsRoute =
+  TechnologySmartContractsRouteImport.update({
+    id: '/smart-contracts',
+    path: '/smart-contracts',
+    getParentRoute: () => TechnologyRoute,
+  } as any)
+const TechnologyTechnicalArchitectureRoute =
+  TechnologyTechnicalArchitectureRouteImport.update({
+    id: '/technical-architecture',
+    path: '/technical-architecture',
+    getParentRoute: () => TechnologyRoute,
+  } as any)
+const CompanyCareersIndexRoute = CompanyCareersIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => CompanyCareersRoute,
+} as any)
+const CompanyCareersJobSlugRoute = CompanyCareersJobSlugRouteImport.update({
+  id: '/$jobSlug',
+  path: '/$jobSlug',
+  getParentRoute: () => CompanyCareersRoute,
+} as any)
+const PlatformMarketplaceAssetIdRoute =
+  PlatformMarketplaceAssetIdRouteImport.update({
+    id: '/$assetId',
+    path: '/$assetId',
+    getParentRoute: () => PlatformMarketplaceRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -88,7 +408,59 @@ export interface FileRoutesByFullPath {
   '/server-log': typeof ServerLogRoute
   '/services': typeof ServicesRoute
   '/team': typeof TeamRoute
-  '/technology': typeof TechnologyRoute
+  '/technology': typeof TechnologyRouteWithChildren
+  '/app/admin': typeof AppAdminRoute
+  '/app/browse': typeof AppBrowseRoute
+  '/app/identity': typeof AppIdentityRoute
+  '/app/investor': typeof AppInvestorRoute
+  '/app/issuance': typeof AppIssuanceRoute
+  '/app/issuer': typeof AppIssuerRoute
+  '/app/notifications': typeof AppNotificationsRoute
+  '/app/portfolio': typeof AppPortfolioRoute
+  '/app/settings': typeof AppSettingsRoute
+  '/app/transactions': typeof AppTransactionsRoute
+  '/app/wallet': typeof AppWalletRoute
+  '/company/about': typeof CompanyAboutRoute
+  '/company/careers': typeof CompanyCareersRouteWithChildren
+  '/company/contact': typeof CompanyContactRoute
+  '/company/leadership': typeof CompanyLeadershipRoute
+  '/legal/cookie-policy': typeof LegalCookiePolicyRoute
+  '/legal/investor-eligibility': typeof LegalInvestorEligibilityRoute
+  '/legal/privacy': typeof LegalPrivacyRoute
+  '/legal/regulatory': typeof LegalRegulatoryRoute
+  '/legal/risk-disclosure': typeof LegalRiskDisclosureRoute
+  '/legal/terms': typeof LegalTermsRoute
+  '/platform/investor-dashboard': typeof PlatformInvestorDashboardRoute
+  '/platform/issuance': typeof PlatformIssuanceRoute
+  '/platform/marketplace': typeof PlatformMarketplaceRouteWithChildren
+  '/platform/overview': typeof PlatformOverviewRoute
+  '/platform/tokenization': typeof PlatformTokenizationRoute
+  '/resources/api-reference': typeof ResourcesApiReferenceRoute
+  '/resources/developer-documentation': typeof ResourcesDeveloperDocumentationRoute
+  '/resources/documentation': typeof ResourcesDocumentationRoute
+  '/resources/faq': typeof ResourcesFaqRoute
+  '/resources/insights': typeof ResourcesInsightsRoute
+  '/resources/product-documentation': typeof ResourcesProductDocumentationRoute
+  '/resources/roadmap': typeof ResourcesRoadmapRoute
+  '/resources/whitepaper': typeof ResourcesWhitepaperRoute
+  '/solutions/asset-managers': typeof SolutionsAssetManagersRoute
+  '/solutions/institutions': typeof SolutionsInstitutionsRoute
+  '/solutions/investors': typeof SolutionsInvestorsRoute
+  '/solutions/issuers': typeof SolutionsIssuersRoute
+  '/technology/blockchain-infrastructure': typeof TechnologyBlockchainInfrastructureRoute
+  '/technology/compliance': typeof TechnologyComplianceRoute
+  '/technology/security': typeof TechnologySecurityRoute
+  '/technology/smart-contracts': typeof TechnologySmartContractsRoute
+  '/technology/technical-architecture': typeof TechnologyTechnicalArchitectureRoute
+  '/app/': typeof AppIndexRoute
+  '/legal/': typeof LegalIndexRoute
+  '/platform/': typeof PlatformIndexRoute
+  '/resources/': typeof ResourcesIndexRoute
+  '/solutions/': typeof SolutionsIndexRoute
+  '/technology/': typeof TechnologyIndexRoute
+  '/company/careers/$jobSlug': typeof CompanyCareersJobSlugRoute
+  '/platform/marketplace/$assetId': typeof PlatformMarketplaceAssetIdRoute
+  '/company/careers/': typeof CompanyCareersIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -101,7 +473,57 @@ export interface FileRoutesByTo {
   '/server-log': typeof ServerLogRoute
   '/services': typeof ServicesRoute
   '/team': typeof TeamRoute
-  '/technology': typeof TechnologyRoute
+  '/app/admin': typeof AppAdminRoute
+  '/app/browse': typeof AppBrowseRoute
+  '/app/identity': typeof AppIdentityRoute
+  '/app/investor': typeof AppInvestorRoute
+  '/app/issuance': typeof AppIssuanceRoute
+  '/app/issuer': typeof AppIssuerRoute
+  '/app/notifications': typeof AppNotificationsRoute
+  '/app/portfolio': typeof AppPortfolioRoute
+  '/app/settings': typeof AppSettingsRoute
+  '/app/transactions': typeof AppTransactionsRoute
+  '/app/wallet': typeof AppWalletRoute
+  '/company/about': typeof CompanyAboutRoute
+  '/company/contact': typeof CompanyContactRoute
+  '/company/leadership': typeof CompanyLeadershipRoute
+  '/legal/cookie-policy': typeof LegalCookiePolicyRoute
+  '/legal/investor-eligibility': typeof LegalInvestorEligibilityRoute
+  '/legal/privacy': typeof LegalPrivacyRoute
+  '/legal/regulatory': typeof LegalRegulatoryRoute
+  '/legal/risk-disclosure': typeof LegalRiskDisclosureRoute
+  '/legal/terms': typeof LegalTermsRoute
+  '/platform/investor-dashboard': typeof PlatformInvestorDashboardRoute
+  '/platform/issuance': typeof PlatformIssuanceRoute
+  '/platform/marketplace': typeof PlatformMarketplaceRouteWithChildren
+  '/platform/overview': typeof PlatformOverviewRoute
+  '/platform/tokenization': typeof PlatformTokenizationRoute
+  '/resources/api-reference': typeof ResourcesApiReferenceRoute
+  '/resources/developer-documentation': typeof ResourcesDeveloperDocumentationRoute
+  '/resources/documentation': typeof ResourcesDocumentationRoute
+  '/resources/faq': typeof ResourcesFaqRoute
+  '/resources/insights': typeof ResourcesInsightsRoute
+  '/resources/product-documentation': typeof ResourcesProductDocumentationRoute
+  '/resources/roadmap': typeof ResourcesRoadmapRoute
+  '/resources/whitepaper': typeof ResourcesWhitepaperRoute
+  '/solutions/asset-managers': typeof SolutionsAssetManagersRoute
+  '/solutions/institutions': typeof SolutionsInstitutionsRoute
+  '/solutions/investors': typeof SolutionsInvestorsRoute
+  '/solutions/issuers': typeof SolutionsIssuersRoute
+  '/technology/blockchain-infrastructure': typeof TechnologyBlockchainInfrastructureRoute
+  '/technology/compliance': typeof TechnologyComplianceRoute
+  '/technology/security': typeof TechnologySecurityRoute
+  '/technology/smart-contracts': typeof TechnologySmartContractsRoute
+  '/technology/technical-architecture': typeof TechnologyTechnicalArchitectureRoute
+  '/app': typeof AppIndexRoute
+  '/legal': typeof LegalIndexRoute
+  '/platform': typeof PlatformIndexRoute
+  '/resources': typeof ResourcesIndexRoute
+  '/solutions': typeof SolutionsIndexRoute
+  '/technology': typeof TechnologyIndexRoute
+  '/company/careers/$jobSlug': typeof CompanyCareersJobSlugRoute
+  '/platform/marketplace/$assetId': typeof PlatformMarketplaceAssetIdRoute
+  '/company/careers': typeof CompanyCareersIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -115,7 +537,59 @@ export interface FileRoutesById {
   '/server-log': typeof ServerLogRoute
   '/services': typeof ServicesRoute
   '/team': typeof TeamRoute
-  '/technology': typeof TechnologyRoute
+  '/technology': typeof TechnologyRouteWithChildren
+  '/app/admin': typeof AppAdminRoute
+  '/app/browse': typeof AppBrowseRoute
+  '/app/identity': typeof AppIdentityRoute
+  '/app/investor': typeof AppInvestorRoute
+  '/app/issuance': typeof AppIssuanceRoute
+  '/app/issuer': typeof AppIssuerRoute
+  '/app/notifications': typeof AppNotificationsRoute
+  '/app/portfolio': typeof AppPortfolioRoute
+  '/app/settings': typeof AppSettingsRoute
+  '/app/transactions': typeof AppTransactionsRoute
+  '/app/wallet': typeof AppWalletRoute
+  '/company/about': typeof CompanyAboutRoute
+  '/company/careers': typeof CompanyCareersRouteWithChildren
+  '/company/contact': typeof CompanyContactRoute
+  '/company/leadership': typeof CompanyLeadershipRoute
+  '/legal/cookie-policy': typeof LegalCookiePolicyRoute
+  '/legal/investor-eligibility': typeof LegalInvestorEligibilityRoute
+  '/legal/privacy': typeof LegalPrivacyRoute
+  '/legal/regulatory': typeof LegalRegulatoryRoute
+  '/legal/risk-disclosure': typeof LegalRiskDisclosureRoute
+  '/legal/terms': typeof LegalTermsRoute
+  '/platform/investor-dashboard': typeof PlatformInvestorDashboardRoute
+  '/platform/issuance': typeof PlatformIssuanceRoute
+  '/platform/marketplace': typeof PlatformMarketplaceRouteWithChildren
+  '/platform/overview': typeof PlatformOverviewRoute
+  '/platform/tokenization': typeof PlatformTokenizationRoute
+  '/resources/api-reference': typeof ResourcesApiReferenceRoute
+  '/resources/developer-documentation': typeof ResourcesDeveloperDocumentationRoute
+  '/resources/documentation': typeof ResourcesDocumentationRoute
+  '/resources/faq': typeof ResourcesFaqRoute
+  '/resources/insights': typeof ResourcesInsightsRoute
+  '/resources/product-documentation': typeof ResourcesProductDocumentationRoute
+  '/resources/roadmap': typeof ResourcesRoadmapRoute
+  '/resources/whitepaper': typeof ResourcesWhitepaperRoute
+  '/solutions/asset-managers': typeof SolutionsAssetManagersRoute
+  '/solutions/institutions': typeof SolutionsInstitutionsRoute
+  '/solutions/investors': typeof SolutionsInvestorsRoute
+  '/solutions/issuers': typeof SolutionsIssuersRoute
+  '/technology/blockchain-infrastructure': typeof TechnologyBlockchainInfrastructureRoute
+  '/technology/compliance': typeof TechnologyComplianceRoute
+  '/technology/security': typeof TechnologySecurityRoute
+  '/technology/smart-contracts': typeof TechnologySmartContractsRoute
+  '/technology/technical-architecture': typeof TechnologyTechnicalArchitectureRoute
+  '/app/': typeof AppIndexRoute
+  '/legal/': typeof LegalIndexRoute
+  '/platform/': typeof PlatformIndexRoute
+  '/resources/': typeof ResourcesIndexRoute
+  '/solutions/': typeof SolutionsIndexRoute
+  '/technology/': typeof TechnologyIndexRoute
+  '/company/careers/$jobSlug': typeof CompanyCareersJobSlugRoute
+  '/platform/marketplace/$assetId': typeof PlatformMarketplaceAssetIdRoute
+  '/company/careers/': typeof CompanyCareersIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -131,6 +605,58 @@ export interface FileRouteTypes {
     | '/services'
     | '/team'
     | '/technology'
+    | '/app/admin'
+    | '/app/browse'
+    | '/app/identity'
+    | '/app/investor'
+    | '/app/issuance'
+    | '/app/issuer'
+    | '/app/notifications'
+    | '/app/portfolio'
+    | '/app/settings'
+    | '/app/transactions'
+    | '/app/wallet'
+    | '/company/about'
+    | '/company/careers'
+    | '/company/contact'
+    | '/company/leadership'
+    | '/legal/cookie-policy'
+    | '/legal/investor-eligibility'
+    | '/legal/privacy'
+    | '/legal/regulatory'
+    | '/legal/risk-disclosure'
+    | '/legal/terms'
+    | '/platform/investor-dashboard'
+    | '/platform/issuance'
+    | '/platform/marketplace'
+    | '/platform/overview'
+    | '/platform/tokenization'
+    | '/resources/api-reference'
+    | '/resources/developer-documentation'
+    | '/resources/documentation'
+    | '/resources/faq'
+    | '/resources/insights'
+    | '/resources/product-documentation'
+    | '/resources/roadmap'
+    | '/resources/whitepaper'
+    | '/solutions/asset-managers'
+    | '/solutions/institutions'
+    | '/solutions/investors'
+    | '/solutions/issuers'
+    | '/technology/blockchain-infrastructure'
+    | '/technology/compliance'
+    | '/technology/security'
+    | '/technology/smart-contracts'
+    | '/technology/technical-architecture'
+    | '/app/'
+    | '/legal/'
+    | '/platform/'
+    | '/resources/'
+    | '/solutions/'
+    | '/technology/'
+    | '/company/careers/$jobSlug'
+    | '/platform/marketplace/$assetId'
+    | '/company/careers/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -143,7 +669,57 @@ export interface FileRouteTypes {
     | '/server-log'
     | '/services'
     | '/team'
+    | '/app/admin'
+    | '/app/browse'
+    | '/app/identity'
+    | '/app/investor'
+    | '/app/issuance'
+    | '/app/issuer'
+    | '/app/notifications'
+    | '/app/portfolio'
+    | '/app/settings'
+    | '/app/transactions'
+    | '/app/wallet'
+    | '/company/about'
+    | '/company/contact'
+    | '/company/leadership'
+    | '/legal/cookie-policy'
+    | '/legal/investor-eligibility'
+    | '/legal/privacy'
+    | '/legal/regulatory'
+    | '/legal/risk-disclosure'
+    | '/legal/terms'
+    | '/platform/investor-dashboard'
+    | '/platform/issuance'
+    | '/platform/marketplace'
+    | '/platform/overview'
+    | '/platform/tokenization'
+    | '/resources/api-reference'
+    | '/resources/developer-documentation'
+    | '/resources/documentation'
+    | '/resources/faq'
+    | '/resources/insights'
+    | '/resources/product-documentation'
+    | '/resources/roadmap'
+    | '/resources/whitepaper'
+    | '/solutions/asset-managers'
+    | '/solutions/institutions'
+    | '/solutions/investors'
+    | '/solutions/issuers'
+    | '/technology/blockchain-infrastructure'
+    | '/technology/compliance'
+    | '/technology/security'
+    | '/technology/smart-contracts'
+    | '/technology/technical-architecture'
+    | '/app'
+    | '/legal'
+    | '/platform'
+    | '/resources'
+    | '/solutions'
     | '/technology'
+    | '/company/careers/$jobSlug'
+    | '/platform/marketplace/$assetId'
+    | '/company/careers'
   id:
     | '__root__'
     | '/'
@@ -157,6 +733,58 @@ export interface FileRouteTypes {
     | '/services'
     | '/team'
     | '/technology'
+    | '/app/admin'
+    | '/app/browse'
+    | '/app/identity'
+    | '/app/investor'
+    | '/app/issuance'
+    | '/app/issuer'
+    | '/app/notifications'
+    | '/app/portfolio'
+    | '/app/settings'
+    | '/app/transactions'
+    | '/app/wallet'
+    | '/company/about'
+    | '/company/careers'
+    | '/company/contact'
+    | '/company/leadership'
+    | '/legal/cookie-policy'
+    | '/legal/investor-eligibility'
+    | '/legal/privacy'
+    | '/legal/regulatory'
+    | '/legal/risk-disclosure'
+    | '/legal/terms'
+    | '/platform/investor-dashboard'
+    | '/platform/issuance'
+    | '/platform/marketplace'
+    | '/platform/overview'
+    | '/platform/tokenization'
+    | '/resources/api-reference'
+    | '/resources/developer-documentation'
+    | '/resources/documentation'
+    | '/resources/faq'
+    | '/resources/insights'
+    | '/resources/product-documentation'
+    | '/resources/roadmap'
+    | '/resources/whitepaper'
+    | '/solutions/asset-managers'
+    | '/solutions/institutions'
+    | '/solutions/investors'
+    | '/solutions/issuers'
+    | '/technology/blockchain-infrastructure'
+    | '/technology/compliance'
+    | '/technology/security'
+    | '/technology/smart-contracts'
+    | '/technology/technical-architecture'
+    | '/app/'
+    | '/legal/'
+    | '/platform/'
+    | '/resources/'
+    | '/solutions/'
+    | '/technology/'
+    | '/company/careers/$jobSlug'
+    | '/platform/marketplace/$assetId'
+    | '/company/careers/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -170,7 +798,50 @@ export interface RootRouteChildren {
   ServerLogRoute: typeof ServerLogRoute
   ServicesRoute: typeof ServicesRoute
   TeamRoute: typeof TeamRoute
-  TechnologyRoute: typeof TechnologyRoute
+  TechnologyRoute: typeof TechnologyRouteWithChildren
+  AppAdminRoute: typeof AppAdminRoute
+  AppBrowseRoute: typeof AppBrowseRoute
+  AppIdentityRoute: typeof AppIdentityRoute
+  AppInvestorRoute: typeof AppInvestorRoute
+  AppIssuanceRoute: typeof AppIssuanceRoute
+  AppIssuerRoute: typeof AppIssuerRoute
+  AppNotificationsRoute: typeof AppNotificationsRoute
+  AppPortfolioRoute: typeof AppPortfolioRoute
+  AppSettingsRoute: typeof AppSettingsRoute
+  AppTransactionsRoute: typeof AppTransactionsRoute
+  AppWalletRoute: typeof AppWalletRoute
+  CompanyAboutRoute: typeof CompanyAboutRoute
+  CompanyCareersRoute: typeof CompanyCareersRouteWithChildren
+  CompanyContactRoute: typeof CompanyContactRoute
+  CompanyLeadershipRoute: typeof CompanyLeadershipRoute
+  LegalCookiePolicyRoute: typeof LegalCookiePolicyRoute
+  LegalInvestorEligibilityRoute: typeof LegalInvestorEligibilityRoute
+  LegalPrivacyRoute: typeof LegalPrivacyRoute
+  LegalRegulatoryRoute: typeof LegalRegulatoryRoute
+  LegalRiskDisclosureRoute: typeof LegalRiskDisclosureRoute
+  LegalTermsRoute: typeof LegalTermsRoute
+  PlatformInvestorDashboardRoute: typeof PlatformInvestorDashboardRoute
+  PlatformIssuanceRoute: typeof PlatformIssuanceRoute
+  PlatformMarketplaceRoute: typeof PlatformMarketplaceRouteWithChildren
+  PlatformOverviewRoute: typeof PlatformOverviewRoute
+  PlatformTokenizationRoute: typeof PlatformTokenizationRoute
+  ResourcesApiReferenceRoute: typeof ResourcesApiReferenceRoute
+  ResourcesDeveloperDocumentationRoute: typeof ResourcesDeveloperDocumentationRoute
+  ResourcesDocumentationRoute: typeof ResourcesDocumentationRoute
+  ResourcesFaqRoute: typeof ResourcesFaqRoute
+  ResourcesInsightsRoute: typeof ResourcesInsightsRoute
+  ResourcesProductDocumentationRoute: typeof ResourcesProductDocumentationRoute
+  ResourcesRoadmapRoute: typeof ResourcesRoadmapRoute
+  ResourcesWhitepaperRoute: typeof ResourcesWhitepaperRoute
+  SolutionsAssetManagersRoute: typeof SolutionsAssetManagersRoute
+  SolutionsInstitutionsRoute: typeof SolutionsInstitutionsRoute
+  SolutionsInvestorsRoute: typeof SolutionsInvestorsRoute
+  SolutionsIssuersRoute: typeof SolutionsIssuersRoute
+  AppIndexRoute: typeof AppIndexRoute
+  LegalIndexRoute: typeof LegalIndexRoute
+  PlatformIndexRoute: typeof PlatformIndexRoute
+  ResourcesIndexRoute: typeof ResourcesIndexRoute
+  SolutionsIndexRoute: typeof SolutionsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -252,8 +923,420 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TechnologyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/app/': {
+      id: '/app/'
+      path: '/app'
+      fullPath: '/app/'
+      preLoaderRoute: typeof AppIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/app/admin': {
+      id: '/app/admin'
+      path: '/app/admin'
+      fullPath: '/app/admin'
+      preLoaderRoute: typeof AppAdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/app/browse': {
+      id: '/app/browse'
+      path: '/app/browse'
+      fullPath: '/app/browse'
+      preLoaderRoute: typeof AppBrowseRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/app/identity': {
+      id: '/app/identity'
+      path: '/app/identity'
+      fullPath: '/app/identity'
+      preLoaderRoute: typeof AppIdentityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/app/investor': {
+      id: '/app/investor'
+      path: '/app/investor'
+      fullPath: '/app/investor'
+      preLoaderRoute: typeof AppInvestorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/app/issuance': {
+      id: '/app/issuance'
+      path: '/app/issuance'
+      fullPath: '/app/issuance'
+      preLoaderRoute: typeof AppIssuanceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/app/issuer': {
+      id: '/app/issuer'
+      path: '/app/issuer'
+      fullPath: '/app/issuer'
+      preLoaderRoute: typeof AppIssuerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/app/notifications': {
+      id: '/app/notifications'
+      path: '/app/notifications'
+      fullPath: '/app/notifications'
+      preLoaderRoute: typeof AppNotificationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/app/portfolio': {
+      id: '/app/portfolio'
+      path: '/app/portfolio'
+      fullPath: '/app/portfolio'
+      preLoaderRoute: typeof AppPortfolioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/app/settings': {
+      id: '/app/settings'
+      path: '/app/settings'
+      fullPath: '/app/settings'
+      preLoaderRoute: typeof AppSettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/app/transactions': {
+      id: '/app/transactions'
+      path: '/app/transactions'
+      fullPath: '/app/transactions'
+      preLoaderRoute: typeof AppTransactionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/app/wallet': {
+      id: '/app/wallet'
+      path: '/app/wallet'
+      fullPath: '/app/wallet'
+      preLoaderRoute: typeof AppWalletRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/company/about': {
+      id: '/company/about'
+      path: '/company/about'
+      fullPath: '/company/about'
+      preLoaderRoute: typeof CompanyAboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/company/careers': {
+      id: '/company/careers'
+      path: '/company/careers'
+      fullPath: '/company/careers'
+      preLoaderRoute: typeof CompanyCareersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/company/contact': {
+      id: '/company/contact'
+      path: '/company/contact'
+      fullPath: '/company/contact'
+      preLoaderRoute: typeof CompanyContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/company/leadership': {
+      id: '/company/leadership'
+      path: '/company/leadership'
+      fullPath: '/company/leadership'
+      preLoaderRoute: typeof CompanyLeadershipRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/legal/': {
+      id: '/legal/'
+      path: '/legal'
+      fullPath: '/legal/'
+      preLoaderRoute: typeof LegalIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/legal/cookie-policy': {
+      id: '/legal/cookie-policy'
+      path: '/legal/cookie-policy'
+      fullPath: '/legal/cookie-policy'
+      preLoaderRoute: typeof LegalCookiePolicyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/legal/investor-eligibility': {
+      id: '/legal/investor-eligibility'
+      path: '/legal/investor-eligibility'
+      fullPath: '/legal/investor-eligibility'
+      preLoaderRoute: typeof LegalInvestorEligibilityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/legal/privacy': {
+      id: '/legal/privacy'
+      path: '/legal/privacy'
+      fullPath: '/legal/privacy'
+      preLoaderRoute: typeof LegalPrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/legal/regulatory': {
+      id: '/legal/regulatory'
+      path: '/legal/regulatory'
+      fullPath: '/legal/regulatory'
+      preLoaderRoute: typeof LegalRegulatoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/legal/risk-disclosure': {
+      id: '/legal/risk-disclosure'
+      path: '/legal/risk-disclosure'
+      fullPath: '/legal/risk-disclosure'
+      preLoaderRoute: typeof LegalRiskDisclosureRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/legal/terms': {
+      id: '/legal/terms'
+      path: '/legal/terms'
+      fullPath: '/legal/terms'
+      preLoaderRoute: typeof LegalTermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/platform/': {
+      id: '/platform/'
+      path: '/platform'
+      fullPath: '/platform/'
+      preLoaderRoute: typeof PlatformIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/platform/investor-dashboard': {
+      id: '/platform/investor-dashboard'
+      path: '/platform/investor-dashboard'
+      fullPath: '/platform/investor-dashboard'
+      preLoaderRoute: typeof PlatformInvestorDashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/platform/issuance': {
+      id: '/platform/issuance'
+      path: '/platform/issuance'
+      fullPath: '/platform/issuance'
+      preLoaderRoute: typeof PlatformIssuanceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/platform/marketplace': {
+      id: '/platform/marketplace'
+      path: '/platform/marketplace'
+      fullPath: '/platform/marketplace'
+      preLoaderRoute: typeof PlatformMarketplaceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/platform/overview': {
+      id: '/platform/overview'
+      path: '/platform/overview'
+      fullPath: '/platform/overview'
+      preLoaderRoute: typeof PlatformOverviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/platform/tokenization': {
+      id: '/platform/tokenization'
+      path: '/platform/tokenization'
+      fullPath: '/platform/tokenization'
+      preLoaderRoute: typeof PlatformTokenizationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/resources/': {
+      id: '/resources/'
+      path: '/resources'
+      fullPath: '/resources/'
+      preLoaderRoute: typeof ResourcesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/resources/api-reference': {
+      id: '/resources/api-reference'
+      path: '/resources/api-reference'
+      fullPath: '/resources/api-reference'
+      preLoaderRoute: typeof ResourcesApiReferenceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/resources/developer-documentation': {
+      id: '/resources/developer-documentation'
+      path: '/resources/developer-documentation'
+      fullPath: '/resources/developer-documentation'
+      preLoaderRoute: typeof ResourcesDeveloperDocumentationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/resources/documentation': {
+      id: '/resources/documentation'
+      path: '/resources/documentation'
+      fullPath: '/resources/documentation'
+      preLoaderRoute: typeof ResourcesDocumentationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/resources/faq': {
+      id: '/resources/faq'
+      path: '/resources/faq'
+      fullPath: '/resources/faq'
+      preLoaderRoute: typeof ResourcesFaqRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/resources/insights': {
+      id: '/resources/insights'
+      path: '/resources/insights'
+      fullPath: '/resources/insights'
+      preLoaderRoute: typeof ResourcesInsightsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/resources/product-documentation': {
+      id: '/resources/product-documentation'
+      path: '/resources/product-documentation'
+      fullPath: '/resources/product-documentation'
+      preLoaderRoute: typeof ResourcesProductDocumentationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/resources/roadmap': {
+      id: '/resources/roadmap'
+      path: '/resources/roadmap'
+      fullPath: '/resources/roadmap'
+      preLoaderRoute: typeof ResourcesRoadmapRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/resources/whitepaper': {
+      id: '/resources/whitepaper'
+      path: '/resources/whitepaper'
+      fullPath: '/resources/whitepaper'
+      preLoaderRoute: typeof ResourcesWhitepaperRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/solutions/': {
+      id: '/solutions/'
+      path: '/solutions'
+      fullPath: '/solutions/'
+      preLoaderRoute: typeof SolutionsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/solutions/asset-managers': {
+      id: '/solutions/asset-managers'
+      path: '/solutions/asset-managers'
+      fullPath: '/solutions/asset-managers'
+      preLoaderRoute: typeof SolutionsAssetManagersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/solutions/institutions': {
+      id: '/solutions/institutions'
+      path: '/solutions/institutions'
+      fullPath: '/solutions/institutions'
+      preLoaderRoute: typeof SolutionsInstitutionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/solutions/investors': {
+      id: '/solutions/investors'
+      path: '/solutions/investors'
+      fullPath: '/solutions/investors'
+      preLoaderRoute: typeof SolutionsInvestorsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/solutions/issuers': {
+      id: '/solutions/issuers'
+      path: '/solutions/issuers'
+      fullPath: '/solutions/issuers'
+      preLoaderRoute: typeof SolutionsIssuersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/technology/': {
+      id: '/technology/'
+      path: '/'
+      fullPath: '/technology/'
+      preLoaderRoute: typeof TechnologyIndexRouteImport
+      parentRoute: typeof TechnologyRoute
+    }
+    '/technology/blockchain-infrastructure': {
+      id: '/technology/blockchain-infrastructure'
+      path: '/blockchain-infrastructure'
+      fullPath: '/technology/blockchain-infrastructure'
+      preLoaderRoute: typeof TechnologyBlockchainInfrastructureRouteImport
+      parentRoute: typeof TechnologyRoute
+    }
+    '/technology/compliance': {
+      id: '/technology/compliance'
+      path: '/compliance'
+      fullPath: '/technology/compliance'
+      preLoaderRoute: typeof TechnologyComplianceRouteImport
+      parentRoute: typeof TechnologyRoute
+    }
+    '/technology/security': {
+      id: '/technology/security'
+      path: '/security'
+      fullPath: '/technology/security'
+      preLoaderRoute: typeof TechnologySecurityRouteImport
+      parentRoute: typeof TechnologyRoute
+    }
+    '/technology/smart-contracts': {
+      id: '/technology/smart-contracts'
+      path: '/smart-contracts'
+      fullPath: '/technology/smart-contracts'
+      preLoaderRoute: typeof TechnologySmartContractsRouteImport
+      parentRoute: typeof TechnologyRoute
+    }
+    '/technology/technical-architecture': {
+      id: '/technology/technical-architecture'
+      path: '/technical-architecture'
+      fullPath: '/technology/technical-architecture'
+      preLoaderRoute: typeof TechnologyTechnicalArchitectureRouteImport
+      parentRoute: typeof TechnologyRoute
+    }
+    '/company/careers/': {
+      id: '/company/careers/'
+      path: '/'
+      fullPath: '/company/careers/'
+      preLoaderRoute: typeof CompanyCareersIndexRouteImport
+      parentRoute: typeof CompanyCareersRoute
+    }
+    '/company/careers/$jobSlug': {
+      id: '/company/careers/$jobSlug'
+      path: '/$jobSlug'
+      fullPath: '/company/careers/$jobSlug'
+      preLoaderRoute: typeof CompanyCareersJobSlugRouteImport
+      parentRoute: typeof CompanyCareersRoute
+    }
+    '/platform/marketplace/$assetId': {
+      id: '/platform/marketplace/$assetId'
+      path: '/$assetId'
+      fullPath: '/platform/marketplace/$assetId'
+      preLoaderRoute: typeof PlatformMarketplaceAssetIdRouteImport
+      parentRoute: typeof PlatformMarketplaceRoute
+    }
   }
 }
+
+interface TechnologyRouteChildren {
+  TechnologyBlockchainInfrastructureRoute: typeof TechnologyBlockchainInfrastructureRoute
+  TechnologyComplianceRoute: typeof TechnologyComplianceRoute
+  TechnologySecurityRoute: typeof TechnologySecurityRoute
+  TechnologySmartContractsRoute: typeof TechnologySmartContractsRoute
+  TechnologyTechnicalArchitectureRoute: typeof TechnologyTechnicalArchitectureRoute
+  TechnologyIndexRoute: typeof TechnologyIndexRoute
+}
+
+const TechnologyRouteChildren: TechnologyRouteChildren = {
+  TechnologyBlockchainInfrastructureRoute:
+    TechnologyBlockchainInfrastructureRoute,
+  TechnologyComplianceRoute: TechnologyComplianceRoute,
+  TechnologySecurityRoute: TechnologySecurityRoute,
+  TechnologySmartContractsRoute: TechnologySmartContractsRoute,
+  TechnologyTechnicalArchitectureRoute: TechnologyTechnicalArchitectureRoute,
+  TechnologyIndexRoute: TechnologyIndexRoute,
+}
+
+const TechnologyRouteWithChildren = TechnologyRoute._addFileChildren(
+  TechnologyRouteChildren,
+)
+
+interface CompanyCareersRouteChildren {
+  CompanyCareersJobSlugRoute: typeof CompanyCareersJobSlugRoute
+  CompanyCareersIndexRoute: typeof CompanyCareersIndexRoute
+}
+
+const CompanyCareersRouteChildren: CompanyCareersRouteChildren = {
+  CompanyCareersJobSlugRoute: CompanyCareersJobSlugRoute,
+  CompanyCareersIndexRoute: CompanyCareersIndexRoute,
+}
+
+const CompanyCareersRouteWithChildren = CompanyCareersRoute._addFileChildren(
+  CompanyCareersRouteChildren,
+)
+
+interface PlatformMarketplaceRouteChildren {
+  PlatformMarketplaceAssetIdRoute: typeof PlatformMarketplaceAssetIdRoute
+}
+
+const PlatformMarketplaceRouteChildren: PlatformMarketplaceRouteChildren = {
+  PlatformMarketplaceAssetIdRoute: PlatformMarketplaceAssetIdRoute,
+}
+
+const PlatformMarketplaceRouteWithChildren =
+  PlatformMarketplaceRoute._addFileChildren(PlatformMarketplaceRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
@@ -266,7 +1349,50 @@ const rootRouteChildren: RootRouteChildren = {
   ServerLogRoute: ServerLogRoute,
   ServicesRoute: ServicesRoute,
   TeamRoute: TeamRoute,
-  TechnologyRoute: TechnologyRoute,
+  TechnologyRoute: TechnologyRouteWithChildren,
+  AppAdminRoute: AppAdminRoute,
+  AppBrowseRoute: AppBrowseRoute,
+  AppIdentityRoute: AppIdentityRoute,
+  AppInvestorRoute: AppInvestorRoute,
+  AppIssuanceRoute: AppIssuanceRoute,
+  AppIssuerRoute: AppIssuerRoute,
+  AppNotificationsRoute: AppNotificationsRoute,
+  AppPortfolioRoute: AppPortfolioRoute,
+  AppSettingsRoute: AppSettingsRoute,
+  AppTransactionsRoute: AppTransactionsRoute,
+  AppWalletRoute: AppWalletRoute,
+  CompanyAboutRoute: CompanyAboutRoute,
+  CompanyCareersRoute: CompanyCareersRouteWithChildren,
+  CompanyContactRoute: CompanyContactRoute,
+  CompanyLeadershipRoute: CompanyLeadershipRoute,
+  LegalCookiePolicyRoute: LegalCookiePolicyRoute,
+  LegalInvestorEligibilityRoute: LegalInvestorEligibilityRoute,
+  LegalPrivacyRoute: LegalPrivacyRoute,
+  LegalRegulatoryRoute: LegalRegulatoryRoute,
+  LegalRiskDisclosureRoute: LegalRiskDisclosureRoute,
+  LegalTermsRoute: LegalTermsRoute,
+  PlatformInvestorDashboardRoute: PlatformInvestorDashboardRoute,
+  PlatformIssuanceRoute: PlatformIssuanceRoute,
+  PlatformMarketplaceRoute: PlatformMarketplaceRouteWithChildren,
+  PlatformOverviewRoute: PlatformOverviewRoute,
+  PlatformTokenizationRoute: PlatformTokenizationRoute,
+  ResourcesApiReferenceRoute: ResourcesApiReferenceRoute,
+  ResourcesDeveloperDocumentationRoute: ResourcesDeveloperDocumentationRoute,
+  ResourcesDocumentationRoute: ResourcesDocumentationRoute,
+  ResourcesFaqRoute: ResourcesFaqRoute,
+  ResourcesInsightsRoute: ResourcesInsightsRoute,
+  ResourcesProductDocumentationRoute: ResourcesProductDocumentationRoute,
+  ResourcesRoadmapRoute: ResourcesRoadmapRoute,
+  ResourcesWhitepaperRoute: ResourcesWhitepaperRoute,
+  SolutionsAssetManagersRoute: SolutionsAssetManagersRoute,
+  SolutionsInstitutionsRoute: SolutionsInstitutionsRoute,
+  SolutionsInvestorsRoute: SolutionsInvestorsRoute,
+  SolutionsIssuersRoute: SolutionsIssuersRoute,
+  AppIndexRoute: AppIndexRoute,
+  LegalIndexRoute: LegalIndexRoute,
+  PlatformIndexRoute: PlatformIndexRoute,
+  ResourcesIndexRoute: ResourcesIndexRoute,
+  SolutionsIndexRoute: SolutionsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

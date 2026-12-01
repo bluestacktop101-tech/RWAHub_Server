@@ -1,57 +1,85 @@
 import { Link } from "@tanstack/react-router";
 import { Linkedin } from "lucide-react";
+import { verifiedCorporate } from "@/config/verified-corporate";
+import { primaryNav } from "@/lib/site-navigation";
+
+const footerGroups = ["Platform", "Company", "Resources", "Legal"] as const;
 
 export default function Footer() {
+  const groups = footerGroups
+    .map((label) => primaryNav.find((group) => group.label === label))
+    .filter((group) => group != null);
+
   return (
-    <footer className="bg-navy-deep border-t border-border">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-          {/* Brand */}
-          <div className="md:col-span-2">
-            <Link to="/" className="flex items-center gap-2 mb-4">
-              <div className="w-8 h-8 rounded-lg bg-gradient-primary flex items-center justify-center">
-                <img src="/logo.png" />
-              </div>
-              <span className="font-display font-semibold text-lg text-foreground">
-                RWA <span className="text-gradient-primary">Hub</span>
-              </span>
+    <footer className="w-full bg-[#f7f6f4] text-[#333]">
+      <div className="page-frame py-16">
+        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-6">
+          <div className="lg:col-span-2">
+            <Link to="/" className="flex items-center gap-2.5">
+              <img src="/logo.png" alt="" className="h-8 w-8" />
+              <span className="font-display text-lg font-semibold text-[#333]">RWA Hub</span>
             </Link>
-            <p className="text-muted-foreground text-sm max-w-md">
-              A modern way to invest in real-world assets — real estate, commodities, and funds — starting from $100, with full transparency and investor protection.
+            <p className="mt-4 max-w-sm text-lg leading-relaxed text-[#666]">
+              Blockchain technology company building infrastructure for real-world asset tokenization, marketplace
+              access, and asset administration.
             </p>
-            <div className="flex gap-3 mt-4">
-              <a href="https://www.linkedin.com/company/rwahubassets-io" target="_blank" rel="noopener noreferrer" className="p-2 rounded-lg bg-secondary text-muted-foreground hover:text-primary transition-colors">
-                <Linkedin size={18} />
-              </a>
-            </div>
+            <a
+              href={verifiedCorporate.linkedInUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-5 inline-flex items-center gap-2 text-lg text-[#333] hover:text-primary"
+            >
+              <Linkedin size={16} aria-hidden />
+              LinkedIn
+            </a>
+            <dl className="mt-6 space-y-2 text-lg">
+              <div>
+                <dt className="text-[#999]">Email</dt>
+                <dd>
+                  <a href={`mailto:${verifiedCorporate.contactEmail}`} className="hover:text-primary">
+                    {verifiedCorporate.contactEmail}
+                  </a>
+                </dd>
+              </div>
+              <div>
+                <dt className="text-[#999]">Phone</dt>
+                <dd>
+                  <a href="tel:+19084093770" className="hover:text-primary">
+                    {verifiedCorporate.contactPhone}
+                  </a>
+                </dd>
+              </div>
+              <div>
+                <dt className="text-[#999]">Headquarters</dt>
+                <dd>
+                  {verifiedCorporate.headquartersCity}, {verifiedCorporate.headquartersRegion}
+                </dd>
+              </div>
+            </dl>
           </div>
 
-          {/* Quick Links */}
-          <div>
-            <h4 className="font-display font-semibold text-foreground mb-4">Quick Links</h4>
-            <div className="space-y-2">
-              <Link to="/about" className="block text-sm text-muted-foreground hover:text-primary transition-colors">About</Link>
-              <Link to="/services" className="block text-sm text-muted-foreground hover:text-primary transition-colors">Services</Link>
-              <Link to="/assets" className="block text-sm text-muted-foreground hover:text-primary transition-colors">Assets</Link>
-              <Link to="/technology" className="block text-sm text-muted-foreground hover:text-primary transition-colors">Technology</Link>
+          {groups.map((group) => (
+            <div key={group.label}>
+              <h2 className="text-xl text-[#333]">{group.label}</h2>
+              <ul className="mt-4 space-y-2">
+                {group.links.map((link) => (
+                  <li key={link.to}>
+                    <Link to={link.to} className="text-lg text-[#666] hover:text-primary">
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </div>
-          </div>
-
-          {/* Company */}
-          <div>
-            <h4 className="font-display font-semibold text-foreground mb-4">Company</h4>
-            <div className="space-y-2">
-              <Link to="/team" className="block text-sm text-muted-foreground hover:text-primary transition-colors">Team</Link>
-              <Link to="/hiring" className="block text-sm text-muted-foreground hover:text-primary transition-colors">Hiring</Link>
-              <Link to="/contact" className="block text-sm text-muted-foreground hover:text-primary transition-colors">Contact</Link>
-            </div>
-          </div>
+          ))}
         </div>
 
-        <div className="mt-12 pt-8 border-t border-border text-center">
-          <p className="text-xs text-muted-foreground">
-            © {new Date().getFullYear()} RWA Hub. All rights reserved.
+        <div className="mt-12 border-t border-black/10 pt-6 space-y-3 text-center">
+          <p className="text-lg leading-relaxed text-[#666]">
+            This website provides company and product information. It is not an offer to sell or a solicitation to buy
+            any security or digital asset.
           </p>
+          <p className="text-base text-[#333]">© {new Date().getFullYear()} RWA Hub. All rights reserved.</p>
         </div>
       </div>
     </footer>

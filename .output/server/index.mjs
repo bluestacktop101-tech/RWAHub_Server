@@ -27,7 +27,7 @@ function lazyService(loader) {
 }
 const services = {
   ["ssr"]: lazyService(() => import("./_ssr/index.mjs").then(function(n) {
-    return n.a4;
+    return n.a3;
   }))
 };
 globalThis.__nitro_vite_envs__ = services;
@@ -90,15 +90,22 @@ const assets = {
   "/.assetsignore": {
     "type": "text/plain; charset=utf-8",
     "etag": '"18-XSz3wAtMfGDWUd9kMIgQd2pcOYA"',
-    "mtime": "2026-11-23T23:27:20.658Z",
+    "mtime": "2026-12-01T20:32:29.013Z",
     "size": 24,
     "path": "../public/.assetsignore"
   },
+  "/placeholder.svg": {
+    "type": "image/svg+xml",
+    "etag": '"6fd1-qWQOhyJn/rRMFfFPaVsAALDm3NY"',
+    "mtime": "2026-04-14T21:54:21.000Z",
+    "size": 28625,
+    "path": "../public/placeholder.svg"
+  },
   "/robots.txt": {
     "type": "text/plain; charset=utf-8",
-    "etag": '"a0-CKGXSIe7TSsqDTmGm/nY1t/o5d0"',
-    "mtime": "2026-04-14T21:54:21.000Z",
-    "size": 160,
+    "etag": '"6d-aoVPGhRvUlaS6fuAwRaHhWaet10"',
+    "mtime": "2026-12-01T20:31:18.119Z",
+    "size": 109,
     "path": "../public/robots.txt"
   },
   "/favicon.ico": {
@@ -108,145 +115,19 @@ const assets = {
     "size": 242382,
     "path": "../public/favicon.ico"
   },
-  "/team/mykhailo.jpg": {
-    "type": "image/jpeg",
-    "etag": '"1f5f-JJChpkbvLD+u+XZLbpNSYonTMc0"',
-    "mtime": "2026-04-14T21:54:21.000Z",
-    "size": 8031,
-    "path": "../public/team/mykhailo.jpg"
-  },
-  "/assets/about-DTI14j4j.js": {
-    "type": "text/javascript; charset=utf-8",
-    "etag": '"8b0-e76fjbfo+9YglKPG0JEN1Mbjgs4"',
-    "mtime": "2026-11-23T23:27:20.590Z",
-    "size": 2224,
-    "path": "../public/assets/about-DTI14j4j.js"
-  },
-  "/assets/admin-Bg3GXPwn.js": {
-    "type": "text/javascript; charset=utf-8",
-    "etag": '"3a93-a44Cp9rQ5NwRe1Q/ZX76xMFMlas"',
-    "mtime": "2026-11-23T23:27:20.602Z",
-    "size": 14995,
-    "path": "../public/assets/admin-Bg3GXPwn.js"
-  },
-  "/assets/apply-C9cNToyV.js": {
-    "type": "text/javascript; charset=utf-8",
-    "etag": '"2bbc-X0CExezI/dnKgJNI5ILPqj6c1d4"',
-    "mtime": "2026-11-23T23:27:20.602Z",
-    "size": 11196,
-    "path": "../public/assets/apply-C9cNToyV.js"
-  },
-  "/assets/assets-DGko0h7D.js": {
-    "type": "text/javascript; charset=utf-8",
-    "etag": '"990c-tq33SUYLJhpO6TFse+pTyoK28Ks"',
-    "mtime": "2026-11-23T23:27:20.603Z",
-    "size": 39180,
-    "path": "../public/assets/assets-DGko0h7D.js"
-  },
-  "/assets/contact-DOLc3kg_.js": {
-    "type": "text/javascript; charset=utf-8",
-    "etag": '"f8b-k3XTTEPIIXddLwdU+21d7X5dEqw"',
-    "mtime": "2026-11-23T23:27:20.603Z",
-    "size": 3979,
-    "path": "../public/assets/contact-DOLc3kg_.js"
-  },
-  "/assets/createLucideIcon-ULWftgea.js": {
-    "type": "text/javascript; charset=utf-8",
-    "etag": '"4b2-/6yfZwyGD1wjq85hMPJsv816D+k"',
-    "mtime": "2026-11-23T23:27:20.661Z",
-    "size": 1202,
-    "path": "../public/assets/createLucideIcon-ULWftgea.js"
-  },
-  "/assets/createServerFn-CJf4n7CC.js": {
-    "type": "text/javascript; charset=utf-8",
-    "etag": '"113c-nhu7cMaTqbr5wDPi8gs71Qrh0So"',
-    "mtime": "2026-11-23T23:27:20.629Z",
-    "size": 4412,
-    "path": "../public/assets/createServerFn-CJf4n7CC.js"
-  },
-  "/assets/eye-iv-AmOh_.js": {
-    "type": "text/javascript; charset=utf-8",
-    "etag": '"107-NDHjmz3UCjB7qjxUEFV8F1Of91I"',
-    "mtime": "2026-11-23T23:27:20.590Z",
-    "size": 263,
-    "path": "../public/assets/eye-iv-AmOh_.js"
-  },
-  "/assets/file-search-BBq9Rpit.js": {
-    "type": "text/javascript; charset=utf-8",
-    "etag": '"184-JyeGWW5kO+GdX54oIebPDK3jadk"',
-    "mtime": "2026-11-23T23:27:20.657Z",
-    "size": 388,
-    "path": "../public/assets/file-search-BBq9Rpit.js"
-  },
-  "/assets/hero-bg-CSrCFAMi.jpg": {
-    "type": "image/jpeg",
-    "etag": '"109bf-SSh+thw/uYnioFsn6XF0Mndinn8"',
-    "mtime": "2026-11-23T23:27:20.588Z",
-    "size": 68031,
-    "path": "../public/assets/hero-bg-CSrCFAMi.jpg"
-  },
-  "/assets/hiring-CUj3BRbJ.js": {
-    "type": "text/javascript; charset=utf-8",
-    "etag": '"8060-ku4rR1tjK/uE4/3Js0J1aFhpa4k"',
-    "mtime": "2026-11-23T23:27:20.626Z",
-    "size": 32864,
-    "path": "../public/assets/hiring-CUj3BRbJ.js"
-  },
-  "/assets/index-D6UO1t-c.js": {
-    "type": "text/javascript; charset=utf-8",
-    "etag": '"4fa7a-XEW38dXUUwWUj6+k8fe/gvgKd0A"',
-    "mtime": "2026-11-23T23:27:20.599Z",
-    "size": 326266,
-    "path": "../public/assets/index-D6UO1t-c.js"
-  },
-  "/assets/index-DuZjnEiO.js": {
-    "type": "text/javascript; charset=utf-8",
-    "etag": '"2984-hMLBSE9bGcOPUn+iviiMpbJCQTs"',
-    "mtime": "2026-11-23T23:27:20.588Z",
-    "size": 10628,
-    "path": "../public/assets/index-DuZjnEiO.js"
-  },
-  "/assets/lock-C8cj-Ply.js": {
-    "type": "text/javascript; charset=utf-8",
-    "etag": '"d5-PwDkk+FVX09p1XItoe8be2CThU8"',
-    "mtime": "2026-11-23T23:27:20.658Z",
-    "size": 213,
-    "path": "../public/assets/lock-C8cj-Ply.js"
-  },
-  "/assets/map-pin-DvJ0G_YE.js": {
-    "type": "text/javascript; charset=utf-8",
-    "etag": '"10a-dOqMELFG1povr1aH2vbz+834bVc"',
-    "mtime": "2026-11-23T23:27:20.626Z",
-    "size": 266,
-    "path": "../public/assets/map-pin-DvJ0G_YE.js"
-  },
-  "/assets/PageLayout-DXwmWaey.js": {
-    "type": "text/javascript; charset=utf-8",
-    "etag": '"202ae-EwAMn5q/ny5/kVE6yiWc2xxRWyg"',
-    "mtime": "2026-11-23T23:27:20.661Z",
-    "size": 131758,
-    "path": "../public/assets/PageLayout-DXwmWaey.js"
-  },
-  "/assets/phone-DhZhEuyO.js": {
-    "type": "text/javascript; charset=utf-8",
-    "etag": '"1f3-QVuJ92BWNnrd56STsK/V4CM5qfM"',
-    "mtime": "2026-11-23T23:27:20.626Z",
-    "size": 499,
-    "path": "../public/assets/phone-DhZhEuyO.js"
-  },
-  "/placeholder.svg": {
-    "type": "image/svg+xml",
-    "etag": '"6fd1-qWQOhyJn/rRMFfFPaVsAALDm3NY"',
-    "mtime": "2026-04-14T21:54:21.000Z",
-    "size": 28625,
-    "path": "../public/placeholder.svg"
-  },
   "/team/John.jpg": {
     "type": "image/jpeg",
     "etag": '"ae36-bpxtm6gYbzfvMh7iHBbJ9bP/0QQ"',
     "mtime": "2026-04-14T21:54:21.000Z",
     "size": 44598,
     "path": "../public/team/John.jpg"
+  },
+  "/team/mykhailo.jpg": {
+    "type": "image/jpeg",
+    "etag": '"1f5f-JJChpkbvLD+u+XZLbpNSYonTMc0"',
+    "mtime": "2026-04-14T21:54:21.000Z",
+    "size": 8031,
+    "path": "../public/team/mykhailo.jpg"
   },
   "/team/Robert.jpg": {
     "type": "image/jpeg",
@@ -255,75 +136,313 @@ const assets = {
     "size": 11455,
     "path": "../public/team/Robert.jpg"
   },
-  "/assets/SectionHeader-gAkM13f5.js": {
+  "/assets/about-C04i2MYM.js": {
     "type": "text/javascript; charset=utf-8",
-    "etag": '"2e0-2aLnf3xqSN1IEYMjy1StCFhnzVY"',
-    "mtime": "2026-11-23T23:27:20.658Z",
-    "size": 736,
-    "path": "../public/assets/SectionHeader-gAkM13f5.js"
+    "etag": '"4a-o/5Gm3pXfIua1bmOmkpiRWZ7/E0"',
+    "mtime": "2026-12-01T20:32:28.975Z",
+    "size": 74,
+    "path": "../public/assets/about-C04i2MYM.js"
   },
-  "/assets/send-CkrJLfH7.js": {
+  "/assets/admin-C4jHw0JW.js": {
     "type": "text/javascript; charset=utf-8",
-    "etag": '"12e-AOVNZ5U61YmgVp18dACoG4Hlpck"',
-    "mtime": "2026-11-23T23:27:20.603Z",
-    "size": 302,
-    "path": "../public/assets/send-CkrJLfH7.js"
+    "etag": '"46f0-p8xPMy1FxOBxoNNbREQTbbpySQY"',
+    "mtime": "2026-12-01T20:32:28.932Z",
+    "size": 18160,
+    "path": "../public/assets/admin-C4jHw0JW.js"
   },
-  "/assets/server-log-BlufrDxg.js": {
+  "/assets/admin-DBUUKbaW.js": {
     "type": "text/javascript; charset=utf-8",
-    "etag": '"ab6-qEQx/tPWddN5yotP19oCplV8DNw"',
-    "mtime": "2026-11-23T23:27:20.656Z",
-    "size": 2742,
-    "path": "../public/assets/server-log-BlufrDxg.js"
+    "etag": '"278-fYyhoEsvyLbf/knLcaSAzBBYzzY"',
+    "mtime": "2026-12-01T20:32:28.941Z",
+    "size": 632,
+    "path": "../public/assets/admin-DBUUKbaW.js"
   },
-  "/assets/services-kGcOiZFU.js": {
+  "/assets/apply-DRmO4PmP.js": {
     "type": "text/javascript; charset=utf-8",
-    "etag": '"ca1-wjsxB+V+ZysE2V/Zz6UE6eJpixE"',
-    "mtime": "2026-11-23T23:27:20.656Z",
-    "size": 3233,
-    "path": "../public/assets/services-kGcOiZFU.js"
+    "etag": '"2eec-4mIBVhzU9lahshd/FcxjAOexRws"',
+    "mtime": "2026-12-01T20:32:28.940Z",
+    "size": 12012,
+    "path": "../public/assets/apply-DRmO4PmP.js"
   },
-  "/assets/shield-BRTqvYcY.js": {
+  "/assets/AppPlatformShell-BJZAT-xQ.js": {
     "type": "text/javascript; charset=utf-8",
-    "etag": '"1d9-Ti4uW9Ne91bH1h2u9sOJhnDtvHU"',
-    "mtime": "2026-11-23T23:27:20.599Z",
-    "size": 473,
-    "path": "../public/assets/shield-BRTqvYcY.js"
+    "etag": '"a92-81H80up4IR8n85GFq6A9KzR3YoQ"',
+    "mtime": "2026-12-01T20:32:28.975Z",
+    "size": 2706,
+    "path": "../public/assets/AppPlatformShell-BJZAT-xQ.js"
   },
-  "/assets/styles-C-gzyIxL.css": {
+  "/assets/arrow-left-ClrSdp14.js": {
+    "type": "text/javascript; charset=utf-8",
+    "etag": '"a6-AC6EPqgqpGPkw/cAWJklzIFltdA"',
+    "mtime": "2026-12-01T20:32:29.009Z",
+    "size": 166,
+    "path": "../public/assets/arrow-left-ClrSdp14.js"
+  },
+  "/assets/AssetTokenizationLifecycle-A3Fkb6oT.js": {
+    "type": "text/javascript; charset=utf-8",
+    "etag": '"aa3-m0ZA86Bv1WevjY73YcdksfoGX88"',
+    "mtime": "2026-12-01T20:32:28.998Z",
+    "size": 2723,
+    "path": "../public/assets/AssetTokenizationLifecycle-A3Fkb6oT.js"
+  },
+  "/assets/browse-D1eyAeVO.js": {
+    "type": "text/javascript; charset=utf-8",
+    "etag": '"251-KMU/mIYMrQOXaU2OdcciwZW49F0"',
+    "mtime": "2026-12-01T20:32:28.941Z",
+    "size": 593,
+    "path": "../public/assets/browse-D1eyAeVO.js"
+  },
+  "/assets/careers-1OiJOxrc.js": {
+    "type": "text/javascript; charset=utf-8",
+    "etag": '"4a-37TDk8q+sSJ3n/7p6qFpXxg613A"',
+    "mtime": "2026-12-01T20:32:28.981Z",
+    "size": 74,
+    "path": "../public/assets/careers-1OiJOxrc.js"
+  },
+  "/assets/contact-BbGFKER3.js": {
+    "type": "text/javascript; charset=utf-8",
+    "etag": '"4a-3VfiU41LPCNiyigXyw7PuveNUBo"',
+    "mtime": "2026-12-01T20:32:28.981Z",
+    "size": 74,
+    "path": "../public/assets/contact-BbGFKER3.js"
+  },
+  "/assets/cookie-policy-DrXIkXN5.js": {
+    "type": "text/javascript; charset=utf-8",
+    "etag": '"a0-8UukJ9E8TFOjM6aI8en6LF7d6aw"',
+    "mtime": "2026-12-01T20:32:28.994Z",
+    "size": 160,
+    "path": "../public/assets/cookie-policy-DrXIkXN5.js"
+  },
+  "/assets/EmptyState-Ds7btMnR.js": {
+    "type": "text/javascript; charset=utf-8",
+    "etag": '"15e-Ta/SDxTA9oW+BJBk+6tHIraDfFk"',
+    "mtime": "2026-12-01T20:32:28.962Z",
+    "size": 350,
+    "path": "../public/assets/EmptyState-Ds7btMnR.js"
+  },
+  "/assets/hero-bg-CSrCFAMi.jpg": {
+    "type": "image/jpeg",
+    "etag": '"109bf-SSh+thw/uYnioFsn6XF0Mndinn8"',
+    "mtime": "2026-12-01T20:32:28.930Z",
+    "size": 68031,
+    "path": "../public/assets/hero-bg-CSrCFAMi.jpg"
+  },
+  "/assets/identity-DMNCHWLo.js": {
+    "type": "text/javascript; charset=utf-8",
+    "etag": '"1d5-CrTglTd/wYPsS/Q6ByqtIWi17vQ"',
+    "mtime": "2026-12-01T20:32:28.952Z",
+    "size": 469,
+    "path": "../public/assets/identity-DMNCHWLo.js"
+  },
+  "/assets/index-BwFhRbIf.js": {
+    "type": "text/javascript; charset=utf-8",
+    "etag": '"1f7-mchn68d1lm0SzDxRmE4kZL+smPU"',
+    "mtime": "2026-12-01T20:32:28.940Z",
+    "size": 503,
+    "path": "../public/assets/index-BwFhRbIf.js"
+  },
+  "/assets/index-CSMiLVci.js": {
+    "type": "text/javascript; charset=utf-8",
+    "etag": '"46f-T6rIarlrfqo4+lhaG+osSSEgK+A"',
+    "mtime": "2026-12-01T20:32:28.992Z",
+    "size": 1135,
+    "path": "../public/assets/index-CSMiLVci.js"
+  },
+  "/assets/index-CWkwlfZI.js": {
+    "type": "text/javascript; charset=utf-8",
+    "etag": '"3c4f-xHyhPF/IK7B5mg/Yz0qZVZ+z54M"',
+    "mtime": "2026-12-01T20:32:28.932Z",
+    "size": 15439,
+    "path": "../public/assets/index-CWkwlfZI.js"
+  },
+  "/assets/index-DhSKEpN8.js": {
+    "type": "text/javascript; charset=utf-8",
+    "etag": '"eb5-sLiQn+Y2iqHUKmWO6uhdY1vpLXI"',
+    "mtime": "2026-12-01T20:32:28.999Z",
+    "size": 3765,
+    "path": "../public/assets/index-DhSKEpN8.js"
+  },
+  "/assets/investor-BYHHi4zf.js": {
+    "type": "text/javascript; charset=utf-8",
+    "etag": '"1da-mLiwRU4AXkHKNT266WSxCSfOszc"',
+    "mtime": "2026-12-01T20:32:28.941Z",
+    "size": 474,
+    "path": "../public/assets/investor-BYHHi4zf.js"
+  },
+  "/assets/investor-dashboard-BQlU65qW.js": {
+    "type": "text/javascript; charset=utf-8",
+    "etag": '"2ef-ti2laVqa2dZbqSI3DEB6plnlK9o"',
+    "mtime": "2026-12-01T20:32:28.997Z",
+    "size": 751,
+    "path": "../public/assets/investor-dashboard-BQlU65qW.js"
+  },
+  "/assets/investor-eligibility-CIFL64l7.js": {
+    "type": "text/javascript; charset=utf-8",
+    "etag": '"a7-U291KvKuaUbk+cmscZMXb+S64wg"',
+    "mtime": "2026-12-01T20:32:28.996Z",
+    "size": 167,
+    "path": "../public/assets/investor-eligibility-CIFL64l7.js"
+  },
+  "/assets/issuance-8ptMsmIM.js": {
+    "type": "text/javascript; charset=utf-8",
+    "etag": '"1c4-EKNL7nhuvTsaRoGCtbqw3trFPX0"',
+    "mtime": "2026-12-01T20:32:28.941Z",
+    "size": 452,
+    "path": "../public/assets/issuance-8ptMsmIM.js"
+  },
+  "/assets/issuer-5jC884-A.js": {
+    "type": "text/javascript; charset=utf-8",
+    "etag": '"1cd-4fm9OJsDY0sNQEpDH8fGr43Q1RU"',
+    "mtime": "2026-12-01T20:32:28.951Z",
+    "size": 461,
+    "path": "../public/assets/issuer-5jC884-A.js"
+  },
+  "/assets/leadership-Wb637GNW.js": {
+    "type": "text/javascript; charset=utf-8",
+    "etag": '"4a-iMGNvbsKEs3bPm2DV6bCRxEb+9U"',
+    "mtime": "2026-12-01T20:32:28.992Z",
+    "size": 74,
+    "path": "../public/assets/leadership-Wb637GNW.js"
+  },
+  "/assets/LegalDraftPage-BfK4pWDy.js": {
+    "type": "text/javascript; charset=utf-8",
+    "etag": '"1a46-1MwoP29ZzIFIuioiHzPiBQwgaCc"',
+    "mtime": "2026-12-01T20:32:28.997Z",
+    "size": 6726,
+    "path": "../public/assets/LegalDraftPage-BfK4pWDy.js"
+  },
+  "/assets/marketplace-BWMuITZ9.js": {
+    "type": "text/javascript; charset=utf-8",
+    "etag": '"4a-2+BFKCfR4eoLFREt/23wRUmxJgU"',
+    "mtime": "2026-12-01T20:32:28.998Z",
+    "size": 74,
+    "path": "../public/assets/marketplace-BWMuITZ9.js"
+  },
+  "/assets/notifications-XHNC_LK1.js": {
+    "type": "text/javascript; charset=utf-8",
+    "etag": '"1c8-OpA9+JfB3H78lRYAqKlsZirNpJE"',
+    "mtime": "2026-12-01T20:32:28.962Z",
+    "size": 456,
+    "path": "../public/assets/notifications-XHNC_LK1.js"
+  },
+  "/assets/portfolio-CrAQAy04.js": {
+    "type": "text/javascript; charset=utf-8",
+    "etag": '"250-7u4KBdJmRA4hTtn/b0C3jr3xp1M"',
+    "mtime": "2026-12-01T20:32:28.951Z",
+    "size": 592,
+    "path": "../public/assets/portfolio-CrAQAy04.js"
+  },
+  "/assets/privacy-DRySp5EY.js": {
+    "type": "text/javascript; charset=utf-8",
+    "etag": '"9a-O6j0G73PgUgm0vdXjRvTY/PoZKI"',
+    "mtime": "2026-12-01T20:32:28.996Z",
+    "size": 154,
+    "path": "../public/assets/privacy-DRySp5EY.js"
+  },
+  "/assets/product-roadmap-cIMuDeXM.js": {
+    "type": "text/javascript; charset=utf-8",
+    "etag": '"c86-38Pf786BiCZqFpXJpZ6Sj04wkJE"',
+    "mtime": "2026-12-01T20:32:29.009Z",
+    "size": 3206,
+    "path": "../public/assets/product-roadmap-cIMuDeXM.js"
+  },
+  "/assets/regulatory-BNDkbCuK.js": {
+    "type": "text/javascript; charset=utf-8",
+    "etag": '"9d-qP8aezhbL3qvKOnB5sxIEeBgL7Q"',
+    "mtime": "2026-12-01T20:32:28.996Z",
+    "size": 157,
+    "path": "../public/assets/regulatory-BNDkbCuK.js"
+  },
+  "/assets/risk-disclosure-Cd75FhMb.js": {
+    "type": "text/javascript; charset=utf-8",
+    "etag": '"a2-gdT4lApQ1DBjJjQZtPjA4ZlVJYQ"',
+    "mtime": "2026-12-01T20:32:28.996Z",
+    "size": 162,
+    "path": "../public/assets/risk-disclosure-Cd75FhMb.js"
+  },
+  "/assets/roadmap-BJyNGheo.js": {
+    "type": "text/javascript; charset=utf-8",
+    "etag": '"8f5-ScU3v5hyQkJyTOMxEPf8yZTFudc"',
+    "mtime": "2026-12-01T20:32:29.010Z",
+    "size": 2293,
+    "path": "../public/assets/roadmap-BJyNGheo.js"
+  },
+  "/assets/server-log-7RAkvPqu.js": {
+    "type": "text/javascript; charset=utf-8",
+    "etag": '"a8c-kcrZnRQ6vtpx3+Q6l2RXSiq3o2c"',
+    "mtime": "2026-12-01T20:32:28.940Z",
+    "size": 2700,
+    "path": "../public/assets/server-log-7RAkvPqu.js"
+  },
+  "/assets/settings-tMJADw4Y.js": {
+    "type": "text/javascript; charset=utf-8",
+    "etag": '"1bf-/CdLkHvBgHZqov5qEIvV0C+yGg0"',
+    "mtime": "2026-12-01T20:32:28.975Z",
+    "size": 447,
+    "path": "../public/assets/settings-tMJADw4Y.js"
+  },
+  "/assets/shield-8KQ-6cVN.js": {
+    "type": "text/javascript; charset=utf-8",
+    "etag": '"163-hDnHrWdUo74l/xRNUqJpi1YVpJA"',
+    "mtime": "2026-12-01T20:32:28.940Z",
+    "size": 355,
+    "path": "../public/assets/shield-8KQ-6cVN.js"
+  },
+  "/assets/styles-CkeF497t.css": {
     "type": "text/css; charset=utf-8",
-    "etag": '"16dc5-vD8HNB1uMgWG4ufr+YogVHXEV/o"',
-    "mtime": "2026-11-23T23:27:20.589Z",
-    "size": 93637,
-    "path": "../public/assets/styles-C-gzyIxL.css"
+    "etag": '"18c1f-Kekkp8EGA+VM5BjTI2Q9ijzNdz4"',
+    "mtime": "2026-12-01T20:32:28.932Z",
+    "size": 101407,
+    "path": "../public/assets/styles-CkeF497t.css"
   },
-  "/assets/team-B1BrjIC1.js": {
+  "/assets/technical-architecture-BRq0mPGz.js": {
     "type": "text/javascript; charset=utf-8",
-    "etag": '"5b6-GLEbOdtARsA/L+QY5BlkUac4oxU"',
-    "mtime": "2026-11-23T23:27:20.657Z",
-    "size": 1462,
-    "path": "../public/assets/team-B1BrjIC1.js"
+    "etag": '"22c8-mAUT2sJ1HeypTHNGHpWKPTOH7ps"',
+    "mtime": "2026-12-01T20:32:29.009Z",
+    "size": 8904,
+    "path": "../public/assets/technical-architecture-BRq0mPGz.js"
   },
-  "/assets/technology-C0asWTfF.js": {
+  "/assets/terms-wxaiMXku.js": {
     "type": "text/javascript; charset=utf-8",
-    "etag": '"12a3-CZv0RTuanVRxoPNCqheThdBsyM0"',
-    "mtime": "2026-11-23T23:27:20.659Z",
-    "size": 4771,
-    "path": "../public/assets/technology-C0asWTfF.js"
+    "etag": '"98-uT/wRgovGFAUlI0TOx+N1mn6vBI"',
+    "mtime": "2026-12-01T20:32:28.997Z",
+    "size": 152,
+    "path": "../public/assets/terms-wxaiMXku.js"
   },
-  "/assets/trending-up-CBGqfxqd.js": {
+  "/assets/tokenization-BpH0N8RO.js": {
     "type": "text/javascript; charset=utf-8",
-    "etag": '"130-PG6+OnsnXve1bCztEUO4Ed+5mHY"',
-    "mtime": "2026-11-23T23:27:20.602Z",
-    "size": 304,
-    "path": "../public/assets/trending-up-CBGqfxqd.js"
+    "etag": '"20e-Dz/L1sJ6yBBurlpCh+0Udysnj9c"',
+    "mtime": "2026-12-01T20:32:28.998Z",
+    "size": 526,
+    "path": "../public/assets/tokenization-BpH0N8RO.js"
   },
-  "/assets/wallet-DvRc886J.js": {
+  "/assets/transactions-DiUb-myC.js": {
     "type": "text/javascript; charset=utf-8",
-    "etag": '"12a-hGBdMHeO5wQt1TLDY9Pu/e88wxk"',
-    "mtime": "2026-11-23T23:27:20.657Z",
-    "size": 298,
-    "path": "../public/assets/wallet-DvRc886J.js"
+    "etag": '"24a-HPitmCc0Xg5di4okgNbeNg68rOY"',
+    "mtime": "2026-12-01T20:32:28.955Z",
+    "size": 586,
+    "path": "../public/assets/transactions-DiUb-myC.js"
+  },
+  "/assets/wallet-BHvkfq_y.js": {
+    "type": "text/javascript; charset=utf-8",
+    "etag": '"282-nKCCoWDNtTRg7cl42+7KdBFos9A"',
+    "mtime": "2026-12-01T20:32:28.975Z",
+    "size": 642,
+    "path": "../public/assets/wallet-BHvkfq_y.js"
+  },
+  "/assets/_assetId-UCz5vwMY.js": {
+    "type": "text/javascript; charset=utf-8",
+    "etag": '"f68-Bh2sycmGkMFXzzg4o/rnkuO3E2E"',
+    "mtime": "2026-12-01T20:32:29.025Z",
+    "size": 3944,
+    "path": "../public/assets/_assetId-UCz5vwMY.js"
+  },
+  "/assets/_jobSlug-BgVwwL4C.js": {
+    "type": "text/javascript; charset=utf-8",
+    "etag": '"aaa-caU32La/F3VHvYvsEGehhTZTjgk"',
+    "mtime": "2026-12-01T20:32:29.029Z",
+    "size": 2730,
+    "path": "../public/assets/_jobSlug-BgVwwL4C.js"
   },
   "/assets/art/abstract-1.jpg": {
     "type": "image/jpeg",
@@ -339,6 +458,20 @@ const assets = {
     "size": 199586,
     "path": "../public/assets/collectibles/baseball-cards.png"
   },
+  "/assets/jewelry/diamond-ring-1.jpg": {
+    "type": "image/jpeg",
+    "etag": '"2a3b-gboTWg7JYgXhpIPbJn4Kfsc/fHA"',
+    "mtime": "2025-05-11T09:26:21.000Z",
+    "size": 10811,
+    "path": "../public/assets/jewelry/diamond-ring-1.jpg"
+  },
+  "/assets/jewelry/tiara-1.jpg": {
+    "type": "image/jpeg",
+    "etag": '"2f67e-EaH2I5jZ3besYGPQh4oFeyReUtU"',
+    "mtime": "2025-05-11T09:26:21.000Z",
+    "size": 194174,
+    "path": "../public/assets/jewelry/tiara-1.jpg"
+  },
   "/assets/hosted/pexels-1457983.jpeg": {
     "type": "image/jpeg",
     "etag": '"3e298-cnZrGn1p8jc/XVFJkcCOtQd5rrg"',
@@ -353,19 +486,19 @@ const assets = {
     "size": 1016830,
     "path": "../public/logo.png"
   },
-  "/assets/jewelry/diamond-ring-1.jpg": {
-    "type": "image/jpeg",
-    "etag": '"2a3b-gboTWg7JYgXhpIPbJn4Kfsc/fHA"',
-    "mtime": "2025-05-11T09:26:21.000Z",
-    "size": 10811,
-    "path": "../public/assets/jewelry/diamond-ring-1.jpg"
+  "/assets/index-CsKqiqdx.js": {
+    "type": "text/javascript; charset=utf-8",
+    "etag": '"94261-iHJhYlvZ5BX63NF/eOST7YCcIBM"',
+    "mtime": "2026-12-01T20:32:29.014Z",
+    "size": 606817,
+    "path": "../public/assets/index-CsKqiqdx.js"
   },
-  "/assets/hosted/pexels-3136673.jpeg": {
+  "/assets/jewelry/sapphire-necklace.jpg": {
     "type": "image/jpeg",
-    "etag": '"dcdba-84KupMqTJsR20Mlhzc4uGmPgXhU"',
-    "mtime": "2026-11-16T19:29:54.286Z",
-    "size": 904634,
-    "path": "../public/assets/hosted/pexels-3136673.jpeg"
+    "etag": '"f524c-6OYD3YNKjX2PSp9dNN6vk+mrGE4"',
+    "mtime": "2025-05-11T09:26:21.000Z",
+    "size": 1004108,
+    "path": "../public/assets/jewelry/sapphire-necklace.jpg"
   },
   "/assets/hosted/pexels-190819.jpeg": {
     "type": "image/jpeg",
@@ -374,12 +507,26 @@ const assets = {
     "size": 639687,
     "path": "../public/assets/hosted/pexels-190819.jpeg"
   },
+  "/assets/hosted/pexels-3136673.jpeg": {
+    "type": "image/jpeg",
+    "etag": '"dcdba-84KupMqTJsR20Mlhzc4uGmPgXhU"',
+    "mtime": "2026-11-16T19:29:54.286Z",
+    "size": 904634,
+    "path": "../public/assets/hosted/pexels-3136673.jpeg"
+  },
   "/assets/hosted/pexels-46274.jpeg": {
     "type": "image/jpeg",
     "etag": '"e535b-plqbSJFkaEY+84jgXgRSlG1Xf9I"',
     "mtime": "2026-11-16T19:29:54.207Z",
     "size": 938843,
     "path": "../public/assets/hosted/pexels-46274.jpeg"
+  },
+  "/assets/real-estate/penthouse-1.jpg.svg": {
+    "type": "image/svg+xml",
+    "etag": '"10b-CaNNs9oR6ayanbKRH2nUMxcBRMQ"',
+    "mtime": "2026-05-05T19:35:54.562Z",
+    "size": 267,
+    "path": "../public/assets/real-estate/penthouse-1.jpg.svg"
   },
   "/assets/hosted/pexels-9978722.jpeg": {
     "type": "image/jpeg",
@@ -409,26 +556,12 @@ const assets = {
     "size": 1101515,
     "path": "../public/assets/hosted/pexels-1661950.jpeg"
   },
-  "/assets/watches/rolex-daytona.jpg": {
-    "type": "image/jpeg",
-    "etag": '"33744-z9+I+Ad6mm1CdnWGPU/EY43qOjQ"',
-    "mtime": "2025-05-11T09:26:21.000Z",
-    "size": 210756,
-    "path": "../public/assets/watches/rolex-daytona.jpg"
-  },
-  "/assets/jewelry/tiara-1.jpg": {
-    "type": "image/jpeg",
-    "etag": '"2f67e-EaH2I5jZ3besYGPQh4oFeyReUtU"',
-    "mtime": "2025-05-11T09:26:21.000Z",
-    "size": 194174,
-    "path": "../public/assets/jewelry/tiara-1.jpg"
-  },
-  "/assets/hosted/pexels-614810.jpeg": {
-    "type": "image/jpeg",
-    "etag": '"140075-VQYOX+AsbP8bnLJsFbSA9sEY/3Q"',
-    "mtime": "2026-11-16T19:29:53.180Z",
-    "size": 1310837,
-    "path": "../public/assets/hosted/pexels-614810.jpeg"
+  "/assets/real-estate/villa-1.jpg.svg": {
+    "type": "image/svg+xml",
+    "etag": '"2aa-0n3Vv3Qxmq0fFybG17lidMdYHVE"',
+    "mtime": "2026-05-05T19:35:54.563Z",
+    "size": 682,
+    "path": "../public/assets/real-estate/villa-1.jpg.svg"
   },
   "/assets/hosted/pexels-32870.jpg": {
     "type": "image/jpeg",
@@ -437,12 +570,33 @@ const assets = {
     "size": 1235079,
     "path": "../public/assets/hosted/pexels-32870.jpg"
   },
-  "/assets/real-estate/penthouse-1.jpg.svg": {
+  "/assets/real-estate/vineyard-1.jpg.svg": {
     "type": "image/svg+xml",
-    "etag": '"10b-CaNNs9oR6ayanbKRH2nUMxcBRMQ"',
-    "mtime": "2026-05-05T19:35:54.562Z",
-    "size": 267,
-    "path": "../public/assets/real-estate/penthouse-1.jpg.svg"
+    "etag": '"10a-m8p0wmj/we+05LVi0R6KIXnnGg4"',
+    "mtime": "2026-05-05T19:35:54.563Z",
+    "size": 266,
+    "path": "../public/assets/real-estate/vineyard-1.jpg.svg"
+  },
+  "/assets/watches/rolex-daytona.jpg": {
+    "type": "image/jpeg",
+    "etag": '"33744-z9+I+Ad6mm1CdnWGPU/EY43qOjQ"',
+    "mtime": "2025-05-11T09:26:21.000Z",
+    "size": 210756,
+    "path": "../public/assets/watches/rolex-daytona.jpg"
+  },
+  "/assets/hosted/pexels-614810.jpeg": {
+    "type": "image/jpeg",
+    "etag": '"140075-VQYOX+AsbP8bnLJsFbSA9sEY/3Q"',
+    "mtime": "2026-11-16T19:29:53.180Z",
+    "size": 1310837,
+    "path": "../public/assets/hosted/pexels-614810.jpeg"
+  },
+  "/assets/hosted/unsplash-1438761681033-6461ffad8d80.jpg": {
+    "type": "image/jpeg",
+    "etag": '"131b4e-kIBiy2xM79Ac692vRBBeMc3YFw8"',
+    "mtime": "2026-11-16T19:29:53.647Z",
+    "size": 1252174,
+    "path": "../public/assets/hosted/unsplash-1438761681033-6461ffad8d80.jpg"
   },
   "/assets/hosted/pexels-1222271.jpeg": {
     "type": "image/jpeg",
@@ -458,26 +612,12 @@ const assets = {
     "size": 2029316,
     "path": "../public/assets/hosted/pexels-1396122.jpeg"
   },
-  "/assets/real-estate/villa-1.jpg.svg": {
-    "type": "image/svg+xml",
-    "etag": '"2aa-0n3Vv3Qxmq0fFybG17lidMdYHVE"',
-    "mtime": "2026-05-05T19:35:54.563Z",
-    "size": 682,
-    "path": "../public/assets/real-estate/villa-1.jpg.svg"
-  },
-  "/assets/real-estate/vineyard-1.jpg.svg": {
-    "type": "image/svg+xml",
-    "etag": '"10a-m8p0wmj/we+05LVi0R6KIXnnGg4"',
-    "mtime": "2026-05-05T19:35:54.563Z",
-    "size": 266,
-    "path": "../public/assets/real-estate/vineyard-1.jpg.svg"
-  },
-  "/assets/hosted/unsplash-1438761681033-6461ffad8d80.jpg": {
+  "/assets/hosted/pexels-774909.jpeg": {
     "type": "image/jpeg",
-    "etag": '"131b4e-kIBiy2xM79Ac692vRBBeMc3YFw8"',
-    "mtime": "2026-11-16T19:29:53.647Z",
-    "size": 1252174,
-    "path": "../public/assets/hosted/unsplash-1438761681033-6461ffad8d80.jpg"
+    "etag": '"18d0bb-HJiiby9USSwReDTh0xY58oTrj54"',
+    "mtime": "2026-11-16T19:29:53.275Z",
+    "size": 1626299,
+    "path": "../public/assets/hosted/pexels-774909.jpeg"
   },
   "/assets/hosted/pexels-91227.jpeg": {
     "type": "image/jpeg",
@@ -485,13 +625,6 @@ const assets = {
     "mtime": "2026-11-16T19:29:53.348Z",
     "size": 1721756,
     "path": "../public/assets/hosted/pexels-91227.jpeg"
-  },
-  "/assets/hosted/pexels-774909.jpeg": {
-    "type": "image/jpeg",
-    "etag": '"18d0bb-HJiiby9USSwReDTh0xY58oTrj54"',
-    "mtime": "2026-11-16T19:29:53.275Z",
-    "size": 1626299,
-    "path": "../public/assets/hosted/pexels-774909.jpeg"
   },
   "/assets/hosted/unsplash-1494790108377-be9c29b29330.jpg": {
     "type": "image/jpeg",
@@ -506,13 +639,6 @@ const assets = {
     "mtime": "2026-11-16T19:29:54.254Z",
     "size": 2117409,
     "path": "../public/assets/hosted/pexels-20967.jpg"
-  },
-  "/assets/jewelry/sapphire-necklace.jpg": {
-    "type": "image/jpeg",
-    "etag": '"f524c-6OYD3YNKjX2PSp9dNN6vk+mrGE4"',
-    "mtime": "2025-05-11T09:26:21.000Z",
-    "size": 1004108,
-    "path": "../public/assets/jewelry/sapphire-necklace.jpg"
   },
   "/assets/hosted/unsplash-1472099645785-5658abf4ff4e.jpg": {
     "type": "image/jpeg",
@@ -535,13 +661,6 @@ const assets = {
     "size": 2676913,
     "path": "../public/assets/hosted/pexels-220453.jpeg"
   },
-  "/assets/hosted/unsplash-1507003211169-0a1dd7228f2d.jpg": {
-    "type": "image/jpeg",
-    "etag": '"23f4be-LsJGvkbYbF1y4ifkFrjeNfRfzYM"',
-    "mtime": "2026-11-16T19:29:54.021Z",
-    "size": 2356414,
-    "path": "../public/assets/hosted/unsplash-1507003211169-0a1dd7228f2d.jpg"
-  },
   "/assets/hosted/unsplash-1487412720507-e7ab37603c6f.jpg": {
     "type": "image/jpeg",
     "etag": '"2b839f-1qOlVnV2OGWz5QUAwfV5EkSHxNc"',
@@ -556,12 +675,12 @@ const assets = {
     "size": 3549200,
     "path": "../public/assets/hosted/pexels-1239291.jpeg"
   },
-  "/assets/hosted/unsplash-1500648767791-00dcc994a43e.jpg": {
+  "/assets/hosted/unsplash-1507003211169-0a1dd7228f2d.jpg": {
     "type": "image/jpeg",
-    "etag": '"402674-iABb6ejla3A5ZzE4zgxiPqBaYHI"',
-    "mtime": "2026-11-16T19:29:53.813Z",
-    "size": 4204148,
-    "path": "../public/assets/hosted/unsplash-1500648767791-00dcc994a43e.jpg"
+    "etag": '"23f4be-LsJGvkbYbF1y4ifkFrjeNfRfzYM"',
+    "mtime": "2026-11-16T19:29:54.021Z",
+    "size": 2356414,
+    "path": "../public/assets/hosted/unsplash-1507003211169-0a1dd7228f2d.jpg"
   },
   "/assets/hosted/pexels-442116.jpeg": {
     "type": "image/jpeg",
@@ -569,6 +688,13 @@ const assets = {
     "mtime": "2026-11-16T19:29:52.874Z",
     "size": 5364081,
     "path": "../public/assets/hosted/pexels-442116.jpeg"
+  },
+  "/assets/hosted/unsplash-1500648767791-00dcc994a43e.jpg": {
+    "type": "image/jpeg",
+    "etag": '"402674-iABb6ejla3A5ZzE4zgxiPqBaYHI"',
+    "mtime": "2026-11-16T19:29:53.813Z",
+    "size": 4204148,
+    "path": "../public/assets/hosted/unsplash-1500648767791-00dcc994a43e.jpg"
   }
 };
 function readAsset(id) {
@@ -655,14 +781,21 @@ const _6iNYpb = defineHandler((event) => {
   return readAsset(id);
 });
 const findRouteRules = /* @__PURE__ */ (() => {
-  const $0 = [{ name: "headers", route: "/assets/**", handler: headers, options: { "cache-control": "public, max-age=31536000, immutable" } }];
+  const $0 = [{ name: "headers", route: "/sitemap.xml", handler: headers, options: { "cache-control": "public, max-age=3600" } }], $1 = [{ name: "headers", route: "/logo.png", handler: headers, options: { "cache-control": "public, max-age=86400" } }], $2 = [{ name: "headers", route: "/team/**", handler: headers, options: { "cache-control": "public, max-age=86400" } }], $3 = [{ name: "headers", route: "/assets/**", handler: headers, options: { "cache-control": "public, max-age=31536000, immutable" } }];
   return (m, p) => {
     let r = [];
     if (p.charCodeAt(p.length - 1) === 47) p = p.slice(0, -1) || "/";
+    if (p === "/sitemap.xml") {
+      r.unshift({ data: $0 });
+    } else if (p === "/logo.png") {
+      r.unshift({ data: $1 });
+    }
     let s = p.split("/"), l = s.length;
     if (l > 1) {
-      if (s[1] === "assets") {
-        r.unshift({ data: $0, params: { "_": s.slice(2).join("/") } });
+      if (s[1] === "team") {
+        r.unshift({ data: $2, params: { "_": s.slice(2).join("/") } });
+      } else if (s[1] === "assets") {
+        r.unshift({ data: $3, params: { "_": s.slice(2).join("/") } });
       }
     }
     return r;
@@ -681,10 +814,11 @@ const _lazy_96AcaF = defineLazyEventHandler(() => import("./_id_.patch2.mjs"));
 const _lazy_TH0yP8 = defineLazyEventHandler(() => import("./_routes/server_log.mjs"));
 const _lazy_dn2c_a = defineLazyEventHandler(() => import("./_id_.get3.mjs"));
 const _lazy__oxKm_ = defineLazyEventHandler(() => import("./_routes/server_log/login.mjs"));
+const _lazy_DCwIYB = defineLazyEventHandler(() => import("./_routes/sitemap.xml.mjs"));
 const _lazy_FWZWAD = defineLazyEventHandler(() => import("./_routes/sync.mjs"));
 const _lazy_U8TL8_ = defineLazyEventHandler(() => import("./_chunks/ssr-renderer.mjs"));
 const findRoute = /* @__PURE__ */ (() => {
-  const $0 = { route: "/getkey", method: "post", handler: _lazy_jevnuy }, $1 = { route: "/health", method: "get", handler: _lazy_8vgT7Y }, $2 = { route: "/records/assets", method: "get", handler: _lazy_Sxc_45 }, $3 = { route: "/records/assets", method: "post", handler: _lazy_PI7eDW }, $4 = { route: "/records/users", method: "get", handler: _lazy_Bsf3mC }, $5 = { route: "/records/users", method: "post", handler: _lazy_6qdZ_x }, $6 = { route: "/server-log", method: "get", handler: _lazy_TH0yP8 }, $7 = { route: "/server-log/login", method: "post", handler: _lazy__oxKm_ }, $8 = { route: "/sync", method: "post", handler: _lazy_FWZWAD }, $9 = { route: "/records/assets/:id", method: "get", handler: _lazy_ppJRZE }, $10 = { route: "/records/assets/:id", method: "patch", handler: _lazy_rwQOS9 }, $11 = { route: "/records/users/:id", method: "get", handler: _lazy_P3MNtM }, $12 = { route: "/records/users/:id", method: "patch", handler: _lazy_96AcaF }, $13 = { route: "/server-log/:id", method: "get", handler: _lazy_dn2c_a }, $14 = { route: "/**", handler: _lazy_U8TL8_ };
+  const $0 = { route: "/getkey", method: "post", handler: _lazy_jevnuy }, $1 = { route: "/health", method: "get", handler: _lazy_8vgT7Y }, $2 = { route: "/records/assets", method: "get", handler: _lazy_Sxc_45 }, $3 = { route: "/records/assets", method: "post", handler: _lazy_PI7eDW }, $4 = { route: "/records/users", method: "get", handler: _lazy_Bsf3mC }, $5 = { route: "/records/users", method: "post", handler: _lazy_6qdZ_x }, $6 = { route: "/server-log", method: "get", handler: _lazy_TH0yP8 }, $7 = { route: "/server-log/login", method: "post", handler: _lazy__oxKm_ }, $8 = { route: "/sitemap.xml", method: "get", handler: _lazy_DCwIYB }, $9 = { route: "/sync", method: "post", handler: _lazy_FWZWAD }, $10 = { route: "/records/assets/:id", method: "get", handler: _lazy_ppJRZE }, $11 = { route: "/records/assets/:id", method: "patch", handler: _lazy_rwQOS9 }, $12 = { route: "/records/users/:id", method: "get", handler: _lazy_P3MNtM }, $13 = { route: "/records/users/:id", method: "patch", handler: _lazy_96AcaF }, $14 = { route: "/server-log/:id", method: "get", handler: _lazy_dn2c_a }, $15 = { route: "/**", handler: _lazy_U8TL8_ };
   return (m, p) => {
     if (p.charCodeAt(p.length - 1) === 47) p = p.slice(0, -1) || "/";
     if (p === "/getkey") {
@@ -701,8 +835,10 @@ const findRoute = /* @__PURE__ */ (() => {
       if (m === "GET") return { data: $6 };
     } else if (p === "/server-log/login") {
       if (m === "POST") return { data: $7 };
+    } else if (p === "/sitemap.xml") {
+      if (m === "GET") return { data: $8 };
     } else if (p === "/sync") {
-      if (m === "POST") return { data: $8 };
+      if (m === "POST") return { data: $9 };
     }
     let s = p.split("/"), l = s.length;
     if (l > 1) {
@@ -711,19 +847,19 @@ const findRoute = /* @__PURE__ */ (() => {
           if (s[2] === "assets") {
             if (l === 4 || l === 3) {
               if (m === "GET") {
-                if (l > 3) return { data: $9, params: { "id": s[3] } };
+                if (l > 3) return { data: $10, params: { "id": s[3] } };
               }
               if (m === "PATCH") {
-                if (l > 3) return { data: $10, params: { "id": s[3] } };
+                if (l > 3) return { data: $11, params: { "id": s[3] } };
               }
             }
           } else if (s[2] === "users") {
             if (l === 4 || l === 3) {
               if (m === "GET") {
-                if (l > 3) return { data: $11, params: { "id": s[3] } };
+                if (l > 3) return { data: $12, params: { "id": s[3] } };
               }
               if (m === "PATCH") {
-                if (l > 3) return { data: $12, params: { "id": s[3] } };
+                if (l > 3) return { data: $13, params: { "id": s[3] } };
               }
             }
           }
@@ -731,12 +867,12 @@ const findRoute = /* @__PURE__ */ (() => {
       } else if (s[1] === "server-log") {
         if (l === 3 || l === 2) {
           if (m === "GET") {
-            if (l > 2) return { data: $13, params: { "id": s[2] } };
+            if (l > 2) return { data: $14, params: { "id": s[2] } };
           }
         }
       }
     }
-    return { data: $14, params: { "_": s.slice(1).join("/") } };
+    return { data: $15, params: { "_": s.slice(1).join("/") } };
   };
 })();
 const globalMiddleware = [

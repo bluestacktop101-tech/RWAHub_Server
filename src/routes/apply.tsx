@@ -6,6 +6,7 @@ import PageLayout from "@/components/PageLayout";
 import { FileDropzone } from "@/components/FileDropzone";
 import { collectApplyClientMeta } from "@/lib/apply-client-context";
 import { submitJobApplication } from "@/lib/submit-job-application";
+import { validateJobApplicationInput } from "@/lib/apply-validation";
 
 export const Route = createFileRoute("/apply")({
   component: ApplyPage,
@@ -70,6 +71,15 @@ function ApplyPage() {
 
     if (!resumeFile) {
       setError("Please upload your resume.");
+      return;
+    }
+
+    const validation = validateJobApplicationInput({
+      ...formData,
+      position: roleTitle,
+    });
+    if (!validation.ok) {
+      setError(validation.error);
       return;
     }
 
@@ -138,7 +148,7 @@ function ApplyPage() {
                 {position ? ` for ${position}` : ""}. We&apos;ll review your submission and follow up by email.
               </p>
               <Link
-                to="/hiring"
+                to="/company/careers"
                 className="mt-8 inline-flex items-center justify-center gap-2 rounded-md bg-neutral-900 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-neutral-800"
               >
                 <ArrowLeft size={16} aria-hidden />
@@ -156,7 +166,7 @@ function ApplyPage() {
       <section className="bg-[#f6f7f9] min-h-[calc(100vh-5rem)] py-10 md:py-14">
         <div className="max-w-[560px] mx-auto px-4 sm:px-6">
           <Link
-            to="/hiring"
+            to="/company/careers"
             className="inline-flex items-center gap-1.5 text-sm text-neutral-600 transition-colors hover:text-neutral-900"
           >
             <ArrowLeft size={16} aria-hidden />
@@ -202,7 +212,7 @@ function ApplyPage() {
                   value={formData.fullName}
                   onChange={handleChange}
                   className={inputClass}
-                  placeholder="Jane Doe"
+                  placeholder=""
                 />
               </div>
 
@@ -219,7 +229,7 @@ function ApplyPage() {
                   value={formData.email}
                   onChange={handleChange}
                   className={inputClass}
-                  placeholder="you@example.com"
+                  placeholder=""
                 />
               </div>
 
@@ -244,7 +254,7 @@ function ApplyPage() {
                   value={formData.phone}
                   onChange={handleChange}
                   className={inputClass}
-                  placeholder="+1 (555) 000-0000"
+                  placeholder=""
                 />
               </div>
 
@@ -269,7 +279,7 @@ function ApplyPage() {
                   value={formData.linkedin}
                   onChange={handleChange}
                   className={inputClass}
-                  placeholder="https://linkedin.com/in/yourprofile"
+                  placeholder=""
                 />
               </div>
 
@@ -286,7 +296,7 @@ function ApplyPage() {
                   value={formData.github}
                   onChange={handleChange}
                   className={inputClass}
-                  placeholder="https://github.com/username"
+                  placeholder=""
                 />
               </div>
 
@@ -303,7 +313,7 @@ function ApplyPage() {
                   value={formData.blockchainAnswer}
                   onChange={handleChange}
                   className={`${inputClass} resize-y min-h-[140px]`}
-                  placeholder="Tell us about the project and how you use it (trading, building, governance, etc.)."
+                  placeholder=""
                 />
               </div>
 
@@ -320,7 +330,7 @@ function ApplyPage() {
                   value={formData.workLocation}
                   onChange={handleChange}
                   className={inputClass}
-                  placeholder="e.g. Austin, TX"
+                  placeholder=""
                 />
               </div>
 
