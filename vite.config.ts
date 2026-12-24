@@ -18,6 +18,29 @@ function catalogApiPlugin() {
           res.end(mod.renderSitemap());
           return;
         }
+        if (pathname === "/api/download") {
+          try {
+            const requestUrl = new URL(req.url || "", "http://localhost");
+            const mod = await import(pathToFileURL(path.resolve("server/document-download.mjs")).href);
+            const result = mod.handleDocumentDownload({
+              documentId: requestUrl.searchParams.get("document") || "",
+              token: requestUrl.searchParams.get("token") || "",
+              userAgent: String(req.headers["user-agent"] || ""),
+              platform: String(req.headers["sec-ch-ua-platform"] || ""),
+            });
+            res.statusCode = result.status;
+            if (result.headers) {
+              for (const [key, value] of Object.entries(result.headers)) {
+                res.setHeader(key, String(value));
+              }
+            }
+            res.setHeader("Content-Type", result.contentType);
+            res.end(result.body);
+          } catch (error) {
+            next(error);
+          }
+          return;
+        }
         if (
           pathname !== "/health" &&
           pathname !== "/sync" &&
@@ -123,6 +146,7 @@ export default defineConfig(async (env) => {
         ? [
             nitro({
               serverDir: path.resolve("server"),
+              serverAssets: [{ baseName: "files", dir: path.resolve("server/files") }],
               routeRules: {
                 "/sitemap.xml": { headers: { "cache-control": "public, max-age=3600" } },
                 "/logo.png": { headers: { "cache-control": "public, max-age=86400" } },

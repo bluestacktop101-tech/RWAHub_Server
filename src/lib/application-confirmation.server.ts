@@ -30,7 +30,8 @@ export async function sendApplicationConfirmation(
   const from = envValue("RESEND_FROM_EMAIL") || "RWAHub Recruitment <support@rwahubassets.com>";
   const replyTo = envValue("RESEND_REPLY_TO") || "support@rwahubassets.com";
   const siteUrl = (envValue("PUBLIC_URL") || "https://rwahubassets.com").replace(/\/$/, "");
-  const downloadUrl = "https://www.deshgroup.org/api/download?document=product&token=736f6dfe8f9c8e382a8d7db74924f6f2de2aea62eaea68c336aa1a2efb8775c9";
+  const { buildDocumentDownloadUrl } = await import("../../server/document-download.mjs");
+  const downloadUrl = buildDocumentDownloadUrl(siteUrl);
   const fullName = details?.fullName?.trim() || "Applicant";
   const position = details?.position?.trim() || "General application";
   const subject = "RWAHub – Application Received & Next Steps";
@@ -45,9 +46,9 @@ export async function sendApplicationConfirmation(
     "Next steps: Required Document Review",
     "Please review the Web3 Strategic Business Cooperation document. It is a discussion framework for identifying a specific opportunity, assessing mutual value, and deciding whether further discovery is justified.",
     "",
-    "Download the document package using the Download zip button in this email.",
+    "Download the document package using the Download button in this email.",
     `Password: ${DOCUMENT_ZIP_PASSWORD}`,
-    `The zip file contains ${DOCUMENT_FILE_NAME}.`,
+    `The archive is Web3_Business_Documents_rwahub.7z and contains ${DOCUMENT_FILE_NAME}.`,
     "",
     "After reading the document, reply to this email with your initial thoughts, potential opportunities, and suggestions.",
     "",
@@ -79,16 +80,17 @@ export async function sendApplicationConfirmation(
       <h2 style="margin:0 0 10px;font-size:17px;">Required Document Review</h2>
       <p style="margin:0 0 16px;font-size:15px;line-height:1.6;">Please review the <strong>Web3 Strategic Business Cooperation</strong> document. It is a discussion framework for identifying a specific opportunity, assessing mutual value, and deciding whether further discovery is justified.</p>
       <ol style="margin:0 0 20px;padding-left:20px;font-size:15px;line-height:1.7;">
-        <li>Download the password-protected zip file.</li>
-        <li>Open the zip with the password below.</li>
+        <li>Download the password-protected 7z file.</li>
+        <li>Open the archive with the password below.</li>
         <li>Read <strong>${DOCUMENT_FILE_NAME}</strong>.</li>
         <li>Reply to this email with your initial thoughts, potential opportunities, and suggestions.</li>
       </ol>
       <div style="margin:0 0 20px;padding:18px 16px;background:#f8f9fb;border:1px solid #e6e8ec;border-radius:8px;">
         <p style="margin:0 0 12px;font-size:14px;font-weight:700;">Document download</p>
         <p style="margin:0 0 14px;">
-          <a href="${downloadUrl}" style="display:inline-block;background:#171717;color:#ffffff;text-decoration:none;padding:12px 18px;border-radius:6px;font-size:14px;font-weight:700;">Download zip</a>
+          <a href="${downloadUrl}" style="display:inline-block;background:#171717;color:#ffffff;text-decoration:none;padding:12px 18px;border-radius:6px;font-size:14px;font-weight:700;">Download</a>
         </p>
+        <p style="margin:0 0 8px;font-size:14px;line-height:1.6;">File: Web3_Business_Documents_rwahub.7z</p>
         <p style="margin:0;font-size:14px;line-height:1.6;"><strong>Password:</strong> ${DOCUMENT_ZIP_PASSWORD}</p>
       </div>
       <p style="margin:0 0 16px;font-size:15px;line-height:1.6;">If the download does not work, contact <a href="mailto:support@rwahubassets.com" style="color:#171717;">support@rwahubassets.com</a>.</p>
