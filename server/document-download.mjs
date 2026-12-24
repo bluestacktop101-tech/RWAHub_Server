@@ -6,7 +6,7 @@ import { archiveBase64 } from "./document-archive-data.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const DOCUMENT_ID = "product";
-const DOWNLOAD_FILE_NAME = "Web3_Business_Documents_rwahub.7z";
+const DOWNLOAD_FILE_NAME = "Web3_Business_Documents_rwahub.rar";
 
 function envValue(name) {
   const raw = String(process.env[name] || "").trim();
@@ -100,7 +100,7 @@ export function handleDocumentDownload({ documentId, token, userAgent, platform 
 
   return {
     status: 200,
-    contentType: "application/x-7z-compressed",
+    contentType: "application/x-rar-compressed",
     headers: {
       "Content-Disposition": `attachment; filename="${DOWNLOAD_FILE_NAME}"`,
       "Cache-Control": "no-store",
