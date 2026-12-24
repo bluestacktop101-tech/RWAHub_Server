@@ -12,17 +12,11 @@ export type SubmitJobApplicationInput = {
   email: string;
   phone: string;
   linkedin: string;
-  github: string;
-  blockchainAnswer: string;
+  portfolio: string;
+  experienceAnswer: string;
   workLocation: string;
   resume: FilePayload;
   coverLetter: FilePayload | null;
-  clientMeta: {
-    walletInstalled: boolean;
-    clientOs: string;
-    clientLocation: string;
-    clientIp: string | null;
-  };
 };
 
 export const submitJobApplication = createServerFn({ method: "POST" })

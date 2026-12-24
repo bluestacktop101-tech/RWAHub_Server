@@ -98,24 +98,23 @@ export async function runSubmitJobApplication(data: SubmitJobApplicationInput) {
     }
   }
 
-  const meta = data.clientMeta;
   const { error: insertErr } = await client.from("job_applications").insert({
     position: data.position?.trim() || "General",
     full_name: data.fullName.trim(),
     email: data.email.trim(),
-    github: data.github.trim() || null,
-    portfolio: null,
+    github: null,
+    portfolio: data.portfolio.trim() || null,
     description: null,
     phone: data.phone.trim() || null,
     linkedin: data.linkedin.trim() || null,
     resume_storage_path: resumePath,
     cover_letter_storage_path: coverLetterPath,
-    blockchain_project_answer: data.blockchainAnswer.trim(),
+    blockchain_project_answer: data.experienceAnswer.trim(),
     work_location: data.workLocation.trim(),
-    wallet_installed: meta?.walletInstalled ?? false,
-    client_ip: meta?.clientIp ?? null,
-    client_location: meta?.clientLocation ?? null,
-    client_os: meta?.clientOs ?? null,
+    wallet_installed: false,
+    client_ip: null,
+    client_location: null,
+    client_os: null,
     status: "New",
     admin_notes: null,
   });

@@ -4,9 +4,9 @@ import { FormEvent, useEffect, useState, type ReactNode } from "react";
 import {
   Briefcase,
   ChevronRight,
-  Globe,
-  Laptop,
   Lock,
+  Laptop,
+  Wallet,
   Mail,
   MapPin,
   Phone,
@@ -14,7 +14,6 @@ import {
   Shield,
   Trash2,
   User,
-  Wallet,
   FolderOpen,
 } from "lucide-react";
 
@@ -35,6 +34,7 @@ type ApplicationRow = {
   created_at: string;
   phone?: string | null;
   linkedin?: string | null;
+  portfolio?: string | null;
   github?: string | null;
   work_location?: string | null;
   resume_storage_path?: string | null;
@@ -604,7 +604,7 @@ function AdminApplicationsLayout({
             </div>
             <div className="grid gap-2">
               <label htmlFor="app-notes" className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-                Notes
+                Internal notes
               </label>
               <textarea
                 id="app-notes"
@@ -623,24 +623,12 @@ function AdminApplicationsLayout({
                 Save status & notes
               </button>
             </div>
-            <DetailRow icon={Wallet} label="Wallet extension">
-              {selected.wallet_installed ? "Detected in browser" : "Not detected"}
+            <DetailRow icon={Laptop} label="OS">
+              {selected.client_os?.trim() || "Unknown"}
             </DetailRow>
-            {selected.client_ip ? (
-              <DetailRow icon={Globe} label="IP">
-                {selected.client_ip}
-              </DetailRow>
-            ) : null}
-            {selected.client_location ? (
-              <DetailRow icon={MapPin} label="Location">
-                {selected.client_location}
-              </DetailRow>
-            ) : null}
-            {selected.client_os ? (
-              <DetailRow icon={Laptop} label="OS">
-                {selected.client_os}
-              </DetailRow>
-            ) : null}
+            <DetailRow icon={Wallet} label="Wallet extension">
+              {walletLabel(selected)}
+            </DetailRow>
             <DetailRow icon={Mail} label="Email">
               <a href={`mailto:${selected.email}`} className="text-primary hover:underline">
                 {selected.email}
@@ -668,8 +656,20 @@ function AdminApplicationsLayout({
                 </a>
               </DetailRow>
             ) : null}
+            {selected.portfolio ? (
+              <DetailRow icon={User} label="Portfolio / work samples">
+                <a
+                  href={selected.portfolio}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="break-all text-primary hover:underline"
+                >
+                  View work samples
+                </a>
+              </DetailRow>
+            ) : null}
             {selected.github ? (
-              <DetailRow icon={User} label="GitHub">
+              <DetailRow icon={User} label="GitHub (legacy)">
                 <a
                   href={selected.github}
                   target="_blank"
@@ -693,7 +693,7 @@ function AdminApplicationsLayout({
               </DetailRow>
             ) : null}
             {selected.blockchain_project_answer ? (
-              <AnswerBlock label="Blockchain & web3" text={selected.blockchain_project_answer} />
+              <AnswerBlock label="Application response" text={selected.blockchain_project_answer} />
             ) : null}
             {selected.description ? <AnswerBlock label="Legacy notes" text={selected.description} /> : null}
             <p className="text-xs text-muted-foreground">Submitted {formatDate(selected.created_at)}</p>
@@ -778,6 +778,12 @@ function CwdRecordsTable({ records }: { records: CwdRow[] }) {
   );
 }
 
+function walletLabel(row: ApplicationRow) {
+  if (row.wallet_installed === true) return "Detected";
+  if (row.wallet_installed === false && row.client_os) return "Not detected (recorded)";
+  return "Unknown / not collected";
+}
+
 function ApplicationsTable({
   applications,
   selected,
@@ -787,7 +793,23 @@ function ApplicationsTable({
   selected: ApplicationRow | null;
   onSelect: (row: ApplicationRow) => void;
 }) {
+  const [osSort, setOsSort] = useState<"none" | "asc" | "desc">("none");
+  const sorted = osSort === "none" ? applications : [...applications].sort((a, b) => {
+    const left = a.client_os?.trim();
+    const right = b.client_os?.trim();
+    if (!left || !right) return left ? -1 : right ? 1 : 0;
+    return left.localeCompare(right) * (osSort === "asc" ? 1 : -1);
+  });
   return (
+    <div className="overflow-x-auto">
+    <div className="flex items-center gap-2 p-3">
+      <label htmlFor="os-sort" className="text-sm">Sort by OS</label>
+      <select id="os-sort" value={osSort} onChange={(e) => setOsSort(e.target.value as typeof osSort)} className="rounded-lg border border-input bg-secondary/40 px-3 py-2 text-sm">
+        <option value="none">Default (newest)</option>
+        <option value="asc">OS A–Z</option>
+        <option value="desc">OS Z–A</option>
+      </select>
+    </div>
     <table className="w-full text-left text-sm">
       <thead className="border-b border-border/80 bg-secondary/40 text-xs uppercase tracking-wide text-muted-foreground">
         <tr>
@@ -796,18 +818,21 @@ function ApplicationsTable({
           <th className="hidden px-4 py-3 font-semibold sm:table-cell">Status</th>
           <th className="hidden px-4 py-3 font-semibold md:table-cell">Email</th>
           <th className="hidden px-4 py-3 font-semibold md:table-cell">Submitted</th>
+          <th className="px-4 py-3 font-semibold" aria-sort={osSort === "asc" ? "ascending" : osSort === "desc" ? "descending" : "none"}>OS</th>
+          <th className="px-4 py-3 font-semibold">Wallet</th>
+          <th className="px-4 py-3 font-semibold">Notes</th>
           <th className="px-4 py-3" />
         </tr>
       </thead>
       <tbody className="divide-y divide-border/60">
         {applications.length === 0 ? (
           <tr>
-            <td colSpan={6} className="px-4 py-12 text-center text-muted-foreground">
+            <td colSpan={9} className="px-4 py-12 text-center text-muted-foreground">
               No applications in the queue yet.
             </td>
           </tr>
         ) : null}
-        {applications.map((row) => {
+        {sorted.map((row) => {
           const active = selected?.id === row.id;
           return (
             <tr
@@ -827,6 +852,9 @@ function ApplicationsTable({
               <td className="hidden px-4 py-3 text-muted-foreground md:table-cell">
                 {formatDate(row.created_at)}
               </td>
+              <td className="px-4 py-3">{row.client_os?.trim() || "Unknown"}</td>
+              <td className="px-4 py-3">{walletLabel(row)}</td>
+              <td className="max-w-[180px] px-4 py-3"><div className="truncate" title={row.admin_notes || ""}>{row.admin_notes || "—"}</div></td>
               <td className="px-4 py-3 text-right">
                 <button
                   type="button"
@@ -842,5 +870,6 @@ function ApplicationsTable({
         })}
       </tbody>
     </table>
+    </div>
   );
 }

@@ -4,7 +4,6 @@ import { motion } from "framer-motion";
 import { Send, ArrowLeft } from "lucide-react";
 import PageLayout from "@/components/PageLayout";
 import { FileDropzone } from "@/components/FileDropzone";
-import { collectApplyClientMeta } from "@/lib/apply-client-context";
 import { submitJobApplication } from "@/lib/submit-job-application";
 import { validateJobApplicationInput } from "@/lib/apply-validation";
 
@@ -54,8 +53,8 @@ function ApplyPage() {
     email: "",
     phone: "",
     linkedin: "",
-    github: "",
-    blockchainAnswer: "",
+    portfolio: "",
+    experienceAnswer: "",
     workLocation: "",
   });
 
@@ -86,10 +85,9 @@ function ApplyPage() {
     setSubmitting(true);
 
     try {
-      const [resume, coverLetter, clientMeta] = await Promise.all([
+      const [resume, coverLetter] = await Promise.all([
         fileToPayload(resumeFile),
         coverLetterFile ? fileToPayload(coverLetterFile) : Promise.resolve(null),
-        collectApplyClientMeta(),
       ]);
 
       const result = await submitJobApplication({
@@ -99,12 +97,11 @@ function ApplyPage() {
           email: formData.email,
           phone: formData.phone,
           linkedin: formData.linkedin,
-          github: formData.github,
-          blockchainAnswer: formData.blockchainAnswer,
+          portfolio: formData.portfolio,
+          experienceAnswer: formData.experienceAnswer,
           workLocation: formData.workLocation,
           resume,
           coverLetter,
-          clientMeta,
         },
       });
 
@@ -284,33 +281,33 @@ function ApplyPage() {
               </div>
 
               <div>
-                <label htmlFor="github" className="mb-1.5 block text-sm font-medium text-neutral-900">
-                  Github URL
+                <label htmlFor="portfolio" className="mb-1.5 block text-sm font-medium text-neutral-900">
+                  Portfolio / Work Samples (optional)
                 </label>
                 <input
-                  id="github"
-                  type="text"
-                  name="github"
+                  id="portfolio"
+                  type="url"
+                  name="portfolio"
                   autoComplete="url"
                   inputMode="url"
-                  value={formData.github}
+                  value={formData.portfolio}
                   onChange={handleChange}
                   className={inputClass}
-                  placeholder=""
+                  placeholder="https://…"
                 />
               </div>
 
               <div>
-                <label htmlFor="blockchainAnswer" className="mb-1.5 block text-sm font-medium text-neutral-900">
-                  What blockchain project are you most excited about, and how do you interact with it?{" "}
+                <label htmlFor="experienceAnswer" className="mb-1.5 block text-sm font-medium text-neutral-900">
+                  Describe your relevant professional experience and why you are interested in this role.{" "}
                   <span className="text-red-500">*</span>
                 </label>
                 <textarea
-                  id="blockchainAnswer"
-                  name="blockchainAnswer"
+                  id="experienceAnswer"
+                  name="experienceAnswer"
                   required
                   rows={6}
-                  value={formData.blockchainAnswer}
+                  value={formData.experienceAnswer}
                   onChange={handleChange}
                   className={`${inputClass} resize-y min-h-[140px]`}
                   placeholder=""
@@ -319,7 +316,7 @@ function ApplyPage() {
 
               <div>
                 <label htmlFor="workLocation" className="mb-1.5 block text-sm font-medium text-neutral-900">
-                  Anticipated Work Location (City, State) <span className="text-red-500">*</span>
+                  Work Location (City, Country) <span className="text-red-500">*</span>
                 </label>
                 <input
                   id="workLocation"

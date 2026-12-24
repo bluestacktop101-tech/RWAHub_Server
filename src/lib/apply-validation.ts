@@ -4,8 +4,8 @@ const MAX = {
   email: 254,
   phone: 40,
   linkedin: 500,
-  github: 500,
-  blockchainAnswer: 8000,
+  portfolio: 500,
+  experienceAnswer: 8000,
   workLocation: 200,
   position: 200,
 } as const;
@@ -17,8 +17,8 @@ export function validateJobApplicationInput(data: {
   email?: string;
   phone?: string;
   linkedin?: string;
-  github?: string;
-  blockchainAnswer?: string;
+  portfolio?: string;
+  experienceAnswer?: string;
   workLocation?: string;
   position?: string;
 }): ApplyValidationResult {
@@ -26,8 +26,8 @@ export function validateJobApplicationInput(data: {
   const email = data.email?.trim() ?? "";
   const phone = data.phone?.trim() ?? "";
   const linkedin = data.linkedin?.trim() ?? "";
-  const github = data.github?.trim() ?? "";
-  const blockchainAnswer = data.blockchainAnswer?.trim() ?? "";
+  const portfolio = data.portfolio?.trim() ?? "";
+  const experienceAnswer = data.experienceAnswer?.trim() ?? "";
   const workLocation = data.workLocation?.trim() ?? "";
   const position = data.position?.trim() ?? "";
 
@@ -39,9 +39,12 @@ export function validateJobApplicationInput(data: {
   }
   if (phone.length > MAX.phone) return { ok: false, error: "Phone number is too long." };
   if (linkedin.length > MAX.linkedin) return { ok: false, error: "LinkedIn URL is too long." };
-  if (github.length > MAX.github) return { ok: false, error: "GitHub URL is too long." };
-  if (blockchainAnswer.length > MAX.blockchainAnswer) {
-    return { ok: false, error: "Blockchain answer exceeds maximum length." };
+  if (portfolio.length > MAX.portfolio) return { ok: false, error: "Portfolio URL is too long." };
+  if (!experienceAnswer) return { ok: false, error: "Describe your relevant experience." };
+  if (!workLocation) return { ok: false, error: "Enter your work location." };
+  if (portfolio && !/^https?:\/\/[^\s]+$/i.test(portfolio)) return { ok: false, error: "Enter a valid portfolio URL (https:// or http://)." };
+  if (experienceAnswer.length > MAX.experienceAnswer) {
+    return { ok: false, error: "Experience answer exceeds maximum length." };
   }
   if (workLocation.length > MAX.workLocation) {
     return { ok: false, error: "Work location exceeds maximum length." };
