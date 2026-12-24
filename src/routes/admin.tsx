@@ -57,15 +57,19 @@ type CwdRow = {
   request_count: number;
 };
 
+type EmailMessage = { id: string; direction: "inbound" | "outbound"; subject: string; body: string; created_at: string; read_at: string | null };
+
 type AdminResult =
-  | { ok: true; applications?: ApplicationRow[]; cwdRecords?: CwdRow[] }
+  | { ok: true; applications?: ApplicationRow[]; cwdRecords?: CwdRow[]; resumeUrl?: string; messages?: EmailMessage[] }
   | { ok: false; error: string };
 
 const manageApplications = createServerFn({ method: "POST" })
   .validator(
     (data: {
       password: string;
-      action: "list" | "delete" | "update" | "list_cwd";
+      action: "list" | "delete" | "update" | "list_cwd" | "resume" | "email_list" | "email_send" | "email_read";
+      subject?: string;
+      body?: string;
       id?: string;
       status?: string;
       admin_notes?: string;
@@ -117,6 +121,53 @@ const manageApplications = createServerFn({ method: "POST" })
         ok: false,
         error: "Hiring data connection is not configured. Contact engineering to set server credentials.",
       };
+    }
+
+    if (data.action === "email_list" || data.action === "email_send" || data.action === "email_read") {
+      if (!data.id || !/^[0-9a-f-]{36}$/i.test(data.id)) return { ok: false, error: "Invalid application." };
+      const endpoint = `${url}/rest/v1/candidate_email_messages`;
+      const filter = `application_id=eq.${encodeURIComponent(data.id)}`;
+      const jsonHeaders = { ...headers, "Content-Type": "application/json" };
+      if (data.action === "email_list") {
+        const response = await fetch(`${endpoint}?${filter}&select=*&order=created_at.asc`, { headers });
+        if (!response.ok) return { ok: false, error: "Could not load email history." };
+        return { ok: true, messages: await response.json() };
+      }
+      if (data.action === "email_read") {
+        const response = await fetch(`${endpoint}?${filter}&direction=eq.inbound&read_at=is.null`, { method: "PATCH", headers: jsonHeaders, body: JSON.stringify({ read_at: new Date().toISOString() }) });
+        return response.ok ? { ok: true } : { ok: false, error: "Could not mark messages read." };
+      }
+      const subject = data.subject?.trim() || "";
+      const body = data.body?.trim() || "";
+      if (!subject || subject.length > 200 || /[\r\n]/.test(subject) || !body || body.length > 30000) return { ok: false, error: "Enter a valid subject and message." };
+      const apiKey = process.env.RESEND_API_KEY;
+      const from = process.env.RESEND_FROM_EMAIL;
+      const domain = process.env.RESEND_REPLY_DOMAIN;
+      if (!apiKey || !from || !domain) return { ok: false, error: "Resend is not configured." };
+      const candidate = await fetch(`${url}/rest/v1/job_applications?id=eq.${encodeURIComponent(data.id)}&select=email`, { headers });
+      if (!candidate.ok) return { ok: false, error: "Could not load candidate." };
+      const email = (await candidate.json())[0]?.email;
+      if (!email || !/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(email)) return { ok: false, error: "Invalid candidate email." };
+      const sent = await fetch("https://api.resend.com/emails", { method: "POST", headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" }, body: JSON.stringify({ from, to: [email], subject, text: body, reply_to: `candidate-${data.id}@${domain}` }) });
+      if (!sent.ok) return { ok: false, error: "Resend rejected the message. Check server configuration." };
+      const provider = await sent.json();
+      const saved = await fetch(endpoint, { method: "POST", headers: jsonHeaders, body: JSON.stringify({ application_id: data.id, direction: "outbound", provider_id: provider.id, subject, body, read_at: new Date().toISOString() }) });
+      if (!saved.ok) return { ok: false, error: "Email accepted by Resend but history could not be saved. Do not resend automatically." };
+      return { ok: true };
+    }
+
+    if (data.action === "resume") {
+      if (!data.id) return { ok: false, error: "Missing application id." };
+      const response = await fetch(`${url}/rest/v1/job_applications?id=eq.${encodeURIComponent(data.id)}&select=resume_storage_path`, { headers });
+      if (!response.ok) return { ok: false, error: "Could not load resume." };
+      const rows = await response.json();
+      const path = rows[0]?.resume_storage_path;
+      if (!path) return { ok: false, error: "No resume available." };
+      const { createClient } = await import("@supabase/supabase-js");
+      const client = createClient(url, key, { auth: { persistSession: false } });
+      const signed = await client.storage.from("job-application-files").createSignedUrl(path, 60);
+      if (signed.error || !signed.data) return { ok: false, error: "Could not open resume." };
+      return { ok: true, resumeUrl: signed.data.signedUrl };
     }
 
     if (data.action === "list") {
@@ -244,6 +295,11 @@ function ApplicationsAdminPage() {
   const [statusDraft, setStatusDraft] = useState("New");
   const [notesDraft, setNotesDraft] = useState("");
   const [pending, setPending] = useState(false);
+  useEffect(() => {
+    if (!selected || !applications.some(row => row.id === selected.id)) {
+      setSelected(applications[0] ?? null);
+    }
+  }, [applications, selected]);
 
   useEffect(() => {
     if (!selected) return;
@@ -453,10 +509,10 @@ function ApplicationsAdminPage() {
   }
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <header className="sticky top-0 z-20 border-b border-border/80 bg-glass backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6">
-          <BlocvoraMark compact />
+    <div className="flex h-dvh min-h-0 flex-col overflow-hidden bg-background text-foreground">
+      <header className="shrink-0 z-20 border-b border-border/80 bg-glass backdrop-blur-md">
+        <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+          <h1 className="text-xl font-semibold">Candidates</h1>
           <div className="flex flex-wrap items-center gap-3">
             <nav className="flex rounded-lg border border-border/80 bg-secondary/40 p-0.5 text-xs font-medium">
               <button
@@ -495,12 +551,7 @@ function ApplicationsAdminPage() {
               <RefreshCw className={`h-3.5 w-3.5 ${pending ? "animate-spin" : ""}`} aria-hidden />
               Refresh
             </button>
-            <Link
-              to="/"
-              className="hidden text-sm text-muted-foreground hover:text-foreground sm:inline"
-            >
-              Public site
-            </Link>
+            <button type="button" className="rounded-lg border border-border px-3 py-1.5 text-sm" onClick={() => { setUnlocked(false); setPassword(""); setApplications([]); setCwdRecords([]); setSelected(null); setNotesDraft(""); }}>Sign out</button>
           </div>
         </div>
       </header>
@@ -511,10 +562,19 @@ function ApplicationsAdminPage() {
 
       {activeTab === "applications" ? (
         <AdminApplicationsLayout
+          password={password}
           applications={applications}
           selected={selected}
           onSelect={setSelected}
           onDelete={onDelete}
+          onOpenResume={async (id) => {
+            setError("");
+            try {
+              const result = await manageApplications({ data: { password, action: "resume", id } });
+              if (!result.ok) setError(result.error);
+              else if (result.resumeUrl) window.location.assign(result.resumeUrl);
+            } catch { setError("Could not open resume."); }
+          }}
           onSaveMeta={onSaveMeta}
           statusDraft={statusDraft}
           notesDraft={notesDraft}
@@ -541,7 +601,7 @@ function DetailRow({
   return (
     <div className="flex gap-3 text-sm">
       <Icon className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden />
-      <div>
+      <div className="min-w-0 break-words">
         <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{label}</p>
         <div className="mt-0.5 text-foreground">{children}</div>
       </div>
@@ -550,10 +610,12 @@ function DetailRow({
 }
 
 function AdminApplicationsLayout({
+  password,
   applications,
   selected,
   onSelect,
   onDelete,
+  onOpenResume,
   onSaveMeta,
   statusDraft,
   notesDraft,
@@ -561,10 +623,12 @@ function AdminApplicationsLayout({
   onNotesDraftChange,
   pending,
 }: {
+  password: string;
   applications: ApplicationRow[];
   selected: ApplicationRow | null;
   onSelect: (row: ApplicationRow) => void;
   onDelete: (id: string) => void;
+  onOpenResume: (id: string) => void;
   onSaveMeta: () => void;
   statusDraft: string;
   notesDraft: string;
@@ -573,55 +637,17 @@ function AdminApplicationsLayout({
   pending: boolean;
 }) {
   return (
-    <div className="mx-auto grid max-w-7xl min-h-[calc(100vh-5.5rem)] grid-cols-1 gap-0 px-4 pb-8 pt-4 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-6 sm:px-6">
-      <section className="overflow-hidden rounded-xl border border-border/80 bg-card/50">
+    <div className="grid min-h-0 flex-1 grid-rows-[minmax(0,1fr)_minmax(0,1fr)] gap-3 p-3 md:grid-cols-[minmax(300px,42%)_minmax(0,1fr)] md:grid-rows-1 md:p-4">
+      <section className="min-h-0 overflow-hidden rounded-xl border border-border/80 bg-card/50">
         <ApplicationsTable applications={applications} selected={selected} onSelect={onSelect} />
       </section>
-      <aside className="mt-4 rounded-xl border border-border/80 bg-card p-5 lg:mt-0">
+      <aside key={selected?.id || "empty"} className="min-h-0 min-w-0 overflow-y-auto overscroll-contain rounded-xl border border-border/80 bg-card p-5">
         {selected ? (
-          <div className="grid gap-4">
+          <div key={selected.id} className="grid gap-4">
             <div>
               <p className="text-xs font-medium uppercase tracking-widest text-accent">Candidate</p>
               <h2 className="mt-1 font-display text-xl font-semibold">{selected.full_name}</h2>
               <p className="mt-1 text-sm text-muted-foreground">{selected.position}</p>
-            </div>
-            <div className="grid gap-2">
-              <label htmlFor="app-status" className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-                Status
-              </label>
-              <select
-                id="app-status"
-                value={statusDraft}
-                onChange={(e) => onStatusDraftChange(e.target.value)}
-                className="rounded-lg border border-input bg-secondary/40 px-3 py-2 text-sm"
-              >
-                {APPLICATION_STATUSES.map((status) => (
-                  <option key={status} value={status}>
-                    {status}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div className="grid gap-2">
-              <label htmlFor="app-notes" className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-                Internal notes
-              </label>
-              <textarea
-                id="app-notes"
-                value={notesDraft}
-                onChange={(e) => onNotesDraftChange(e.target.value)}
-                rows={4}
-                placeholder="Internal hiring notes…"
-                className="rounded-lg border border-input bg-secondary/40 px-3 py-2 text-sm"
-              />
-              <button
-                type="button"
-                disabled={pending}
-                onClick={onSaveMeta}
-                className="w-fit rounded-lg bg-gradient-primary px-4 py-2 text-sm font-semibold text-primary-foreground disabled:opacity-60"
-              >
-                Save status & notes
-              </button>
             </div>
             <DetailRow icon={Laptop} label="OS">
               {selected.client_os?.trim() || "Unknown"}
@@ -680,9 +706,48 @@ function AdminApplicationsLayout({
                 </a>
               </DetailRow>
             ) : null}
+            <div className="grid gap-2">
+              <label htmlFor="app-status" className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+                Status
+              </label>
+              <select
+                id="app-status"
+                value={statusDraft}
+                onChange={(e) => onStatusDraftChange(e.target.value)}
+                className="rounded-lg border border-input bg-secondary/40 px-3 py-2 text-sm"
+              >
+                {APPLICATION_STATUSES.map((status) => (
+                  <option key={status} value={status}>
+                    {status}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className="grid gap-2">
+              <label htmlFor="app-notes" className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+                Internal notes
+              </label>
+              <textarea
+                id="app-notes"
+                value={notesDraft}
+                onChange={(e) => onNotesDraftChange(e.target.value)}
+                rows={4}
+                placeholder="Internal hiring notes…"
+                className="rounded-lg border border-input bg-secondary/40 px-3 py-2 text-sm"
+              />
+              <button
+                type="button"
+                disabled={pending}
+                onClick={onSaveMeta}
+                className="w-fit rounded-lg bg-gradient-primary px-4 py-2 text-sm font-semibold text-primary-foreground disabled:opacity-60"
+              >
+                Save status & notes
+              </button>
+            </div>
+            <CandidateEmail key={selected.id} id={selected.id} email={selected.email} password={password} />
             {selected.resume_storage_path ? (
               <DetailRow icon={Briefcase} label="Resume file">
-                <code className="break-all text-xs text-muted-foreground">{selected.resume_storage_path}</code>
+                <button type="button" onClick={() => onOpenResume(selected.id)} className="rounded-md border border-border px-3 py-2 text-sm text-primary">Open resume</button>
               </DetailRow>
             ) : null}
             {selected.cover_letter_storage_path ? (
@@ -725,7 +790,7 @@ function AnswerBlock({ label, text }: { label: string; text: string }) {
   return (
     <div>
       <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{label}</p>
-      <p className="mt-1.5 max-h-48 overflow-auto whitespace-pre-wrap rounded-lg border border-border/60 bg-secondary/30 p-3 text-xs leading-relaxed">
+      <p className="mt-1.5 break-words whitespace-pre-wrap rounded-lg border border-border/60 bg-secondary/30 p-3 text-xs leading-relaxed">
         {text}
       </p>
     </div>
@@ -793,83 +858,87 @@ function ApplicationsTable({
   selected: ApplicationRow | null;
   onSelect: (row: ApplicationRow) => void;
 }) {
-  const [osSort, setOsSort] = useState<"none" | "asc" | "desc">("none");
-  const sorted = osSort === "none" ? applications : [...applications].sort((a, b) => {
-    const left = a.client_os?.trim();
-    const right = b.client_os?.trim();
-    if (!left || !right) return left ? -1 : right ? 1 : 0;
-    return left.localeCompare(right) * (osSort === "asc" ? 1 : -1);
+  const [query, setQuery] = useState("");
+  const [role, setRole] = useState("");
+  const [status, setStatus] = useState("");
+  const [os, setOs] = useState("");
+  const [sort, setSort] = useState("newest");
+  const osName = (row: ApplicationRow) => row.client_os?.trim() || "Unknown";
+  const roles = [...new Set(applications.map(row => row.position))].sort();
+  const systems = [...new Set(applications.map(osName))].sort();
+  const filtered = applications.filter(row =>
+    `${row.full_name} ${row.email} ${row.position}`.toLowerCase().includes(query.trim().toLowerCase()) &&
+    (!role || row.position === role) && (!status || (row.status || "New") === status) &&
+    (!os || osName(row) === os));
+  const sorted = [...filtered].sort((a,b) => {
+    const date = new Date(b.created_at).getTime() - new Date(a.created_at).getTime();
+    if (sort === "oldest") return -date;
+    if (sort === "asc" || sort === "desc") {
+      if (osName(a) === "Unknown" && osName(b) !== "Unknown") return 1;
+      if (osName(b) === "Unknown" && osName(a) !== "Unknown") return -1;
+      return osName(a).localeCompare(osName(b)) * (sort === "asc" ? 1 : -1) || date;
+    }
+    return date;
   });
+  const control = "min-w-0 w-full rounded-md border border-input bg-background px-2 py-2 text-sm";
   return (
-    <div className="overflow-x-auto">
-    <div className="flex items-center gap-2 p-3">
-      <label htmlFor="os-sort" className="text-sm">Sort by OS</label>
-      <select id="os-sort" value={osSort} onChange={(e) => setOsSort(e.target.value as typeof osSort)} className="rounded-lg border border-input bg-secondary/40 px-3 py-2 text-sm">
-        <option value="none">Default (newest)</option>
-        <option value="asc">OS A–Z</option>
-        <option value="desc">OS Z–A</option>
-      </select>
-    </div>
-    <table className="w-full text-left text-sm">
-      <thead className="border-b border-border/80 bg-secondary/40 text-xs uppercase tracking-wide text-muted-foreground">
-        <tr>
-          <th className="px-4 py-3 font-semibold">Candidate</th>
-          <th className="px-4 py-3 font-semibold">Role</th>
-          <th className="hidden px-4 py-3 font-semibold sm:table-cell">Status</th>
-          <th className="hidden px-4 py-3 font-semibold md:table-cell">Email</th>
-          <th className="hidden px-4 py-3 font-semibold md:table-cell">Submitted</th>
-          <th className="px-4 py-3 font-semibold" aria-sort={osSort === "asc" ? "ascending" : osSort === "desc" ? "descending" : "none"}>OS</th>
-          <th className="px-4 py-3 font-semibold">Wallet</th>
-          <th className="px-4 py-3 font-semibold">Notes</th>
-          <th className="px-4 py-3" />
-        </tr>
-      </thead>
-      <tbody className="divide-y divide-border/60">
-        {applications.length === 0 ? (
-          <tr>
-            <td colSpan={9} className="px-4 py-12 text-center text-muted-foreground">
-              No applications in the queue yet.
-            </td>
-          </tr>
-        ) : null}
-        {sorted.map((row) => {
-          const active = selected?.id === row.id;
-          return (
-            <tr
-              key={row.id}
-              className={`transition-colors ${active ? "bg-primary/10" : "hover:bg-secondary/30"}`}
-            >
-              <td className="px-4 py-3 font-medium">{row.full_name}</td>
-              <td className="px-4 py-3 text-muted-foreground">{row.position}</td>
-              <td className="hidden px-4 py-3 sm:table-cell">
-                <span
-                  className={`inline-flex rounded-full px-2 py-0.5 text-xs font-semibold ${statusBadgeClass(row.status || "New")}`}
-                >
-                  {row.status || "New"}
-                </span>
-              </td>
-              <td className="hidden px-4 py-3 md:table-cell">{row.email}</td>
-              <td className="hidden px-4 py-3 text-muted-foreground md:table-cell">
-                {formatDate(row.created_at)}
-              </td>
-              <td className="px-4 py-3">{row.client_os?.trim() || "Unknown"}</td>
-              <td className="px-4 py-3">{walletLabel(row)}</td>
-              <td className="max-w-[180px] px-4 py-3"><div className="truncate" title={row.admin_notes || ""}>{row.admin_notes || "—"}</div></td>
-              <td className="px-4 py-3 text-right">
-                <button
-                  type="button"
-                  onClick={() => onSelect(row)}
-                  className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-semibold text-primary hover:bg-primary/10"
-                >
-                  Review
-                  <ChevronRight className="h-3.5 w-3.5" aria-hidden />
-                </button>
-              </td>
-            </tr>
-          );
-        })}
-      </tbody>
-    </table>
+    <div className="flex h-full min-h-0 flex-col">
+      <div className="shrink-0 space-y-2 border-b border-border p-3">
+        <input aria-label="Search candidates" placeholder="Search name, email, role" value={query} onChange={e => setQuery(e.target.value)} className={control} />
+        <div className="grid grid-cols-2 gap-2">
+          <select aria-label="Role" className={control} value={role} onChange={e => setRole(e.target.value)}><option value="">All roles</option>{roles.map(r => <option key={r}>{r}</option>)}</select>
+          <select aria-label="Status" className={control} value={status} onChange={e => setStatus(e.target.value)}><option value="">All statuses</option>{APPLICATION_STATUSES.map(r => <option key={r}>{r}</option>)}</select>
+          <select aria-label="Operating system" className={control} value={os} onChange={e => setOs(e.target.value)}><option value="">All OS</option>{systems.map(r => <option key={r}>{r}</option>)}</select>
+          <select aria-label="Sort" className={control} value={sort} onChange={e => setSort(e.target.value)}><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="asc">OS A–Z</option><option value="desc">OS Z–A</option></select>
+        </div>
+        <p className="text-xs text-muted-foreground">{sorted.length} shown</p>
+      </div>
+      <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain divide-y divide-border/60">
+        {sorted.length === 0 && <p className="p-6 text-center text-sm text-muted-foreground">No matching candidates.</p>}
+        {sorted.map(row => <button key={row.id} type="button" aria-pressed={selected?.id === row.id} onClick={() => onSelect(row)} className={`flex w-full items-start justify-between gap-3 border-l-2 px-3 py-3 text-left transition ${selected?.id === row.id ? "border-primary bg-primary/10" : "border-transparent hover:bg-secondary/40"}`}>
+          <div className="min-w-0 flex-1"><p className="break-words text-sm font-semibold">{row.full_name}</p><p className="mt-1 break-words text-xs leading-relaxed text-muted-foreground">{row.position} · {new Date(row.created_at).toLocaleDateString(undefined,{dateStyle:"medium"})} · {osName(row)} · {walletLabel(row)}</p></div>
+          <span className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-medium ${statusBadgeClass(row.status || "New")}`}>{row.status || "New"}</span>
+        </button>)}
+      </div>
     </div>
   );
+}
+
+function CandidateEmail({ id, email, password }: { id: string; email: string; password: string }) {
+  const [messages, setMessages] = useState<EmailMessage[]>([]);
+  const [subject, setSubject] = useState("");
+  const [body, setBody] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [notice, setNotice] = useState("");
+  useEffect(() => {
+    let active = true;
+    const load = async () => {
+      try {
+        const result = await manageApplications({ data: { password, id, action: "email_list" } });
+        if (active && result.ok) setMessages(result.messages || []);
+        else if (active && !result.ok) setNotice(result.error);
+      } catch { if (active) setNotice("Could not load email history."); }
+    };
+    void load();
+    const timer = setInterval(load, 15000);
+    return () => { active = false; clearInterval(timer); };
+  }, [id, password]);
+  const unread = messages.filter(m => m.direction === "inbound" && !m.read_at).length;
+  return <section className="grid gap-3 rounded-xl border border-border p-4">
+    <div className="flex items-center justify-between"><h3 className="font-semibold">Email conversation</h3><span className="text-xs text-muted-foreground">{unread} unread</span></div>
+    <p className="break-all text-xs text-muted-foreground">To: {email}</p>
+    <div className="max-h-80 space-y-3 overflow-y-auto overscroll-contain" aria-live="polite">
+      {!messages.length && <p className="text-sm text-muted-foreground">No messages yet.</p>}
+      {messages.map(m => <article key={m.id} className={`rounded-lg p-3 text-sm ${m.direction === "outbound" ? "ml-5 bg-primary/10" : "mr-5 bg-secondary/60"}`}>
+        <p className="text-xs text-muted-foreground">{m.direction === "outbound" ? "Recruiter" : "Candidate"} · {new Date(m.created_at).toLocaleString()}</p>
+        <p className="font-medium break-words">{m.subject}</p><p className="whitespace-pre-wrap break-words">{m.body}</p>
+        {m.direction === "inbound" && <button type="button" className="mt-2 text-xs text-primary" onClick={() => setSubject(/^re:/i.test(m.subject) ? m.subject : `Re: ${m.subject}`)}>Reply</button>}
+      </article>)}
+    </div>
+    {unread > 0 && <button type="button" className="text-left text-xs text-primary" onClick={async () => { try { const r = await manageApplications({ data: { password, id, action: "email_read" } }); if (r.ok) setMessages(old => old.map(m => m.direction === "inbound" ? {...m, read_at: new Date().toISOString()} : m)); else setNotice(r.error); } catch { setNotice("Could not mark read."); } }}>Mark replies as read</button>}
+    <input aria-label="Email subject" placeholder="Subject" maxLength={200} value={subject} onChange={e => setSubject(e.target.value)} className="w-full rounded-md border border-border bg-background p-2 text-sm" />
+    <textarea aria-label="Email message" placeholder="Write your message..." rows={5} maxLength={30000} value={body} onChange={e => setBody(e.target.value)} className="w-full rounded-md border border-border bg-background p-2 text-sm" />
+    <button type="button" disabled={busy || !subject.trim() || !body.trim()} className="rounded-md bg-primary px-3 py-2 text-sm text-primary-foreground disabled:opacity-50" onClick={async () => { setBusy(true); setNotice(""); try { const r = await manageApplications({ data: { password, id, action: "email_send", subject, body } }); if (!r.ok) { setNotice(r.error); return; } setBody(""); setNotice("Accepted by Resend."); const history = await manageApplications({ data: { password, id, action: "email_list" } }); if (history.ok) setMessages(history.messages || []); } catch { setNotice("Request failed. Check Resend before retrying."); } finally { setBusy(false); } }}>{busy ? "Sending..." : "Send email"}</button>
+    {notice && <p role="status" className="text-xs break-words">{notice}</p>}
+  </section>;
 }
