@@ -13,7 +13,7 @@ export function careersHead() {
       { title: "Careers — RWAHub" },
       {
         name: "description",
-        content: "Careers at RWAHub: culture, engineering principles, hiring process, and approved opportunities.",
+        content: "Careers at RWAHub: culture, working principles, hiring process, and approved opportunities.",
       },
       { property: "og:title", content: "Careers — RWAHub" },
       { property: "og:description", content: "Open roles supporting RWAHub platform development and operations." },
@@ -36,7 +36,7 @@ const cultureSections = [
   },
   {
     title: "Hiring process",
-    body: "Review of application materials, structured interviews where applicable, technical evaluation for engineering roles, and reference checks before offer. Timelines vary by role.",
+    body: "Review of application materials, structured interviews where applicable, role-specific evaluation, and reference checks before offer. Timelines vary by role.",
   },
 ];
 
@@ -54,7 +54,7 @@ export function CareersPage() {
             tag="Careers"
             title="Build"
             highlight="RWAHub"
-            description={`${jobs.length} open roles across engineering, product, design, data, and operations. Remote, with headquarters in ${verifiedCorporate.headquartersCity}, ${verifiedCorporate.headquartersRegion}.`}
+            description={`${jobs.length} open roles across product, design, research, data, marketing, business development, compliance, and operations. Remote, with headquarters in ${verifiedCorporate.headquartersCity}, ${verifiedCorporate.headquartersRegion}.`}
           />
 
           <div className="grid sm:grid-cols-2 gap-4 mb-14">

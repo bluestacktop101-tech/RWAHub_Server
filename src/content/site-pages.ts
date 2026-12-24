@@ -473,7 +473,7 @@ const pages: Record<string, SitePageContent> = {
         heading: "Updates",
         body: "Formal press releases and research notes will appear here when issued. Currently, the following internal pages are the authoritative sources:",
         bullets: [
-          "Careers — open engineering and operations roles",
+          "Careers — open non-development roles",
           "Technical Architecture — system overview",
           "About Us — company scope and capability labels",
         ],

@@ -10,13 +10,13 @@ export const sharedBenefits = [
 
 export const defaultHowToApply = [
   "Resume or LinkedIn",
-  "GitHub profile or portfolio (preferred)",
+  "Portfolio or relevant work samples (if applicable)",
   "Examples of relevant work you're proud of",
 ];
 
 export const defaultHiringProcess = [
   "Application review",
-  "Technical interview",
+  "Role-specific interview",
   "Final discussion",
 ];
 

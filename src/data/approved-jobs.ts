@@ -3,7 +3,9 @@ import type { JobDepartment } from "@/content/jobs/types";
 import type { ApprovedJob } from "@/types/careers";
 
 const departmentOrder: JobDepartment[] = [
-  "Engineering",
+  "Business Development",
+  "Marketing",
+  "Research",
   "Product",
   "Design",
   "Data",

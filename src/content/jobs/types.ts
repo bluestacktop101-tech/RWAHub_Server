@@ -1,5 +1,7 @@
 export type JobDepartment =
-  | "Engineering"
+  | "Business Development"
+  | "Marketing"
+  | "Research"
   | "Product"
   | "Design"
   | "Data"
