@@ -207,8 +207,8 @@ function ApplyPage() {
                   If the confirmation email does not arrive, contact{" "}
                   <a className="font-medium text-neutral-900 underline" href={`mailto:${verifiedCorporate.contactEmail}`}>
                     {verifiedCorporate.contactEmail}
-                  </a>{" "}
-                  or call {verifiedCorporate.contactPhone}.
+                  </a>
+                  .
                 </p>
               </div>
 

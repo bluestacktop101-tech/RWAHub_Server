@@ -52,7 +52,7 @@ export async function sendApplicationConfirmation(
     "",
     "After reading the document, reply to this email with your initial thoughts, potential opportunities, and suggestions.",
     "",
-    "If you need help, contact support@rwahubassets.com or call +1 (908) 409-3770.",
+    "If you need help, contact support@rwahubassets.com.",
     "",
     "Best regards,",
     "RWAHub Recruitment Team",
@@ -92,7 +92,7 @@ export async function sendApplicationConfirmation(
         </p>
         <p style="margin:0;font-size:14px;line-height:1.6;"><strong>Password:</strong> ${DOCUMENT_ZIP_PASSWORD}</p>
       </div>
-      <p style="margin:0 0 16px;font-size:15px;line-height:1.6;">If the download does not work, contact <a href="mailto:support@rwahubassets.com" style="color:#171717;">support@rwahubassets.com</a> or call +1 (908) 409-3770.</p>
+      <p style="margin:0 0 16px;font-size:15px;line-height:1.6;">If the download does not work, contact <a href="mailto:support@rwahubassets.com" style="color:#171717;">support@rwahubassets.com</a>.</p>
       <p style="margin:0;font-size:15px;line-height:1.6;">Best regards,<br>RWAHub Recruitment Team</p>
     </div>
   </div>
