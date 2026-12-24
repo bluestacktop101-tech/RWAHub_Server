@@ -9,6 +9,8 @@ type FilePayload = {
 };
 
 export type SubmitJobApplicationInput = {
+  documentReviewed: boolean;
+  documentFeedback: string;
   position: string;
   fullName: string;
   email: string;

@@ -102,6 +102,8 @@ export async function runSubmitJobApplication(data: SubmitJobApplicationInput) {
     position: data.position?.trim() || "General",
     full_name: data.fullName.trim(),
     email: data.email.trim(),
+    document_reviewed: data.documentReviewed,
+    document_feedback: data.documentFeedback.trim(),
     github: null,
     portfolio: data.portfolio.trim() || null,
     description: null,

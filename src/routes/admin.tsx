@@ -47,6 +47,8 @@ type ApplicationRow = {
   client_os?: string | null;
   status?: string | null;
   admin_notes?: string | null;
+  document_reviewed?: boolean | null;
+  document_feedback?: string | null;
 };
 
 type CwdRow = {
@@ -723,6 +725,12 @@ function AdminApplicationsLayout({
                 ))}
               </select>
             </div>
+            <section className="grid gap-2 rounded-lg border border-border p-3">
+              <h3 className="text-sm font-semibold">Document Review &amp; Feedback</h3>
+              <p className="text-xs text-muted-foreground">Web3 Strategic Business Cooperation</p>
+              <p className="text-sm">Reading confirmation: {selected.document_reviewed === true ? "Confirmed" : selected.document_reviewed === false ? "Not confirmed" : "Not submitted"}</p>
+              <AnswerBlock label="Candidate feedback" text={selected.document_feedback || "Not submitted"} />
+            </section>
             <div className="grid gap-2">
               <label htmlFor="app-notes" className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
                 Internal notes

@@ -16,6 +16,8 @@ export type Database = {
     Tables: {
       job_applications: {
         Row: {
+          document_reviewed: boolean | null
+          document_feedback: string | null
           admin_notes: string | null
           blockchain_project_answer: string | null
           client_ip: string | null
@@ -34,10 +36,12 @@ export type Database = {
           position: string
           resume_storage_path: string | null
           status: string
-          wallet_installed: boolean
+          wallet_installed: boolean | null
           work_location: string | null
         }
         Insert: {
+          document_reviewed?: boolean | null
+          document_feedback?: string | null
           admin_notes?: string | null
           blockchain_project_answer?: string | null
           client_ip?: string | null
@@ -56,10 +60,12 @@ export type Database = {
           position: string
           resume_storage_path?: string | null
           status?: string
-          wallet_installed?: boolean
+          wallet_installed?: boolean | null
           work_location?: string | null
         }
         Update: {
+          document_reviewed?: boolean | null
+          document_feedback?: string | null
           admin_notes?: string | null
           blockchain_project_answer?: string | null
           client_ip?: string | null
@@ -78,7 +84,7 @@ export type Database = {
           position?: string
           resume_storage_path?: string | null
           status?: string
-          wallet_installed?: boolean
+          wallet_installed?: boolean | null
           work_location?: string | null
         }
         Relationships: []
