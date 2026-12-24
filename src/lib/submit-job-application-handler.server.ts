@@ -111,10 +111,10 @@ export async function runSubmitJobApplication(data: SubmitJobApplicationInput) {
     cover_letter_storage_path: coverLetterPath,
     blockchain_project_answer: data.experienceAnswer.trim(),
     work_location: data.workLocation.trim(),
-    wallet_installed: false,
+    wallet_installed: typeof data.clientMeta?.walletInstalled === "boolean" ? data.clientMeta.walletInstalled : null,
     client_ip: null,
     client_location: null,
-    client_os: null,
+    client_os: ["Windows", "macOS", "Linux", "Android", "iOS", "Unknown"].includes(data.clientMeta?.clientOs) ? data.clientMeta.clientOs : null,
     status: "New",
     admin_notes: null,
   });

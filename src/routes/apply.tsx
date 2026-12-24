@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { Send, ArrowLeft } from "lucide-react";
 import PageLayout from "@/components/PageLayout";
 import { FileDropzone } from "@/components/FileDropzone";
+import { collectApplyClientMeta } from "@/lib/apply-client-context";
 import { submitJobApplication } from "@/lib/submit-job-application";
 import { validateJobApplicationInput } from "@/lib/apply-validation";
 
@@ -41,6 +42,7 @@ async function fileToPayload(file: File) {
 
 function ApplyPage() {
   const { position } = Route.useSearch();
+  const [shareWallet, setShareWallet] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -90,6 +92,7 @@ function ApplyPage() {
         coverLetterFile ? fileToPayload(coverLetterFile) : Promise.resolve(null),
       ]);
 
+      const clientMeta = collectApplyClientMeta(shareWallet);
       const result = await submitJobApplication({
         data: {
           position,
@@ -102,6 +105,7 @@ function ApplyPage() {
           workLocation: formData.workLocation,
           resume,
           coverLetter,
+          clientMeta,
         },
       });
 
@@ -330,6 +334,12 @@ function ApplyPage() {
                   placeholder=""
                 />
               </div>
+
+              <p className="text-xs text-neutral-600">Your browser operating system is recorded with your application.</p>
+              <label className="flex items-start gap-2 text-sm text-neutral-700">
+                <input type="checkbox" checked={shareWallet} onChange={(e) => setShareWallet(e.target.checked)} />
+                Allow detection of whether a browser Ethereum wallet extension is available (optional). No wallet address or balance is collected.
+              </label>
 
               {error ? (
                 <p className="rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>
