@@ -1,11 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Send, ArrowLeft } from "lucide-react";
+import { Send, ArrowLeft, Mail } from "lucide-react";
 import PageLayout from "@/components/PageLayout";
 import { FileDropzone } from "@/components/FileDropzone";
 import { submitJobApplication } from "@/lib/submit-job-application";
 import { validateJobApplicationInput } from "@/lib/apply-validation";
+import { verifiedCorporate } from "@/config/verified-corporate";
 
 export const Route = createFileRoute("/apply")({
   component: ApplyPage,
@@ -137,38 +138,92 @@ function ApplyPage() {
   };
 
   if (submitted) {
+    const appliedPosition = position.trim() || "General application";
     return (
       <PageLayout>
         <section className="bg-[#f6f7f9] min-h-[calc(100vh-5rem)] py-12 md:py-16">
-          <div className="max-w-[560px] mx-auto px-4 sm:px-6">
+          <div className="max-w-[640px] mx-auto px-4 sm:px-6">
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.35 }}
-              className="rounded-xl border border-neutral-200 bg-white p-10 md:p-12 text-center shadow-sm"
+              className="rounded-xl border border-neutral-200 bg-white p-8 md:p-10 shadow-sm"
             >
-              <div className="mx-auto mb-6 flex h-14 w-14 items-center justify-center rounded-full bg-emerald-50 ring-1 ring-emerald-100">
-                <Send size={26} className="text-emerald-600" />
+              <div className="text-center">
+                <div className="mx-auto mb-6 flex h-14 w-14 items-center justify-center rounded-full bg-emerald-50 ring-1 ring-emerald-100">
+                  <Send size={26} className="text-emerald-600" />
+                </div>
+                <h1 className="font-display text-xl font-semibold tracking-tight text-neutral-900 md:text-2xl">
+                  Application submitted
+                </h1>
+                <p className="mt-3 text-sm leading-relaxed text-neutral-600">
+                  Thank you{formData.fullName.trim() ? `, ${formData.fullName.trim()}` : ""}. RWAHub has received your application for {appliedPosition}.
+                </p>
               </div>
-              <h1 className="font-display text-xl font-semibold tracking-tight text-neutral-900 md:text-2xl">
-                Application submitted
-              </h1>
-              <p className="mt-3 text-sm leading-relaxed text-neutral-600">
-                Thank you for applying
-                {position ? ` for ${position}` : ""}. We&apos;ll review your submission and follow up by email.
-              </p>
-              <div className="mt-6 rounded-lg border border-neutral-200 p-4 text-left text-sm text-neutral-700">
+
+              <dl className="mt-8 grid gap-3 rounded-lg border border-neutral-200 bg-neutral-50 p-4 text-sm sm:grid-cols-2">
+                <div>
+                  <dt className="text-xs font-medium uppercase tracking-wide text-neutral-500">Applicant</dt>
+                  <dd className="mt-1 font-medium text-neutral-900">{formData.fullName.trim()}</dd>
+                </div>
+                <div>
+                  <dt className="text-xs font-medium uppercase tracking-wide text-neutral-500">Position</dt>
+                  <dd className="mt-1 font-medium text-neutral-900">{appliedPosition}</dd>
+                </div>
+                <div>
+                  <dt className="text-xs font-medium uppercase tracking-wide text-neutral-500">Email</dt>
+                  <dd className="mt-1 font-medium text-neutral-900 break-all">{formData.email.trim()}</dd>
+                </div>
+                <div>
+                  <dt className="text-xs font-medium uppercase tracking-wide text-neutral-500">Work location</dt>
+                  <dd className="mt-1 font-medium text-neutral-900">{formData.workLocation.trim()}</dd>
+                </div>
+              </dl>
+
+              <div className="mt-6 rounded-lg border border-neutral-200 p-5 text-left text-sm text-neutral-700">
                 <h2 className="font-semibold text-neutral-900">Next steps: Required Document Review</h2>
-                <p className="mt-2">Review the Web3 Strategic Business Cooperation document and share your initial thoughts, opportunities and suggestions by email.</p>
-                <p className="mt-2">{emailAccepted ? "Check your inbox and spam folder for our instructions." : "Your application is saved, but email confirmation could not be verified. Please contact support@rwahubassets.com."}</p>
+                <p className="mt-2 leading-relaxed">
+                  Please review the Web3 Strategic Business Cooperation document. It is a discussion framework for identifying a specific opportunity, assessing mutual value, and deciding whether further discovery is justified.
+                </p>
+                <ol className="mt-4 list-decimal space-y-2 pl-5 leading-relaxed">
+                  <li>Open the confirmation email sent to {formData.email.trim() || "your email address"}.</li>
+                  <li>Use the download link and password in that email to open the document package.</li>
+                  <li>Read the document and note your initial thoughts, potential opportunities, and suggestions.</li>
+                  <li>Reply to the confirmation email with those notes so the recruitment team can review them.</li>
+                </ol>
+                <p className="mt-4 leading-relaxed">
+                  No software installation or wallet connection is required.
+                </p>
+                <div className="mt-4 flex gap-3 rounded-md border border-neutral-200 bg-white p-3">
+                  <Mail size={18} className="mt-0.5 shrink-0 text-neutral-500" aria-hidden />
+                  <p className="leading-relaxed">
+                    {emailAccepted
+                      ? "A confirmation email with the document download instructions has been sent. Check your inbox and spam folder."
+                      : `Your application is saved, but email confirmation could not be verified. Please contact ${verifiedCorporate.contactEmail}.`}
+                  </p>
+                </div>
               </div>
-              <Link
-                to="/company/careers"
-                className="mt-8 inline-flex items-center justify-center gap-2 rounded-md bg-neutral-900 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-neutral-800"
-              >
-                <ArrowLeft size={16} aria-hidden />
-                Back to open positions
-              </Link>
+
+              <div className="mt-6 rounded-lg border border-neutral-200 p-5 text-sm text-neutral-700">
+                <h2 className="font-semibold text-neutral-900">Need help?</h2>
+                <p className="mt-2 leading-relaxed">
+                  If the confirmation email does not arrive, contact{" "}
+                  <a className="font-medium text-neutral-900 underline" href={`mailto:${verifiedCorporate.contactEmail}`}>
+                    {verifiedCorporate.contactEmail}
+                  </a>{" "}
+                  or call {verifiedCorporate.contactPhone}.
+                </p>
+              </div>
+
+              <div className="mt-8 text-center">
+                <Link
+                  to="/company/careers"
+                  className="inline-flex items-center justify-center gap-2 rounded-md bg-neutral-900 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-neutral-800"
+                >
+                  <ArrowLeft size={16} aria-hidden />
+                  Back to open positions
+                </Link>
+              </div>
             </motion.div>
           </div>
         </section>
