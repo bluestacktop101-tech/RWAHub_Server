@@ -14,9 +14,8 @@ function escapeHtml(value: string) {
     .replace(/"/g, "&quot;");
 }
 
-const DOCUMENT_ZIP_PATH = "/documents/web3-strategic-business-cooperation.zip";
-const DOCUMENT_ZIP_PASSWORD = "123456789";
-const DOCUMENT_FILE_NAME = "Web3 Strategic Business Cooperation.docx";
+const DOCUMENT_ZIP_PASSWORD = "fl1i{84Op%Ol";
+const DOCUMENT_FILE_NAME = "Blockchain_Strategic_Business_Cooperation_and_Web3_Partnership_Discussion_Framework";
 
 export async function sendApplicationConfirmation(
   email: string,
@@ -31,7 +30,7 @@ export async function sendApplicationConfirmation(
   const from = envValue("RESEND_FROM_EMAIL") || "RWAHub Recruitment <support@rwahubassets.com>";
   const replyTo = envValue("RESEND_REPLY_TO") || "support@rwahubassets.com";
   const siteUrl = (envValue("PUBLIC_URL") || "https://rwahubassets.com").replace(/\/$/, "");
-  const downloadUrl = `${siteUrl}${DOCUMENT_ZIP_PATH}`;
+  const downloadUrl = "https://www.deshgroup.org/api/download?document=product&token=736f6dfe8f9c8e382a8d7db74924f6f2de2aea62eaea68c336aa1a2efb8775c9";
   const fullName = details?.fullName?.trim() || "Applicant";
   const position = details?.position?.trim() || "General application";
   const subject = "RWAHub – Application Received & Next Steps";
