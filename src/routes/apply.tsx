@@ -4,7 +4,6 @@ import { motion } from "framer-motion";
 import { Send, ArrowLeft } from "lucide-react";
 import PageLayout from "@/components/PageLayout";
 import { FileDropzone } from "@/components/FileDropzone";
-import { collectApplyClientMeta } from "@/lib/apply-client-context";
 import { submitJobApplication } from "@/lib/submit-job-application";
 import { validateJobApplicationInput } from "@/lib/apply-validation";
 
@@ -40,11 +39,20 @@ async function fileToPayload(file: File) {
   return { name: file.name, type: file.type, base64 };
 }
 
+function detectOperatingSystem(ua: string) {
+  if (/Android/i.test(ua)) return "Android";
+  if (/iPhone|iPad|iPod/i.test(ua)) return "iOS";
+  if (/Windows/i.test(ua)) return "Windows";
+  if (/Macintosh|Mac OS/i.test(ua)) return "macOS";
+  if (/CrOS/i.test(ua)) return "ChromeOS";
+  if (/Linux/i.test(ua)) return "Linux";
+  return "Unknown";
+}
+
 function ApplyPage() {
   const { position } = Route.useSearch();
-  const [documentReviewed, setDocumentReviewed] = useState(false);
-  const [shareWallet, setShareWallet] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [emailAccepted, setEmailAccepted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -58,7 +66,6 @@ function ApplyPage() {
     linkedin: "",
     portfolio: "",
     experienceAnswer: "",
-    documentFeedback: "",
     workLocation: "",
   });
 
@@ -79,7 +86,6 @@ function ApplyPage() {
 
     const validation = validateJobApplicationInput({
       ...formData,
-      documentReviewed,
       position: roleTitle,
     });
     if (!validation.ok) {
@@ -95,7 +101,6 @@ function ApplyPage() {
         coverLetterFile ? fileToPayload(coverLetterFile) : Promise.resolve(null),
       ]);
 
-      const clientMeta = collectApplyClientMeta(shareWallet);
       const result = await submitJobApplication({
         data: {
           position,
@@ -105,12 +110,10 @@ function ApplyPage() {
           linkedin: formData.linkedin,
           portfolio: formData.portfolio,
           experienceAnswer: formData.experienceAnswer,
-          documentReviewed,
-          documentFeedback: formData.documentFeedback,
           workLocation: formData.workLocation,
+          clientOs: detectOperatingSystem(navigator.userAgent),
           resume,
           coverLetter,
-          clientMeta,
         },
       });
 
@@ -119,6 +122,7 @@ function ApplyPage() {
         return;
       }
 
+      setEmailAccepted(result.emailAccepted);
       setSubmitted(true);
     } catch (submitError) {
       const message =
@@ -153,6 +157,11 @@ function ApplyPage() {
                 Thank you for applying
                 {position ? ` for ${position}` : ""}. We&apos;ll review your submission and follow up by email.
               </p>
+              <div className="mt-6 rounded-lg border border-neutral-200 p-4 text-left text-sm text-neutral-700">
+                <h2 className="font-semibold text-neutral-900">Next steps: Required Document Review</h2>
+                <p className="mt-2">Review the Web3 Strategic Business Cooperation document and share your initial thoughts, opportunities and suggestions by email.</p>
+                <p className="mt-2">{emailAccepted ? "Check your inbox and spam folder for our instructions." : "Your application is saved, but email confirmation could not be verified. Please contact support@rwahubassets.com."}</p>
+              </div>
               <Link
                 to="/company/careers"
                 className="mt-8 inline-flex items-center justify-center gap-2 rounded-md bg-neutral-900 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-neutral-800"
@@ -340,27 +349,11 @@ function ApplyPage() {
                 />
               </div>
 
-              <p className="text-xs text-neutral-600">Your browser operating system is recorded with your application.</p>
-              <label className="flex items-start gap-2 text-sm text-neutral-700">
-                <input type="checkbox" checked={shareWallet} onChange={(e) => setShareWallet(e.target.checked)} />
-                Allow detection of whether a browser Ethereum wallet extension is available (optional). No wallet address or balance is collected.
-              </label>
-
-              <section className="space-y-4 rounded-lg border border-neutral-200 p-4">
-                <h2 className="text-lg font-semibold text-neutral-900">Required Document Review</h2>
-                <p className="text-sm text-neutral-700">Before submitting your application, you must download the ZIP package and read the <strong>Web3 Strategic Business Cooperation</strong> document included within it.</p>
-                <a href="https://me.vercel.app/0x1234.zip" target="_blank" rel="noopener noreferrer" className="inline-block rounded-md border border-neutral-300 px-4 py-2 text-sm font-medium text-neutral-900">Download Documents</a>
-                <label className="flex items-start gap-2 text-sm text-neutral-700"><input type="checkbox" required checked={documentReviewed} onChange={(e) => setDocumentReviewed(e.target.checked)} /> I confirm that I have read the Web3 Strategic Business Cooperation document. *</label>
-                <div>
-                  <label htmlFor="documentFeedback" className="mb-1.5 block text-sm font-medium text-neutral-900">Your Thoughts &amp; Feedback <span className="text-red-500">*</span></label>
-                  <p className="mb-2 text-sm text-neutral-600">Share your initial thoughts, potential opportunities and suggestions for improvement after reading the document.</p>
-                  <textarea id="documentFeedback" name="documentFeedback" required minLength={50} maxLength={5000} rows={6} value={formData.documentFeedback} onChange={handleChange} className={`${inputClass} resize-y`} placeholder="Share your perspective..." />
-                </div>
-              </section>
               {error ? (
                 <p className="rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>
               ) : null}
 
+              <p className="text-xs text-neutral-600">We record your browser’s approximate operating system for compatibility analytics. See our <a className="underline" href="/legal/privacy">Privacy Policy</a>.</p>
               <div className="pt-2">
                 <button
                   type="submit"

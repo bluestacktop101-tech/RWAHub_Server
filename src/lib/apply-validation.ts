@@ -13,8 +13,6 @@ const MAX = {
 export type ApplyValidationResult = { ok: true } | { ok: false; error: string };
 
 export function validateJobApplicationInput(data: {
-  documentReviewed?: boolean;
-  documentFeedback?: string;
   fullName?: string;
   email?: string;
   phone?: string;
@@ -53,7 +51,5 @@ export function validateJobApplicationInput(data: {
   }
   if (position.length > MAX.position) return { ok: false, error: "Position field is too long." };
 
-  if (data.documentReviewed !== true) return { ok: false, error: "Confirm that you have read the required document." };
-  if (typeof data.documentFeedback !== "string" || data.documentFeedback.trim().length < 50 || data.documentFeedback.trim().length > 5000) return { ok: false, error: "Enter document feedback (50–5,000 characters)." };
   return { ok: true };
 }

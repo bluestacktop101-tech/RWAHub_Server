@@ -1,6 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
 
-import type { ApplyClientMeta } from "./apply-client-context";
 
 type FilePayload = {
   name: string;
@@ -9,8 +8,6 @@ type FilePayload = {
 };
 
 export type SubmitJobApplicationInput = {
-  documentReviewed: boolean;
-  documentFeedback: string;
   position: string;
   fullName: string;
   email: string;
@@ -19,9 +16,9 @@ export type SubmitJobApplicationInput = {
   portfolio: string;
   experienceAnswer: string;
   workLocation: string;
+  clientOs?: string;
   resume: FilePayload;
   coverLetter: FilePayload | null;
-  clientMeta: ApplyClientMeta;
 };
 
 export const submitJobApplication = createServerFn({ method: "POST" })

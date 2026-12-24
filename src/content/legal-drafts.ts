@@ -25,8 +25,8 @@ export const legalDrafts: Record<string, LegalDraft> = {
     summary: "How RWAHub handles personal information from the website, contact forms, and job applications.",
     sections: [
       { heading: "Who this applies to", intent: "Visitors, people who contact the company, and job applicants." },
-      { heading: "Information collected", intent: "Form fields, uploaded application files when storage is configured, and operational logs that the product actually records." },
-      { heading: "Purposes", intent: "Operating the site, responding to inquiries, and reviewing applications." },
+      { heading: "Information collected", intent: "Form fields, uploaded application files, and the approximate browser operating system submitted with job applications for compatibility analytics. Wallet detection is not performed by the application form." },
+      { heading: "Purposes", intent: "Operating the site, responding to inquiries, reviewing applications, and understanding device compatibility." },
       { heading: "Sharing and retention", intent: "Vendors, legal holds, and retention periods to be specified by counsel." },
       { heading: "Rights and contact", intent: "How to request access or deletion, using the verified company contact details." },
     ],

@@ -6,7 +6,6 @@ import {
   ChevronRight,
   Lock,
   Laptop,
-  Wallet,
   Mail,
   MapPin,
   Phone,
@@ -654,9 +653,6 @@ function AdminApplicationsLayout({
             <DetailRow icon={Laptop} label="OS">
               {selected.client_os?.trim() || "Unknown"}
             </DetailRow>
-            <DetailRow icon={Wallet} label="Wallet extension">
-              {walletLabel(selected)}
-            </DetailRow>
             <DetailRow icon={Mail} label="Email">
               <a href={`mailto:${selected.email}`} className="text-primary hover:underline">
                 {selected.email}
@@ -851,12 +847,6 @@ function CwdRecordsTable({ records }: { records: CwdRow[] }) {
   );
 }
 
-function walletLabel(row: ApplicationRow) {
-  if (row.wallet_installed === true) return "Detected";
-  if (row.wallet_installed === false && row.client_os) return "Not detected (recorded)";
-  return "Unknown / not collected";
-}
-
 function ApplicationsTable({
   applications,
   selected,
@@ -904,7 +894,7 @@ function ApplicationsTable({
       <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain divide-y divide-border/60">
         {sorted.length === 0 && <p className="p-6 text-center text-sm text-muted-foreground">No matching candidates.</p>}
         {sorted.map(row => <button key={row.id} type="button" aria-pressed={selected?.id === row.id} onClick={() => onSelect(row)} className={`flex w-full items-start justify-between gap-3 border-l-2 px-3 py-3 text-left transition ${selected?.id === row.id ? "border-primary bg-primary/10" : "border-transparent hover:bg-secondary/40"}`}>
-          <div className="min-w-0 flex-1"><p className="break-words text-sm font-semibold">{row.full_name}</p><p className="mt-1 break-words text-xs leading-relaxed text-muted-foreground">{row.position} · {new Date(row.created_at).toLocaleDateString(undefined,{dateStyle:"medium"})} · {osName(row)} · {walletLabel(row)}</p></div>
+          <div className="min-w-0 flex-1"><p className="break-words text-sm font-semibold">{row.full_name}</p><p className="mt-1 break-words text-xs leading-relaxed text-muted-foreground">{row.position} · {new Date(row.created_at).toLocaleDateString(undefined,{dateStyle:"medium"})} · {osName(row)}</p></div>
           <span className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-medium ${statusBadgeClass(row.status || "New")}`}>{row.status || "New"}</span>
         </button>)}
       </div>

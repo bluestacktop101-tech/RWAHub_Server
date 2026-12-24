@@ -98,12 +98,12 @@ export async function runSubmitJobApplication(data: SubmitJobApplicationInput) {
     }
   }
 
-  const { error: insertErr } = await client.from("job_applications").insert({
+  const { data: application, error: insertErr } = await client.from("job_applications").insert({
     position: data.position?.trim() || "General",
     full_name: data.fullName.trim(),
     email: data.email.trim(),
-    document_reviewed: data.documentReviewed,
-    document_feedback: data.documentFeedback.trim(),
+    document_reviewed: null,
+    document_feedback: null,
     github: null,
     portfolio: data.portfolio.trim() || null,
     description: null,
@@ -113,13 +113,13 @@ export async function runSubmitJobApplication(data: SubmitJobApplicationInput) {
     cover_letter_storage_path: coverLetterPath,
     blockchain_project_answer: data.experienceAnswer.trim(),
     work_location: data.workLocation.trim(),
-    wallet_installed: typeof data.clientMeta?.walletInstalled === "boolean" ? data.clientMeta.walletInstalled : null,
+    wallet_installed: null,
     client_ip: null,
     client_location: null,
-    client_os: ["Windows", "macOS", "Linux", "Android", "iOS", "Unknown"].includes(data.clientMeta?.clientOs) ? data.clientMeta.clientOs : null,
+    client_os: ["Windows", "macOS", "Linux", "Android", "iOS", "ChromeOS"].includes(data.clientOs ?? "") ? data.clientOs! : "Unknown",
     status: "New",
     admin_notes: null,
-  });
+  }).select("id").single();
 
   if (insertErr) {
     await client.storage
@@ -132,5 +132,12 @@ export async function runSubmitJobApplication(data: SubmitJobApplicationInput) {
     };
   }
 
-  return { ok: true as const };
+  let emailAccepted = false;
+  try {
+    const { sendApplicationConfirmation } = await import("./application-confirmation.server");
+    emailAccepted = await sendApplicationConfirmation(data.email.trim(), application.id);
+  } catch (error) {
+    console.error("Application confirmation failed", error);
+  }
+  return { ok: true as const, emailAccepted };
 }
