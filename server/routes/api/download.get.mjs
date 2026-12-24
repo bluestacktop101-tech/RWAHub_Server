@@ -14,5 +14,6 @@ export default defineEventHandler((event) => {
     for (const [key, value] of Object.entries(result.headers)) setHeader(event, key, value);
   }
   setHeader(event, "content-type", result.contentType);
+  if (result.binary) setHeader(event, "content-length", String(result.body.length));
   return result.body;
 });

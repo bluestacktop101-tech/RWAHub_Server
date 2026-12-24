@@ -305,6 +305,71 @@ function callMiddleware(event, middleware, handler, index = 0) {
 function isUnhandledResponse(val) {
   return val === void 0 || val === kNotFound;
 }
+const plusRegex = /\+/g;
+function parseQuery(input) {
+  const params = new NullProtoObj();
+  if (!input || input === "?") return params;
+  const inputLength = input.length;
+  let key = "";
+  let value = "";
+  let startingIndex = -1;
+  let equalityIndex = -1;
+  let shouldDecodeKey = false;
+  let shouldDecodeValue = false;
+  let keyHasPlus = false;
+  let valueHasPlus = false;
+  let hasBothKeyValuePair = false;
+  let c = 0;
+  for (let i = 0; i < inputLength + 1; i++) {
+    c = i === inputLength ? 38 : input.charCodeAt(i);
+    switch (c) {
+      case 38:
+        hasBothKeyValuePair = equalityIndex > startingIndex;
+        if (!hasBothKeyValuePair) equalityIndex = i;
+        key = input.slice(startingIndex + 1, equalityIndex);
+        if (hasBothKeyValuePair || key.length > 0) {
+          if (keyHasPlus) key = key.replace(plusRegex, " ");
+          if (shouldDecodeKey) try {
+            key = decodeURIComponent(key);
+          } catch {
+          }
+          if (hasBothKeyValuePair) {
+            value = input.slice(equalityIndex + 1, i);
+            if (valueHasPlus) value = value.replace(plusRegex, " ");
+            if (shouldDecodeValue) try {
+              value = decodeURIComponent(value);
+            } catch {
+            }
+          }
+          const currentValue = params[key];
+          if (currentValue === void 0) params[key] = value;
+          else if (Array.isArray(currentValue)) currentValue.push(value);
+          else params[key] = [currentValue, value];
+        }
+        value = "";
+        startingIndex = i;
+        equalityIndex = i;
+        shouldDecodeKey = false;
+        shouldDecodeValue = false;
+        keyHasPlus = false;
+        valueHasPlus = false;
+        break;
+      case 61:
+        if (equalityIndex <= startingIndex) equalityIndex = i;
+        else shouldDecodeValue = true;
+        break;
+      case 43:
+        if (equalityIndex > startingIndex) valueHasPlus = true;
+        else keyHasPlus = true;
+        break;
+      case 37:
+        if (equalityIndex > startingIndex) shouldDecodeValue = true;
+        else shouldDecodeKey = true;
+        break;
+    }
+  }
+  return params;
+}
 function getEventContext(event) {
   if (event.context) return event.context;
   event.req.context ??= {};
@@ -320,6 +385,9 @@ function toRequest(input, options) {
     return new Request(url, options);
   } else if (input instanceof URL) return new Request(input, options);
   return input;
+}
+function getQuery(event) {
+  return parseQuery((event.url || new URL(event.req.url)).search.slice(1));
 }
 function getRouterParams(event, opts = {}) {
   let params = getEventContext(event).params || {};
@@ -467,12 +535,13 @@ export {
   H3Core as b,
   defineEventHandler as c,
   defineHandler as d,
-  readRawBody as e,
-  getHeader as f,
-  getRouterParam as g,
-  setHeader as h,
-  setResponseHeader as i,
-  toRequest as j,
+  getHeader as e,
+  setHeader as f,
+  getQuery as g,
+  getRouterParam as h,
+  readRawBody as i,
+  setResponseHeader as j,
+  toRequest as k,
   readBody as r,
   setResponseStatus as s,
   toEventHandler as t

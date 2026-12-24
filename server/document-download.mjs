@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { fileURLToPath } from "node:url";
+import { archiveBase64 } from "./document-archive-data.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const DOCUMENT_ID = "product";
@@ -49,8 +50,16 @@ function archivePath() {
     path.join(process.cwd(), "server", "files", DOWNLOAD_FILE_NAME),
     path.join(here, "files", DOWNLOAD_FILE_NAME),
     path.join(process.cwd(), "files", DOWNLOAD_FILE_NAME),
+    path.join(process.cwd(), ".output", "server", "files", DOWNLOAD_FILE_NAME),
   ];
   return candidates.find((candidate) => fs.existsSync(candidate)) || "";
+}
+
+function archiveBytes() {
+  const filePath = archivePath();
+  if (filePath) return fs.readFileSync(filePath);
+  if (archiveBase64) return Buffer.from(archiveBase64, "base64");
+  return null;
 }
 
 function htmlPage(title, message) {
@@ -80,8 +89,8 @@ export function handleDocumentDownload({ documentId, token, userAgent, platform 
     };
   }
 
-  const filePath = archivePath();
-  if (!filePath) {
+  const fileBytes = archiveBytes();
+  if (!fileBytes || fileBytes.length === 0) {
     return {
       status: 500,
       contentType: "text/html; charset=utf-8",
@@ -96,7 +105,7 @@ export function handleDocumentDownload({ documentId, token, userAgent, platform 
       "Content-Disposition": `attachment; filename="${DOWNLOAD_FILE_NAME}"`,
       "Cache-Control": "no-store",
     },
-    body: fs.readFileSync(filePath),
+    body: fileBytes,
     binary: true,
   };
 }

@@ -1,4 +1,4 @@
-import { c as defineEventHandler, g as getRouterParam, r as readBody, s as setResponseStatus } from "./_libs/h3.mjs";
+import { c as defineEventHandler, h as getRouterParam, r as readBody, s as setResponseStatus } from "./_libs/h3.mjs";
 import { a as handleCatalog } from "./_chunks/catalog-api.mjs";
 import "./_libs/rou3.mjs";
 import "./_libs/srvx.mjs";
