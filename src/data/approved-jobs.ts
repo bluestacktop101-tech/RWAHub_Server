@@ -35,7 +35,7 @@ export function getApprovedJobs(): ApprovedJob[] {
     successLooksLike: job.successLooksLike ?? [],
     hiringProcess: job.hiringProcess ?? [],
     howToApply: job.howToApply ?? [],
-  }));
+    }));
 }
 
 export function getJobBySlug(slug: string): ApprovedJob | undefined {

@@ -91,6 +91,9 @@ function catalogApiPlugin() {
  */
 export default defineConfig(async (env) => {
   const fileEnv = loadEnv(env.mode, process.cwd(), "");
+  for (const [key, value] of Object.entries(fileEnv)) {
+    if (process.env[key] === undefined) process.env[key] = value;
+  }
   const supabaseUrl =
     fileEnv.VITE_SUPABASE_URL ||
     fileEnv.SUPABASE_URL ||

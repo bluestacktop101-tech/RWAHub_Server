@@ -447,6 +447,9 @@ function getRequestHeader(event, name) {
   return event.req.headers.get(name) || void 0;
 }
 const getHeader = getRequestHeader;
+function readRawBody(event, encoding = "utf8") {
+  return encoding ? event.req.text() : event.req.arrayBuffer().then((r) => new Uint8Array(r));
+}
 function setResponseHeader(event, name, value) {
   if (Array.isArray(value)) {
     event.res.headers.delete(name);
@@ -464,11 +467,12 @@ export {
   H3Core as b,
   defineEventHandler as c,
   defineHandler as d,
-  getHeader as e,
-  setHeader as f,
+  readRawBody as e,
+  getHeader as f,
   getRouterParam as g,
-  setResponseHeader as h,
-  toRequest as i,
+  setHeader as h,
+  setResponseHeader as i,
+  toRequest as j,
   readBody as r,
   setResponseStatus as s,
   toEventHandler as t

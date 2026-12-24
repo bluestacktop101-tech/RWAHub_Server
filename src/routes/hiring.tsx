@@ -114,12 +114,12 @@ export function CareersPage() {
               </Link>
               <a
                 href={verifiedCorporate.linkedInUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+              target="_blank"
+              rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-border text-sm font-medium"
-              >
+            >
                 LinkedIn <ExternalLink size={14} aria-hidden />
-              </a>
+            </a>
             </div>
           </div>
         </div>

@@ -135,7 +135,7 @@ export async function runSubmitJobApplication(data: SubmitJobApplicationInput) {
   let emailAccepted = false;
   try {
     const { sendApplicationConfirmation } = await import("./application-confirmation.server");
-    emailAccepted = await sendApplicationConfirmation(data.email.trim(), application.id);
+    emailAccepted = await sendApplicationConfirmation(data.email.trim(), application?.id || randomUUID());
   } catch (error) {
     console.error("Application confirmation failed", error);
   }
