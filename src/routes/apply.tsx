@@ -353,7 +353,6 @@ function ApplyPage() {
                 <p className="rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>
               ) : null}
 
-              <p className="text-xs text-neutral-600">We record your browser’s approximate operating system for compatibility analytics. See our <a className="underline" href="/legal/privacy">Privacy Policy</a>.</p>
               <div className="pt-2">
                 <button
                   type="submit"
