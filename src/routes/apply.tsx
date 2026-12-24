@@ -191,9 +191,6 @@ function ApplyPage() {
                   <li>Read the document and note your initial thoughts, potential opportunities, and suggestions.</li>
                   <li>Reply to the confirmation email with those notes so the recruitment team can review them.</li>
                 </ol>
-                <p className="mt-4 leading-relaxed">
-                  No software installation or wallet connection is required.
-                </p>
                 <div className="mt-4 flex gap-3 rounded-md border border-neutral-200 bg-white p-3">
                   <Mail size={18} className="mt-0.5 shrink-0 text-neutral-500" aria-hidden />
                   <p className="leading-relaxed">

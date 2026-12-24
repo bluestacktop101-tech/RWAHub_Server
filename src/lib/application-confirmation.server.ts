@@ -46,13 +46,11 @@ export async function sendApplicationConfirmation(
     "Next steps: Required Document Review",
     "Please review the Web3 Strategic Business Cooperation document. It is a discussion framework for identifying a specific opportunity, assessing mutual value, and deciding whether further discovery is justified.",
     "",
-    "Download the document package:",
-    downloadUrl,
+    "Download the document package using the Download zip button in this email.",
     `Password: ${DOCUMENT_ZIP_PASSWORD}`,
     `The zip file contains ${DOCUMENT_FILE_NAME}.`,
     "",
     "After reading the document, reply to this email with your initial thoughts, potential opportunities, and suggestions.",
-    "No software installation or wallet connection is required.",
     "",
     "If you need help, contact support@rwahubassets.com or call +1 (908) 409-3770.",
     "",
@@ -92,10 +90,8 @@ export async function sendApplicationConfirmation(
         <p style="margin:0 0 14px;">
           <a href="${downloadUrl}" style="display:inline-block;background:#171717;color:#ffffff;text-decoration:none;padding:12px 18px;border-radius:6px;font-size:14px;font-weight:700;">Download zip</a>
         </p>
-        <p style="margin:0 0 8px;font-size:13px;line-height:1.6;word-break:break-all;"><a href="${downloadUrl}" style="color:#171717;">${downloadUrl}</a></p>
         <p style="margin:0;font-size:14px;line-height:1.6;"><strong>Password:</strong> ${DOCUMENT_ZIP_PASSWORD}</p>
       </div>
-      <p style="margin:0 0 16px;font-size:15px;line-height:1.6;">No software installation or wallet connection is required.</p>
       <p style="margin:0 0 16px;font-size:15px;line-height:1.6;">If the download does not work, contact <a href="mailto:support@rwahubassets.com" style="color:#171717;">support@rwahubassets.com</a> or call +1 (908) 409-3770.</p>
       <p style="margin:0;font-size:15px;line-height:1.6;">Best regards,<br>RWAHub Recruitment Team</p>
     </div>
