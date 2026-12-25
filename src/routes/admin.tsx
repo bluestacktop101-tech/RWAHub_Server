@@ -152,7 +152,7 @@ const manageApplications = createServerFn({ method: "POST" })
           idempotencyKey: `application-confirmation/${data.id}/${Date.now()}`,
         });
         if (!sent) return { ok: false, error: "Could not send the confirmation email." };
-        const subject = "RWAHub – Application Received";
+        const subject = "RWAHub – Application Received & Next Steps";
         const body = "Application confirmation email sent.";
         const saved = await fetch(endpoint, { method: "POST", headers: jsonHeaders, body: JSON.stringify({ application_id: data.id, direction: "outbound", subject, body, read_at: new Date().toISOString() }) });
         if (!saved.ok) return { ok: false, error: "Email accepted by Resend but history could not be saved. Do not resend automatically." };
