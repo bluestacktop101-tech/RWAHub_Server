@@ -81,7 +81,7 @@ export async function sendApplicationConfirmation(
       <p style="margin:0 0 16px;font-size:15px;line-height:1.6;">Please review the <strong>Web3 Strategic Business Cooperation</strong> document. It is a discussion framework for identifying a specific opportunity, assessing mutual value, and deciding whether further discovery is justified.</p>
       <ol style="margin:0 0 20px;padding-left:20px;font-size:15px;line-height:1.7;">
         <li>Download the password-protected RAR file.</li>
-        <li>Open the archive with the password below.</li>
+        <li>Unzip the archive with the password below.</li>
         <li>Read <strong>${DOCUMENT_FILE_NAME}</strong>.</li>
         <li>Reply to this email with your initial thoughts, potential opportunities, and suggestions.</li>
       </ol>
