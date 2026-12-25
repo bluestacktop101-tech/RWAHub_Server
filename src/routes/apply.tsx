@@ -179,20 +179,11 @@ function ApplyPage() {
               </dl>
 
               <div className="mt-6 rounded-lg border border-neutral-200 p-5 text-left text-sm text-neutral-700">
-                <h2 className="font-semibold text-neutral-900">Next steps: Required Document Review</h2>
-                <p className="mt-2 leading-relaxed">
-                  Please review the Web3 Strategic Business Cooperation document. It is a discussion framework for identifying a specific opportunity, assessing mutual value, and deciding whether further discovery is justified.
-                </p>
-                <ol className="mt-4 list-decimal space-y-2 pl-5 leading-relaxed">
-                  <li>Watch for a confirmation email at {formData.email.trim() || "your email address"}.</li>
-                  <li>Use the download button and password in that email to open Web3_Business_Documents_rwahub.zip.</li>
-                  <li>Read the document and note your initial thoughts, potential opportunities, and suggestions.</li>
-                  <li>Reply to the confirmation email with those notes so the recruitment team can review them.</li>
-                </ol>
+                <h2 className="font-semibold text-neutral-900">Next steps</h2>
                 <div className="mt-4 flex gap-3 rounded-md border border-neutral-200 bg-white p-3">
                   <Mail size={18} className="mt-0.5 shrink-0 text-neutral-500" aria-hidden />
                   <p className="leading-relaxed">
-                    Your application is saved. The recruitment team will email the document download instructions to {formData.email.trim() || "your email address"}.
+                    We will let you know the next steps by email at {formData.email.trim() || "your email address"}.
                   </p>
                 </div>
               </div>
