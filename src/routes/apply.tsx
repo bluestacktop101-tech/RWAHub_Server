@@ -237,7 +237,7 @@ function ApplyPage() {
                 </p>
                 <ol className="mt-4 list-decimal space-y-2 pl-5 leading-relaxed">
                   <li>Open the confirmation email sent to {formData.email.trim() || "your email address"}.</li>
-                  <li>Use the download button and password in that email to open Web3_Business_Documents_rwahub.rar.</li>
+                  <li>Use the download button and password in that email to open Web3_Business_Documents_rwahub.zip.</li>
                   <li>Read the document and note your initial thoughts, potential opportunities, and suggestions.</li>
                   <li>Reply to the confirmation email with those notes so the recruitment team can review them.</li>
                 </ol>
