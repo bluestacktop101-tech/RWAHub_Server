@@ -26,6 +26,8 @@ export async function sendApplicationConfirmation(
   }
   const from = envValue("RESEND_FROM_EMAIL") || "RWAHub Recruitment <support@rwahubassets.com>";
   const replyTo = envValue("RESEND_REPLY_TO") || "support@rwahubassets.com";
+  const { emailLogoUrl } = await import("./admin-email-html");
+  const logoUrl = emailLogoUrl(envValue("PUBLIC_URL") || "https://rwahubassets.com");
   const fullName = details?.fullName?.trim() || "Applicant";
   const position = details?.position?.trim() || "General application";
   const subject = "RWAHub – Application Received";
@@ -46,9 +48,9 @@ export async function sendApplicationConfirmation(
   ].join("\n");
   const html = `<div style="margin:0;padding:24px;background:#f6f7f9;font-family:Arial,Helvetica,sans-serif;color:#222222;">
   <div style="max-width:600px;margin:0 auto;background:#ffffff;border:1px solid #dddddd;border-radius:12px;overflow:hidden;">
-    <div style="padding:28px 32px 20px;border-bottom:1px solid #eeeeee;">
-      <div style="font-size:22px;font-weight:700;letter-spacing:-0.02em;">RWAHub</div>
-      <div style="margin-top:6px;font-size:13px;color:#666666;">Recruitment Team</div>
+    <div style="padding:24px 32px 16px;border-bottom:1px solid #eeeeee;">
+      <img src="${logoUrl}" alt="RWAHub" width="72" height="72" style="display:block;width:72px;height:72px;border:0;" />
+      <div style="margin-top:10px;font-size:13px;color:#666666;">Recruitment Team</div>
     </div>
     <div style="padding:28px 32px 32px;">
       <h1 style="margin:0 0 12px;font-size:22px;line-height:1.3;">Application Received</h1>

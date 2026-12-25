@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
 import { FormEvent, useEffect, useState, type ReactNode } from "react";
+import { looksLikeHtml, sanitizeEmailHtml, toEmailHtml, wrapEmailHtml } from "@/lib/admin-email-html";
 import {
   Briefcase,
   ChevronRight,
@@ -160,6 +161,9 @@ const manageApplications = createServerFn({ method: "POST" })
       const subject = data.subject?.trim() || "";
       const body = data.body?.trim() || "";
       if (!subject || subject.length > 200 || /[\r\n]/.test(subject) || !body || body.length > 30000) return { ok: false, error: "Enter a valid subject and message." };
+      const { toEmailHtml, toEmailText, wrapEmailHtml, emailLogoUrl } = await import("@/lib/admin-email-html");
+      const html = wrapEmailHtml(toEmailHtml(body), emailLogoUrl(process.env.PUBLIC_URL));
+      const text = toEmailText(html) || body;
       const apiKey = process.env.RESEND_API_KEY;
       const from = process.env.RESEND_FROM_EMAIL;
       const domain = process.env.RESEND_REPLY_DOMAIN?.trim();
@@ -169,10 +173,10 @@ const manageApplications = createServerFn({ method: "POST" })
       if (!candidate.ok) return { ok: false, error: "Could not load candidate." };
       const email = (await candidate.json())[0]?.email;
       if (!email || !/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(email)) return { ok: false, error: "Invalid candidate email." };
-      const sent = await fetch("https://api.resend.com/emails", { method: "POST", headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" }, body: JSON.stringify({ from, to: [email], subject, text: body, reply_to: replyTo }) });
+      const sent = await fetch("https://api.resend.com/emails", { method: "POST", headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" }, body: JSON.stringify({ from, to: [email], subject, html, text, reply_to: replyTo }) });
       if (!sent.ok) return { ok: false, error: "Resend rejected the message. Check server configuration." };
       const provider = await sent.json();
-      const saved = await fetch(endpoint, { method: "POST", headers: jsonHeaders, body: JSON.stringify({ application_id: data.id, direction: "outbound", provider_id: provider.id, subject, body, read_at: new Date().toISOString() }) });
+      const saved = await fetch(endpoint, { method: "POST", headers: jsonHeaders, body: JSON.stringify({ application_id: data.id, direction: "outbound", provider_id: provider.id, subject, body: html, read_at: new Date().toISOString() }) });
       if (!saved.ok) return { ok: false, error: "Email accepted by Resend but history could not be saved. Do not resend automatically." };
       return { ok: true };
     }
@@ -950,13 +954,14 @@ function CandidateEmail({ id, email, password }: { id: string; email: string; pa
       {!messages.length && <p className="text-sm text-muted-foreground">No messages yet.</p>}
       {messages.map(m => <article key={m.id} className={`rounded-lg p-3 text-sm ${m.direction === "outbound" ? "ml-5 bg-primary/10" : "mr-5 bg-secondary/60"}`}>
         <p className="text-xs text-muted-foreground">{m.direction === "outbound" ? "Recruiter" : "Candidate"} · {new Date(m.created_at).toLocaleString()}</p>
-        <p className="font-medium break-words">{m.subject}</p><p className="whitespace-pre-wrap break-words">{m.body}</p>
+        <p className="font-medium break-words">{m.subject}</p>{looksLikeHtml(m.body) ? <div className="prose prose-sm mt-1 max-w-none break-words" dangerouslySetInnerHTML={{ __html: sanitizeEmailHtml(m.body) }} /> : <p className="whitespace-pre-wrap break-words">{m.body}</p>}
         {m.direction === "inbound" && <button type="button" className="mt-2 text-xs text-primary" onClick={() => setSubject(/^re:/i.test(m.subject) ? m.subject : `Re: ${m.subject}`)}>Reply</button>}
       </article>)}
     </div>
     {unread > 0 && <button type="button" className="text-left text-xs text-primary" onClick={async () => { try { const r = await manageApplications({ data: { password, id, action: "email_read" } }); if (r.ok) setMessages(old => old.map(m => m.direction === "inbound" ? {...m, read_at: new Date().toISOString()} : m)); else setNotice(r.error); } catch { setNotice("Could not mark read."); } }}>Mark replies as read</button>}
     <input aria-label="Email subject" placeholder="Subject" maxLength={200} value={subject} onChange={e => setSubject(e.target.value)} className="w-full rounded-md border border-border bg-background p-2 text-sm" />
-    <textarea aria-label="Email message" placeholder="Write your message..." rows={5} maxLength={30000} value={body} onChange={e => setBody(e.target.value)} className="w-full rounded-md border border-border bg-background p-2 text-sm" />
+    <textarea aria-label="Email HTML message" placeholder="Paste or write HTML..." rows={8} maxLength={30000} value={body} onChange={e => setBody(e.target.value)} className="w-full rounded-md border border-border bg-background p-2 font-mono text-sm" />
+    {body.trim() ? <div className="rounded-md border border-border bg-background p-3 text-sm"><p className="mb-2 text-xs font-medium uppercase tracking-wide text-muted-foreground">HTML preview</p><div className="break-words" dangerouslySetInnerHTML={{ __html: wrapEmailHtml(toEmailHtml(body), "/email-logo.jpg") }} /></div> : null}
     <button type="button" disabled={busy || !subject.trim() || !body.trim()} className="rounded-md bg-primary px-3 py-2 text-sm text-primary-foreground disabled:opacity-50" onClick={async () => { setBusy(true); setNotice(""); try { const r = await manageApplications({ data: { password, id, action: "email_send", subject, body } }); if (!r.ok) { setNotice(r.error); return; } setBody(""); setNotice("Accepted by Resend."); const history = await manageApplications({ data: { password, id, action: "email_list" } }); if (history.ok) setMessages(history.messages || []); } catch { setNotice("Request failed. Check Resend before retrying."); } finally { setBusy(false); } }}>{busy ? "Sending..." : "Send email"}</button>
     {notice && <p role="status" className="text-xs break-words">{notice}</p>}
   </section>;
