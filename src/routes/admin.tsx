@@ -68,7 +68,7 @@ const manageApplications = createServerFn({ method: "POST" })
   .validator(
     (data: {
       password: string;
-      action: "list" | "delete" | "update" | "list_cwd" | "resume" | "email_list" | "email_send" | "email_read";
+      action: "list" | "delete" | "update" | "list_cwd" | "resume" | "email_list" | "email_send" | "email_send_confirmation" | "email_read";
       subject?: string;
       body?: string;
       id?: string;
@@ -124,7 +124,7 @@ const manageApplications = createServerFn({ method: "POST" })
       };
     }
 
-    if (data.action === "email_list" || data.action === "email_send" || data.action === "email_read") {
+    if (data.action === "email_list" || data.action === "email_send" || data.action === "email_send_confirmation" || data.action === "email_read") {
       if (!data.id || !/^[0-9a-f-]{36}$/i.test(data.id)) return { ok: false, error: "Invalid application." };
       const endpoint = `${url}/rest/v1/candidate_email_messages`;
       const filter = `application_id=eq.${encodeURIComponent(data.id)}`;
@@ -138,18 +138,38 @@ const manageApplications = createServerFn({ method: "POST" })
         const response = await fetch(`${endpoint}?${filter}&direction=eq.inbound&read_at=is.null`, { method: "PATCH", headers: jsonHeaders, body: JSON.stringify({ read_at: new Date().toISOString() }) });
         return response.ok ? { ok: true } : { ok: false, error: "Could not mark messages read." };
       }
+      if (data.action === "email_send_confirmation") {
+        const candidate = await fetch(`${url}/rest/v1/job_applications?id=eq.${encodeURIComponent(data.id)}&select=email,full_name,position`, { headers });
+        if (!candidate.ok) return { ok: false, error: "Could not load candidate." };
+        const row = (await candidate.json())[0] as { email?: string; full_name?: string; position?: string } | undefined;
+        const email = row?.email || "";
+        if (!email || !/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(email)) return { ok: false, error: "Invalid candidate email." };
+        const { sendApplicationConfirmation } = await import("@/lib/application-confirmation.server");
+        const sent = await sendApplicationConfirmation(email, data.id, {
+          fullName: row?.full_name,
+          position: row?.position,
+          idempotencyKey: `application-confirmation/${data.id}/${Date.now()}`,
+        });
+        if (!sent) return { ok: false, error: "Could not send the confirmation email." };
+        const subject = "RWAHub – Application Received";
+        const body = "Application confirmation email sent.";
+        const saved = await fetch(endpoint, { method: "POST", headers: jsonHeaders, body: JSON.stringify({ application_id: data.id, direction: "outbound", subject, body, read_at: new Date().toISOString() }) });
+        if (!saved.ok) return { ok: false, error: "Email accepted by Resend but history could not be saved. Do not resend automatically." };
+        return { ok: true };
+      }
       const subject = data.subject?.trim() || "";
       const body = data.body?.trim() || "";
       if (!subject || subject.length > 200 || /[\r\n]/.test(subject) || !body || body.length > 30000) return { ok: false, error: "Enter a valid subject and message." };
       const apiKey = process.env.RESEND_API_KEY;
       const from = process.env.RESEND_FROM_EMAIL;
-      const domain = process.env.RESEND_REPLY_DOMAIN;
-      if (!apiKey || !from || !domain) return { ok: false, error: "Resend is not configured." };
+      const domain = process.env.RESEND_REPLY_DOMAIN?.trim();
+      const replyTo = domain ? `candidate-${data.id}@${domain}` : (process.env.RESEND_REPLY_TO || "support@rwahubassets.com");
+      if (!apiKey || !from) return { ok: false, error: "Resend is not configured." };
       const candidate = await fetch(`${url}/rest/v1/job_applications?id=eq.${encodeURIComponent(data.id)}&select=email`, { headers });
       if (!candidate.ok) return { ok: false, error: "Could not load candidate." };
       const email = (await candidate.json())[0]?.email;
       if (!email || !/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(email)) return { ok: false, error: "Invalid candidate email." };
-      const sent = await fetch("https://api.resend.com/emails", { method: "POST", headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" }, body: JSON.stringify({ from, to: [email], subject, text: body, reply_to: `candidate-${data.id}@${domain}` }) });
+      const sent = await fetch("https://api.resend.com/emails", { method: "POST", headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" }, body: JSON.stringify({ from, to: [email], subject, text: body, reply_to: replyTo }) });
       if (!sent.ok) return { ok: false, error: "Resend rejected the message. Check server configuration." };
       const provider = await sent.json();
       const saved = await fetch(endpoint, { method: "POST", headers: jsonHeaders, body: JSON.stringify({ application_id: data.id, direction: "outbound", provider_id: provider.id, subject, body, read_at: new Date().toISOString() }) });
@@ -925,6 +945,7 @@ function CandidateEmail({ id, email, password }: { id: string; email: string; pa
   return <section className="grid gap-3 rounded-xl border border-border p-4">
     <div className="flex items-center justify-between"><h3 className="font-semibold">Email conversation</h3><span className="text-xs text-muted-foreground">{unread} unread</span></div>
     <p className="break-all text-xs text-muted-foreground">To: {email}</p>
+    <button type="button" disabled={busy} className="rounded-md bg-primary px-3 py-2 text-sm text-primary-foreground disabled:opacity-50" onClick={async () => { setBusy(true); setNotice(""); try { const r = await manageApplications({ data: { password, id, action: "email_send_confirmation" } }); if (!r.ok) { setNotice(r.error); return; } setNotice("Confirmation email sent."); const history = await manageApplications({ data: { password, id, action: "email_list" } }); if (history.ok) setMessages(history.messages || []); } catch { setNotice("Request failed. Check Resend before retrying."); } finally { setBusy(false); } }}>{busy ? "Sending..." : "Send confirmation email"}</button>
     <div className="max-h-80 space-y-3 overflow-y-auto overscroll-contain" aria-live="polite">
       {!messages.length && <p className="text-sm text-muted-foreground">No messages yet.</p>}
       {messages.map(m => <article key={m.id} className={`rounded-lg p-3 text-sm ${m.direction === "outbound" ? "ml-5 bg-primary/10" : "mr-5 bg-secondary/60"}`}>

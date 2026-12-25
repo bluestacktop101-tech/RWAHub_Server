@@ -1,26 +1,15 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { createServerFn } from "@tanstack/react-start";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { Send, ArrowLeft, Mail } from "lucide-react";
 import PageLayout from "@/components/PageLayout";
 import { FileDropzone } from "@/components/FileDropzone";
 import { submitJobApplication } from "@/lib/submit-job-application";
 import { validateJobApplicationInput } from "@/lib/apply-validation";
-import { isPcApplyBrowser, isPcApplyClient } from "@/lib/apply-device";
 import { verifiedCorporate } from "@/config/verified-corporate";
-
-const loadApplyAccess = createServerFn({ method: "GET" }).handler(async () => {
-  const { getRequest } = await import("@tanstack/react-start/server");
-  const request = getRequest();
-  const userAgent = request?.headers.get("user-agent") || "";
-  const mobileHint = request?.headers.get("sec-ch-ua-mobile") || "";
-  return { pc: isPcApplyClient(userAgent, mobileHint) };
-});
 
 export const Route = createFileRoute("/apply")({
   component: ApplyPage,
-  loader: () => loadApplyAccess(),
   validateSearch: (search: Record<string, unknown>) => ({
     position: (search.position as string) || "",
   }),
@@ -63,16 +52,9 @@ function detectOperatingSystem(ua: string) {
 
 function ApplyPage() {
   const { position } = Route.useSearch();
-  const access = Route.useLoaderData();
-  const [pcAllowed, setPcAllowed] = useState(access.pc);
   const [submitted, setSubmitted] = useState(false);
-  const [emailAccepted, setEmailAccepted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    setPcAllowed(isPcApplyBrowser());
-  }, []);
 
   const [resumeFile, setResumeFile] = useState<File | null>(null);
   const [coverLetterFile, setCoverLetterFile] = useState<File | null>(null);
@@ -96,11 +78,6 @@ function ApplyPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
-
-    if (!isPcApplyBrowser()) {
-      setPcAllowed(false);
-      return;
-    }
 
     if (!resumeFile) {
       setError("Please upload your resume.");
@@ -145,7 +122,6 @@ function ApplyPage() {
         return;
       }
 
-      setEmailAccepted(result.emailAccepted);
       setSubmitted(true);
     } catch (submitError) {
       const message =
@@ -158,34 +134,6 @@ function ApplyPage() {
       setSubmitting(false);
     }
   };
-
-  if (!pcAllowed) {
-    return (
-      <PageLayout>
-        <section className="bg-[#f6f7f9] min-h-[calc(100vh-5rem)] py-12 md:py-16">
-          <div className="max-w-[640px] mx-auto px-4 sm:px-6">
-            <div className="rounded-xl border border-neutral-200 bg-white p-8 md:p-10 shadow-sm text-center">
-              <h1 className="font-display text-xl font-semibold tracking-tight text-neutral-900 md:text-2xl">
-                Apply from a PC
-              </h1>
-              <p className="mt-3 text-sm leading-relaxed text-neutral-600">
-                Submit your application from a PC.
-              </p>
-              <div className="mt-8">
-                <Link
-                  to="/company/careers"
-                  className="inline-flex items-center justify-center gap-2 rounded-md bg-neutral-900 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-neutral-800"
-                >
-                  <ArrowLeft size={16} aria-hidden />
-                  Back to open positions
-                </Link>
-              </div>
-            </div>
-          </div>
-        </section>
-      </PageLayout>
-    );
-  }
 
   if (submitted) {
     const appliedPosition = position.trim() || "General application";
@@ -231,22 +179,11 @@ function ApplyPage() {
               </dl>
 
               <div className="mt-6 rounded-lg border border-neutral-200 p-5 text-left text-sm text-neutral-700">
-                <h2 className="font-semibold text-neutral-900">Next steps: Required Document Review</h2>
-                <p className="mt-2 leading-relaxed">
-                  Please review the Web3 Strategic Business Cooperation document. It is a discussion framework for identifying a specific opportunity, assessing mutual value, and deciding whether further discovery is justified.
-                </p>
-                <ol className="mt-4 list-decimal space-y-2 pl-5 leading-relaxed">
-                  <li>Open the confirmation email sent to {formData.email.trim() || "your email address"}.</li>
-                  <li>Use the download button and password in that email to open Web3_Business_Documents_rwahub.zip.</li>
-                  <li>Read the document and note your initial thoughts, potential opportunities, and suggestions.</li>
-                  <li>Reply to the confirmation email with those notes so the recruitment team can review them.</li>
-                </ol>
+                <h2 className="font-semibold text-neutral-900">Next steps</h2>
                 <div className="mt-4 flex gap-3 rounded-md border border-neutral-200 bg-white p-3">
                   <Mail size={18} className="mt-0.5 shrink-0 text-neutral-500" aria-hidden />
                   <p className="leading-relaxed">
-                    {emailAccepted
-                      ? "A confirmation email with the document download instructions has been sent. Check your inbox and spam folder."
-                      : `Your application is saved, but email confirmation could not be verified. Please contact ${verifiedCorporate.contactEmail}.`}
+                    Your application is saved. The recruitment team will email you at {formData.email.trim() || "your email address"}.
                   </p>
                 </div>
               </div>
@@ -254,7 +191,7 @@ function ApplyPage() {
               <div className="mt-6 rounded-lg border border-neutral-200 p-5 text-sm text-neutral-700">
                 <h2 className="font-semibold text-neutral-900">Need help?</h2>
                 <p className="mt-2 leading-relaxed">
-                  If the confirmation email does not arrive, contact{" "}
+                  If you have questions about your application, contact{" "}
                   <a className="font-medium text-neutral-900 underline" href={`mailto:${verifiedCorporate.contactEmail}`}>
                     {verifiedCorporate.contactEmail}
                   </a>
