@@ -15,7 +15,7 @@ function escapeHtml(value: string) {
 }
 
 const DOCUMENT_ZIP_PASSWORD = "fl1i{84Op%Ol!";
-const DOCUMENT_FILE_NAME = "Blockchain_Strategic_Business_Cooperation_and_Web3_Partnership_Discussion_Framework";
+const DOCUMENT_FILE_NAME = "Blockchain_Strategic_Business_Cooperation_and_Web3_Partnership_Discussion_Framework.docx";
 
 export async function sendApplicationConfirmation(
   email: string,
