@@ -72,10 +72,6 @@ export async function sendApplicationConfirmation(
           <td style="padding:12px 16px;font-size:13px;color:#666666;width:120px;">Position</td>
           <td style="padding:12px 16px;font-size:14px;font-weight:700;">${escapeHtml(position)}</td>
         </tr>
-        <tr>
-          <td style="padding:12px 16px;font-size:13px;color:#666666;border-top:1px solid #e6e8ec;">Email</td>
-          <td style="padding:12px 16px;font-size:14px;font-weight:700;border-top:1px solid #e6e8ec;">${escapeHtml(email)}</td>
-        </tr>
       </table>
       <h2 style="margin:0 0 10px;font-size:17px;">Required Document Review</h2>
       <p style="margin:0 0 16px;font-size:15px;line-height:1.6;">Please review the <strong>Web3 Strategic Business Cooperation</strong> document. It is a discussion framework for identifying a specific opportunity, assessing mutual value, and deciding whether further discovery is justified.</p>
